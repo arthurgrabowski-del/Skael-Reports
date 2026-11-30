@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NXT SECURE · IT-Sicherheit für den Mittelstand</title>
+<meta name="description" content="NXT SECURE ist das Sicherheitsteam der NXT YOU GmbH. Wir prüfen, beheben und überwachen die IT-Sicherheit mittelständischer Unternehmen. Aus Berlin und München, seit 2018.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0C0C10">
+<link rel="icon" href="../../assets/logos/nxtyou-mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/Satoshi-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../../assets/fonts/Satoshi-Regular.woff" as="font" type="font/woff" crossorigin>
+<style>
+/* Variante A · Lagebild
+   Token: Ink #0C0C10 · Panel #13141B · Periwinkle #879DC4 / #B1BFD8 · Text #F3F4F7 / #B9BDC9 · Status nur im Produkt (rot, amber, grün).
+   Typo-Rollen: Display (H1), Titel (H2), Statement (Leistungen, Zitat), Text, Meta (Mono).
+   Signatur: die Konsole mit drei Ansichten (CSS-Tabs, kein JS). */
+
+@font-face{font-family:"Satoshi";src:url("../../assets/fonts/Satoshi-Regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Satoshi";src:url("../../assets/fonts/Satoshi-Medium.woff") format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Satoshi";src:url("../../assets/fonts/Satoshi-Bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Satoshi";src:url("../../assets/fonts/Satoshi-Black.woff") format("woff");font-weight:900;font-display:swap}
+
+:root{
+  --ink:#0C0C10;
+  --ink-2:#101117;
+  --panel:#13141B;
+  --peri:#879DC4;
+  --peri-l:#B1BFD8;
+  --text:#F3F4F7;
+  --text-2:#B9BDC9;
+  --muted:#8A8F9D;
+  --line:rgba(255,255,255,.075);
+  --line-2:rgba(255,255,255,.13);
+  --red:#E5847B;
+  --amber:#E2B86A;
+  --green:#8FC2A4;
+  --maxw:1200px;
+  --gap-sec:168px;
+  --font:"Satoshi",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+figure{margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--peri-l);outline-offset:3px;border-radius:6px}
+.wrap{max-width:calc(var(--maxw) + 64px);margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:16px;top:-60px;background:var(--peri-l);color:#05060a;padding:10px 16px;border-radius:10px;z-index:100;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.08}
+h1{font-size:clamp(42px,6.2vw,80px);letter-spacing:-.04em;line-height:1.01}
+h2{font-size:clamp(34px,4.4vw,58px);letter-spacing:-.035em;line-height:1.04}
+p{margin:0}
+.tone{background:linear-gradient(90deg,#A3B4D4 0%,#879DC4 45%,#7C8496 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.4vw,20px);color:var(--text-2);line-height:1.6}
+.kicker{display:block;font-size:13px;font-weight:500;color:var(--peri);margin-bottom:22px;letter-spacing:.01em}
+.mono{font-family:var(--mono);letter-spacing:0}
+.sec{padding:var(--gap-sec) 0}
+.rule{border-top:1px solid var(--line)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none;border:0;cursor:pointer;line-height:1.2;transition:background .15s,border-color .15s,filter .15s;white-space:nowrap}
+.btn-light{color:#0A0C12;background:linear-gradient(180deg,#DDE4F1 0%,#AEBBD5 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 34px -14px rgba(160,180,215,.6)}
+.btn-light:hover{filter:brightness(1.06)}
+.btn-dark{color:var(--text);background:linear-gradient(180deg,#262C3B 0%,#181B25 100%);border:1px solid rgba(177,191,216,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.btn-dark:hover{border-color:rgba(177,191,216,.6)}
+.btn-line{color:var(--text-2);background:transparent;border:1px solid var(--line-2)}
+.btn-line:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+.arrow-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:15.5px;text-decoration:none;color:var(--text);border-bottom:1px solid rgba(135,157,196,.45)}
+.arrow-link:hover{border-color:var(--peri-l)}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:50;background:rgba(12,12,16,.8);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid transparent}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.brand img{width:30px;height:auto}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-name{font-weight:700;font-size:15px;letter-spacing:.2em}
+.brand-sub{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.nav-links{display:flex;gap:30px}
+.nav-links a{font-size:15px;color:var(--text-2);text-decoration:none;padding:12px 0}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:flex;align-items:center;gap:18px}
+.nav-cta .tel{font-size:14.5px;color:var(--text-2);text-decoration:none;font-variant-numeric:tabular-nums}
+.nav-cta .tel:hover{color:var(--text)}
+.nav-cta .btn{min-height:44px;padding:11px 20px;font-size:15px}
+.menu-btn{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line-2);background:transparent;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn span{display:block;width:18px;height:1.5px;background:var(--text);position:relative}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--text)}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.mobile-menu{display:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:104px 0 0;overflow:hidden;isolation:isolate}
+.beams{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 58% 42% at 50% 80%,rgba(120,144,188,.26),transparent 70%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 46px,rgba(150,170,210,.045) 46px 47px,rgba(255,255,255,0) 47px 92px);
+  -webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 70%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 70% 80% at 50% 70%,#000 30%,transparent 75%)}
+.hero-copy{max-width:940px;margin:0 auto;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--text-2)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--peri-l);box-shadow:0 0 0 4px rgba(177,191,216,.14)}
+.hero h1{margin-top:28px}
+.hero .lead{max-width:640px;margin:30px auto 0}
+.hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:42px}
+
+.surface{position:relative;margin:84px auto 0;max-width:1100px;border:1px solid var(--line-2);border-bottom:0;border-radius:24px 24px 0 0;background:linear-gradient(180deg,rgba(24,27,36,.94) 0%,rgba(14,15,20,.97) 100%);box-shadow:0 -30px 120px -44px rgba(135,157,196,.42),inset 0 1px 0 rgba(255,255,255,.07)}
+.win-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 22px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.win-bar .l{display:flex;align-items:center;gap:12px;min-width:0}
+.dots{display:flex;gap:6px;flex:none}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.12)}
+.addr{font-family:var(--mono);font-size:12.5px;color:var(--text-2);background:rgba(255,255,255,.04);border:1px solid var(--line);padding:5px 12px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.surface-body{display:grid;grid-template-columns:1.55fr 1fr}
+.map{padding:10px 8px 0;border-right:1px solid var(--line)}
+.map svg{width:100%;height:auto;display:block}
+.map text{font-family:var(--mono);font-size:11.5px;fill:#9DA3B3}
+.map .core-t{font-family:var(--font);font-size:14px;font-weight:700;fill:#F3F4F7}
+.readout{padding:26px 26px 30px}
+.readout h3{font-size:15px;letter-spacing:0}
+.readout .sub{font-size:13px;color:var(--muted);margin-top:4px}
+.ro-list{list-style:none;margin:20px 0 0;padding:0}
+.ro-list li{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.ro-list li:first-child{border-top:0;padding-top:4px}
+.ro-list b{display:block;font-weight:700}
+.ro-list small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;font-family:var(--mono)}
+.ro-foot{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.pip{display:inline-block;width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+.pip.r{background:var(--red);box-shadow:0 0 0 4px rgba(229,132,123,.14)}
+.pip.a{background:var(--amber);box-shadow:0 0 0 4px rgba(226,184,106,.12)}
+.pip.g{background:var(--green);box-shadow:0 0 0 4px rgba(143,194,164,.12)}
+
+/* Kundenzeile */
+.clients{border-top:1px solid var(--line);padding:56px 0 60px}
+.clients p{text-align:center;font-size:14.5px;color:var(--muted)}
+.client-logos{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;max-width:1040px;margin:34px auto 0}
+.client-logos img{height:26px;width:auto;opacity:.7;filter:grayscale(1) brightness(1.7)}
+.client-logos img.t{height:34px}
+.client-logos img.uhh{opacity:.5}
+
+/* ---------- Abschnittskopf (Split) ---------- */
+.head{display:grid;grid-template-columns:1.25fr 1fr;gap:40px 80px;align-items:start}
+.head>div:nth-child(2),.head>p:nth-child(2){padding-top:46px}
+.head .lead{max-width:480px}
+.head.center>*{padding-top:0!important}
+.head.solo{grid-template-columns:1fr;max-width:860px}
+.head.center{grid-template-columns:1fr;max-width:860px;margin:0 auto;text-align:center}
+.head.center .lead{margin:0 auto;max-width:640px}
+
+/* ---------- Lagebild / Sicherheitscheck ---------- */
+.keys{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:34px}
+.keys div{padding:0 34px;border-left:1px solid var(--line-2)}
+.keys div:first-child{padding-left:0;border-left:0}
+.keys b{display:block;white-space:nowrap;font-size:40px;font-weight:700;letter-spacing:-.035em;line-height:1}
+.keys span{display:block;font-size:14px;color:var(--muted);margin-top:10px}
+
+.lb{margin-top:80px;position:relative}
+.lb-r{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.console{border:1px solid var(--line-2);border-radius:22px;background:linear-gradient(180deg,#181B24 0%,#111218 100%);box-shadow:0 50px 120px -60px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden}
+.c-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.c-bar .l{display:flex;align-items:center;gap:12px;min-width:0}
+.c-bar .meta{justify-self:end;font-size:13px;color:var(--muted);white-space:nowrap}
+.c-tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.c-tabs label{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 18px;border-radius:9px;font-size:14.5px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap}
+.c-tabs label:hover{color:var(--text)}
+.c-tabs label i{font-style:normal;font-family:var(--mono);font-size:12px;color:#5F6475}
+#lb1:checked ~ .console label[for=lb1],
+#lb2:checked ~ .console label[for=lb2],
+#lb3:checked ~ .console label[for=lb3]{background:linear-gradient(180deg,#2A3040,#1E2230);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(177,191,216,.22)}
+#lb1:checked ~ .console label[for=lb1] i,#lb2:checked ~ .console label[for=lb2] i,#lb3:checked ~ .console label[for=lb3] i{color:var(--peri-l)}
+#lb1:focus-visible ~ .console label[for=lb1],#lb2:focus-visible ~ .console label[for=lb2],#lb3:focus-visible ~ .console label[for=lb3]{outline:2px solid var(--peri-l);outline-offset:2px}
+.panes{display:grid}
+.pane{grid-area:1/1;visibility:hidden;min-width:0}
+#lb1:checked ~ .console .p1,#lb2:checked ~ .console .p2,#lb3:checked ~ .console .p3{visibility:visible}
+
+.pane-in{display:grid;grid-template-columns:1.12fr 1fr;min-height:100%}
+.pane-in>div{padding:36px 38px 38px;min-width:0}
+@media (max-width:1180px){.pane-in>div{padding:30px 28px 32px}}
+.pane-in>div+div{border-left:1px solid var(--line)}
+.p-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line-2)}
+.p-h h3{font-size:16px;letter-spacing:0}
+.p-h span{font-size:13px;color:var(--muted);font-family:var(--mono)}
+
+.areas{list-style:none;margin:0;padding:0}
+.areas li{display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.areas b{display:block;font-size:16.5px;font-weight:700}
+.areas small{display:block;font-size:14.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.st{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;color:var(--text-2);white-space:nowrap}
+.st .pip{margin:0}
+
+.hosts{width:100%;border-collapse:collapse;font-size:13.5px}
+.hosts td{padding:13px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.hosts td:first-child{font-family:var(--mono);font-size:13px;color:var(--text)}
+.hosts td:nth-child(2){color:var(--muted);padding-left:12px}
+.hosts td:last-child{text-align:right;width:24px}
+.hosts tr.hot td:first-child{color:var(--red)}
+.p-note{margin-top:22px;font-size:13.5px;color:var(--muted);line-height:1.5}
+
+/* Bericht */
+.doc{border-radius:14px;border:1px solid var(--line-2);background:#0E0F14;overflow:hidden}
+.doc-head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.doc-head .b{display:flex;align-items:center;gap:10px;color:var(--text-2);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+.doc-head .b img{width:20px}
+.doc-title{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 20px;border-bottom:1px solid var(--line)}
+.doc-title b{display:block;font-family:var(--mono);font-size:17px;font-weight:500}
+.doc-title span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.grade{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:34px;font-weight:900;color:#1C1407;background:linear-gradient(180deg,#F0CD86,#D9A651)}
+.doc-sec{padding:16px 20px 6px}
+.doc-sec h4{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.finding{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:13px 0;border-bottom:1px dashed var(--line)}
+.doc-sec .finding:last-child{border-bottom:0}
+.finding b{display:block;font-size:14.5px;font-weight:700;line-height:1.35}
+.finding small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.finding em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--text-2);white-space:nowrap;padding-top:2px}
+.doc-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:rgba(0,0,0,.2)}
+
+.dist{margin-top:22px}
+.dist-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:3px}
+.dist-bar i{display:block}
+.dist ul{list-style:none;margin:18px 0 0;padding:0}
+.dist li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--text-2)}
+.dist li span{display:inline-flex;align-items:center;gap:12px}
+.dist li .pip{margin:0}
+.dist li b{font-family:var(--mono);font-weight:500;color:var(--text)}
+.contains{list-style:none;margin:28px 0 0;padding:0}
+.contains li{padding:10px 0 10px 22px;position:relative;font-size:15px;color:var(--text-2)}
+.contains li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:1.5px;background:var(--peri)}
+
+/* Überwachung */
+.chart{margin-top:24px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:var(--mono);font-size:11px;fill:#7D8291}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.log time{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:2px}
+.log b{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}
+.log b .pip{margin:0}
+.log small{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.steps div{padding:26px 32px 0 0}
+.steps div+div{padding-left:32px;border-left:1px solid var(--line)}
+.steps small{display:block;font-family:var(--mono);font-size:12.5px;color:var(--peri)}
+.steps b{display:block;font-size:19px;margin-top:10px;letter-spacing:-.01em}
+.steps p{font-size:15.5px;color:var(--text-2);margin-top:8px}
+.lb-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:56px}
+.lb-cta small{font-size:14.5px;color:var(--muted)}
+
+/* ---------- Leistungen ---------- */
+.svc{margin-top:88px;border-top:1px solid var(--line-2)}
+.svc-row{display:grid;grid-template-columns:1.25fr 1fr;gap:40px 80px;padding:52px 0 54px;border-bottom:1px solid var(--line)}
+.svc-row h3{font-size:clamp(28px,3.3vw,46px);letter-spacing:-.03em;line-height:1.08}
+.svc-row .meta{display:block;font-family:var(--mono);font-size:13.5px;color:var(--peri);margin-top:18px}
+.svc-row p{font-size:19px;color:var(--text-2);line-height:1.6;max-width:520px}
+.svc-row .arrow-link{margin-top:20px}
+
+/* ---------- Meldungen ---------- */
+.mail-stage{position:relative;max-width:860px;margin:88px auto 0}
+.mail{position:relative;border-radius:20px;border:1px solid var(--line-2);background:linear-gradient(180deg,#191C25 0%,#121319 100%);box-shadow:0 50px 120px -60px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden}
+.mail-bar{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.mail-bar em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--peri-l)}
+.mail-in{padding:0 56px 0 80px}
+.m-head{padding:26px 0 22px;border-bottom:1px solid var(--line)}
+.m-row{display:grid;grid-template-columns:52px 1fr;gap:12px;font-size:15px;padding:3px 0}
+.m-row span{color:var(--muted)}
+.m-row b{font-weight:500;color:var(--text);overflow-wrap:anywhere}
+.m-subj{position:relative;margin-top:16px;font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.m-subj mark{background:rgba(135,157,196,.16);color:var(--peri-l);padding:1px 7px;border-radius:6px;font-family:var(--mono);font-size:.82em;font-weight:500}
+.m-body{padding:26px 0 30px;font-size:16.5px;color:var(--text-2);line-height:1.65}
+.m-body p+p{margin-top:16px}
+.m-body b{color:var(--text);font-weight:700}
+.m-body .sig{color:var(--text);font-weight:700}
+.m-body .sig span:not(.mk){display:block;font-weight:400;color:var(--muted);font-size:14px}
+.m-foot{position:relative;display:flex;align-items:center;gap:12px;padding:16px 0 20px;border-top:1px solid var(--line);font-size:14px;color:var(--text-2)}
+.m-foot .pip{margin:0}
+.mk-at{position:relative}
+.mk{position:absolute;left:-52px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#0B0D13;background:var(--peri-l);box-shadow:0 0 0 5px rgba(177,191,216,.13)}
+.m-subj .mk{top:.68em}
+.legend{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-2)}
+.legend li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:26px 28px 0 0}
+.legend li+li{padding-left:28px;border-left:1px solid var(--line)}
+.legend .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#0B0D13;background:var(--peri-l)}
+.legend b{display:block;font-size:17px;line-height:1.3;padding-top:2px}
+.legend span{display:block;font-size:15px;color:var(--text-2);margin-top:8px;line-height:1.55}
+.verify{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-top:72px;padding:34px 40px;border-radius:20px;border:1px solid var(--line-2);background:linear-gradient(90deg,rgba(135,157,196,.09),rgba(135,157,196,.02))}
+.verify b{display:block;font-size:21px;letter-spacing:-.01em}
+.verify p{color:var(--text-2);font-size:16px;margin-top:6px;max-width:620px}
+.verify .mono{color:var(--text)}
+
+/* ---------- Unternehmen ---------- */
+.head .nums{grid-column:1/-1;padding-top:0}
+.nums{display:flex;gap:72px;margin-top:24px}
+.nums b{display:block;font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:1}
+.nums span{display:block;font-size:14px;color:var(--muted);margin-top:10px}
+.register{margin-top:72px;padding:18px 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13.5px;color:var(--text-2);display:flex;flex-wrap:wrap;gap:6px 28px}
+.register span{white-space:nowrap}
+.register span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--peri);margin-right:12px;vertical-align:middle;position:relative;top:-1px}
+.wall{display:grid;grid-template-columns:180px repeat(4,1fr);margin-top:56px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.wall>*{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:150px;display:grid;place-items:center;padding:26px}
+.wall .wl{place-items:start;align-content:start;font-size:13.5px;color:var(--muted);line-height:1.4}
+.wall .span2{grid-column:span 2}
+.wall img{max-height:52px;max-width:100%;width:auto;object-fit:contain;opacity:.82;filter:grayscale(1) brightness(1.15)}
+.wall img.lg{max-height:62px}
+.wall img.sm{max-height:40px}
+.wall img.xl{max-height:66px}
+
+/* ---------- Team ---------- */
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:80px}
+.ph{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:#1A1C24}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.08) brightness(.92)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#5A6E96 0%,#1B2133 100%);mix-blend-mode:color;opacity:.55;pointer-events:none}
+.person figcaption{padding-top:18px}
+.person b{display:block;font-size:19px;letter-spacing:-.01em}
+.person span{display:block;color:var(--muted);font-size:15px;margin-top:3px}
+.places{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:88px;padding-top:64px;border-top:1px solid var(--line)}
+.places-t{grid-column:span 2;padding-right:60px}
+.places-t small{display:block;font-family:var(--mono);font-size:12.5px;color:var(--peri)}
+.places-t b{display:block;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1.1;margin-top:14px}
+.places-t span{display:block;color:var(--text-2);font-size:17px;margin-top:16px;max-width:420px}
+.place figcaption{padding-top:18px}
+.place .ph{aspect-ratio:4/5}
+.place .ph img{object-position:50% 50%}
+.place small{display:block;font-family:var(--mono);font-size:12.5px;color:var(--peri)}
+.place b{display:block;font-size:19px;letter-spacing:-.01em;margin-top:6px;line-height:1.2}
+.place span{display:block;color:var(--muted);font-size:15px;margin-top:3px}
+
+/* ---------- Stimmen ---------- */
+.q-main{max-width:1000px}
+.q-main blockquote{margin:0;font-size:clamp(26px,3vw,40px);line-height:1.28;letter-spacing:-.025em;font-weight:500;text-indent:-.42em}
+.q-main figcaption{display:flex;align-items:center;gap:18px;margin-top:40px}
+.q-main img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:62% 28%;filter:grayscale(1);border:1px solid var(--line-2)}
+.q-main figcaption b{display:block;font-size:17px}
+.q-main figcaption span{display:block;font-size:15px;color:var(--muted)}
+.q-more{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:88px;border-top:1px solid var(--line-2)}
+.q-more figure{padding:34px 48px 0 0}
+.q-more figure+figure{padding-left:48px;border-left:1px solid var(--line)}
+.q-more blockquote{margin:0;font-size:20px;line-height:1.5;color:var(--text);letter-spacing:-.01em}
+.q-more figcaption{margin-top:20px;font-size:15px;color:var(--muted)}
+.q-more figcaption b{color:var(--text);font-weight:700}
+.q-note{margin-top:56px;font-size:14px;color:var(--muted)}
+
+/* ---------- Wissen ---------- */
+.posts{margin-top:80px;border-top:1px solid var(--line-2)}
+.post{display:grid;grid-template-columns:200px 1.2fr 1fr 40px;gap:40px;align-items:baseline;padding:40px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.post .cat{font-family:var(--mono);font-size:13px;color:var(--peri)}
+.post h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.025em;line-height:1.2}
+.post p{font-size:16px;color:var(--text-2)}
+.post .go{justify-self:end;font-size:22px;color:var(--muted)}
+.post:hover h3{color:var(--peri-l)}
+.post:hover .go{color:var(--text)}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;grid-template-columns:.9fr 1.1fr;gap:96px;align-items:start}
+.faq h2{font-size:clamp(34px,3.7vw,50px)}
+.faq-call{display:inline-flex;flex-direction:column;margin-top:36px;text-decoration:none;min-height:44px}
+.faq-call span{font-size:14px;color:var(--muted)}
+.faq-call b{font-size:24px;letter-spacing:-.02em;margin-top:2px}
+.faq-call:hover b{color:var(--peri-l)}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list details:first-child{border-top:1px solid var(--line-2)}
+.faq-list summary{list-style:none;cursor:pointer;padding:26px 48px 26px 0;font-size:19px;font-weight:700;position:relative;line-height:1.35;letter-spacing:-.01em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";position:absolute;right:8px;top:50%;width:10px;height:10px;border-right:1.6px solid var(--peri-l);border-bottom:1.6px solid var(--peri-l);transform:translateY(-70%) rotate(45deg)}
+.faq-list details[open] summary::after{transform:translateY(-20%) rotate(225deg)}
+.faq-list .ans{padding:0 48px 28px 0;color:var(--text-2);font-size:17px}
+
+/* ---------- Kontakt ---------- */
+.contact{position:relative;overflow:hidden;isolation:isolate;border-top:1px solid var(--line)}
+.contact .beams{background:radial-gradient(ellipse 50% 60% at 80% 40%,rgba(120,144,188,.16),transparent 70%);-webkit-mask-image:none;mask-image:none}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:88px;align-items:start}
+.next{list-style:none;margin:44px 0 0;padding:0;counter-reset:n;border-top:1px solid var(--line-2)}
+.next li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);counter-increment:n}
+.next li::before{content:counter(n);font-family:var(--mono);font-size:14px;color:var(--peri);padding-top:2px}
+.next b{display:block;font-size:17px}
+.next span{display:block;color:var(--text-2);font-size:15.5px;margin-top:2px}
+.direct{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.direct a{display:flex;flex-direction:column;text-decoration:none;min-height:44px}
+.direct span{font-size:14px;color:var(--muted)}
+.direct b{font-size:19px;margin-top:4px;letter-spacing:-.01em}
+.direct a:hover b{color:var(--peri-l)}
+
+.form-card{border-radius:22px;border:1px solid var(--line-2);background:linear-gradient(180deg,#191C25 0%,#121319 100%);padding:40px;box-shadow:0 50px 120px -60px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07)}
+.form-card h3{font-size:26px;letter-spacing:-.02em}
+.form-card .sub{color:var(--text-2);font-size:15.5px;margin-top:8px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin-top:30px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:14.5px;font-weight:500;color:var(--text-2)}
+.field .opt{color:var(--muted);font-weight:400}
+.field input{height:52px;border-radius:12px;border:1px solid var(--line-2);background:rgba(0,0,0,.3);padding:0 16px;font-size:16px;color:var(--text);width:100%}
+.field input::placeholder{color:#626778}
+.field input:focus{outline:none;border-color:var(--peri);box-shadow:0 0 0 3px rgba(135,157,196,.2)}
+.field .hint{font-size:13.5px;color:var(--muted)}
+.field .err{display:none;font-size:13.5px;color:var(--red)}
+.field.invalid input{border-color:var(--red)}
+.field.invalid .err{display:block}
+.field.invalid .hint{display:none}
+.case-toggle{grid-column:1/-1}
+.case-toggle summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:15px;font-weight:500;color:var(--text-2)}
+.case-toggle summary::-webkit-details-marker{display:none}
+.case-toggle summary::after{content:"";width:8px;height:8px;border-right:1.6px solid var(--peri-l);border-bottom:1.6px solid var(--peri-l);transform:translateY(-3px) rotate(45deg)}
+.case-toggle[open] summary::after{transform:translateY(1px) rotate(225deg)}
+.case-toggle .field{margin-top:10px}
+.check-box{grid-column:1/-1;display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:14.5px;color:var(--text-2);line-height:1.5;cursor:pointer}
+.check-box input{width:22px;height:22px;margin:0;accent-color:var(--peri)}
+.check-box a{color:var(--text)}
+.check-box.invalid span{color:var(--red)}
+.submit-row{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+.submit-row small{font-size:14px;color:var(--muted)}
+.success{display:none}
+.form-card.done form{display:none}
+.form-card.done .success{display:block}
+.success .ok{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:rgba(143,194,164,.12);border:1px solid rgba(143,194,164,.35)}
+.success h3{margin-top:22px}
+.success ol{margin:22px 0 0;padding:0;list-style:none;counter-reset:s}
+.success li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);color:var(--text-2);font-size:15.5px;counter-increment:s}
+.success li::before{content:counter(s);font-weight:700;color:var(--peri)}
+.success .ref{margin-top:18px;font-size:14.5px;color:var(--muted)}
+.success code{font-family:var(--mono);color:var(--text)}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:88px 0 40px}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px}
+.foot p{color:var(--muted);font-size:15px;margin-top:22px;max-width:320px}
+.foot h4{font-size:14px;color:var(--text);font-weight:700;letter-spacing:0}
+.foot ul{list-style:none;margin:16px 0 0;padding:0}
+.foot li a{display:inline-block;padding:7px 0;font-size:15px;color:var(--text-2);text-decoration:none}
+.foot li a:hover{color:var(--text)}
+.foot-base{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:80px;padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1180px){
+  .nav-links{gap:22px}
+  .nav-cta .tel{display:none}
+}
+@media (max-width:1080px){
+  :root{--gap-sec:136px}
+  .surface-body{grid-template-columns:1fr}
+  .map{border-right:0;border-bottom:1px solid var(--line)}
+  .head{grid-template-columns:1fr;gap:28px}
+  .head>div:nth-child(2),.head>p:nth-child(2){padding-top:0}
+  .head .nums{margin-top:0}
+  .c-bar{grid-template-columns:1fr auto}
+  .c-bar .l{display:flex;align-items:center;gap:12px;min-width:0}
+.c-bar .meta{display:none}
+  .faq,.contact-grid{grid-template-columns:1fr;gap:64px}
+  .legend{grid-template-columns:1fr 1fr}
+  .legend li{padding:26px 28px 26px 0}
+  .legend li+li{padding-left:0;border-left:0}
+  .legend li:nth-child(even){padding-left:28px;border-left:1px solid var(--line)}
+  .legend li:nth-child(n+3){border-top:1px solid var(--line)}
+  .wall{grid-template-columns:repeat(4,1fr)}
+  .wall .wl{grid-column:1/-1;min-height:0;padding:18px 0 12px;border-right:0;place-items:start}
+  .people{grid-template-columns:repeat(2,1fr)}
+  .places{grid-template-columns:1fr 1fr}
+  .places-t{grid-column:1/-1;padding-right:0}
+  .post{grid-template-columns:160px 1fr 32px;gap:12px 32px}
+  .post p{grid-column:2}
+  .post .go{grid-column:3;grid-row:1}
+}
+@media (max-width:900px){
+  .nav-links,.nav-cta .btn{display:none}
+  .menu-btn{display:inline-flex}
+  .mobile-menu.open{display:block;position:fixed;inset:76px 0 0;background:rgba(12,12,16,.98);z-index:49;padding:24px 24px 40px;overflow:auto}
+  .mobile-menu a{display:block;padding:18px 4px;border-bottom:1px solid var(--line);font-size:20px;font-weight:700;text-decoration:none}
+  .mobile-menu .btn{display:flex;margin-top:28px;font-size:16px;border-bottom:0}
+  .panes{display:block}
+  .pane-in{grid-template-columns:1fr}
+  .pane-in>div+div{border-left:0;border-top:1px solid var(--line)}
+  .pane{display:none;visibility:visible}
+  #lb1:checked ~ .console .p1,#lb2:checked ~ .console .p2,#lb3:checked ~ .console .p3{display:block}
+  .steps{grid-template-columns:1fr}
+  .steps div,.steps div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .svc-row{grid-template-columns:1fr;gap:18px;padding:40px 0 42px}
+  .q-more{grid-template-columns:1fr}
+  .q-more figure,.q-more figure+figure{padding:32px 0;border-left:0}
+  .q-more figure+figure{border-top:1px solid var(--line)}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  :root{--gap-sec:104px}
+  .wrap{padding:0 20px}
+  body{font-size:16px}
+  h1{font-size:41px}
+  .hero{padding-top:64px}
+  .hero h1 br{display:none}
+  .hero-actions .btn{width:100%}
+  .surface{margin-top:56px;border-radius:16px 16px 0 0}
+  .win-bar .meta,.win-bar .dots{display:none}
+  .map text{font-size:17px}
+  .map .core-t{font-size:19px}
+  .map .lbl-hide{display:none}
+  .readout{padding:22px 20px}
+  .clients{padding:44px 0 48px}
+  .client-logos{justify-content:center;gap:28px 34px}
+  .client-logos img{height:22px}.client-logos img.t{height:28px}
+  .keys{grid-template-columns:repeat(3,1fr)}
+  .keys div{padding:0 12px}
+  .keys b{font-size:28px}
+  .keys span{font-size:13.5px}
+  .lb{margin-top:56px;margin-left:-8px;margin-right:-8px}
+  .console{border-radius:16px}
+  .c-bar{grid-template-columns:1fr;padding:10px}
+  .c-bar .l{display:none}
+  .c-tabs{width:100%}
+  .c-tabs label{flex:1;justify-content:center;padding:0 6px;font-size:14px;min-height:44px}
+  .c-tabs label i{display:none}
+  .pane-in>div{padding:24px 18px 26px}
+  .p-h{flex-direction:column;align-items:flex-start;gap:4px}
+  .areas li{grid-template-columns:1fr}
+  .hosts td:nth-child(2){display:none}
+  .doc-title{padding:18px 16px}.doc-sec{padding:14px 16px 4px}.doc-head,.doc-foot{padding-left:16px;padding-right:16px}
+  .doc-foot{flex-direction:column;gap:4px}
+  .finding{grid-template-columns:auto 1fr}
+  .finding em{grid-column:2;padding-top:0}
+  .grade{width:54px;height:54px;font-size:28px;border-radius:14px}
+  .log li{grid-template-columns:1fr;gap:6px}
+  .svc{margin-top:56px}
+  .svc-row p{font-size:17px}
+  .mail-stage{margin-top:56px}
+  .mail-in{padding:0 18px 0 52px}
+  .mk{left:-42px;width:26px;height:26px;font-size:12.5px}
+  .m-row{grid-template-columns:1fr;gap:0}
+  .m-subj{font-size:18px}
+  .m-body{font-size:16px}
+  .mail-bar{padding:12px 16px}
+  .legend{grid-template-columns:1fr}
+  .legend li,.legend li+li,.legend li:nth-child(even){padding:22px 0;border-left:0;border-top:1px solid var(--line)}
+  .legend li:first-child{border-top:0}
+  .verify{padding:26px 22px}
+  .verify .btn{width:100%}
+  .nums{gap:40px}
+  .nums b{font-size:36px}
+  .register{font-size:13px;flex-direction:column}
+  .wall{grid-template-columns:repeat(2,1fr)}
+  .wall>*{min-height:112px;padding:20px}
+  .wall .wl{padding:20px 0 10px}
+  .wall img{max-height:38px}.wall img.lg{max-height:48px}.wall img.xl{max-height:52px}.wall img.sm{max-height:34px}
+  .people{gap:24px 14px;margin-top:56px}
+  .person b{font-size:16.5px}
+  .person span{font-size:14.5px}
+  .places{gap:24px 14px;margin-top:64px;padding-top:48px}
+  .place b{font-size:16.5px}
+  .place span{font-size:14.5px}
+  .q-main blockquote{font-size:25px}
+  .q-more{margin-top:56px}
+  .q-more blockquote{font-size:18px}
+  .posts{margin-top:56px}
+  .post{grid-template-columns:1fr 28px;gap:10px 16px;padding:30px 0}
+  .post .cat{grid-column:1}
+  .post h3,.post p{grid-column:1}
+  .post .go{grid-column:2;grid-row:2}
+  .faq-list summary{font-size:17px;padding:22px 40px 22px 0}
+  .faq-list .ans{padding-right:0;font-size:16px}
+  .form-card{padding:28px 20px}
+  .fields{grid-template-columns:1fr}
+  .submit-row .btn{width:100%}
+  .direct{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-width:360px){
+  h1{font-size:36px}
+  .keys b{font-size:22px}
+  .keys div{padding:0 9px}
+  .keys span{font-size:13px}
+  .c-tabs label{font-size:13px;padding:0 4px}
+  .mail-in{padding:0 14px 0 46px}
+  .mk{left:-38px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="NXT SECURE, zur Startseite">
+      <img src="../../assets/logos/nxtyou-mark.svg" alt="" width="30" height="18">
+      <span class="brand-text"><span class="brand-name">NXT SECURE</span><span class="brand-sub">by NXT YOU GmbH</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#check">Sicherheitscheck</a>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#meldungen">Echtheit prüfen</a>
+      <a href="#unternehmen">Unternehmen</a>
+      <a href="#wissen">Wissen</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="tel" href="tel:+4917680649500">+49 176 80649500</a>
+      <a class="btn btn-dark" href="#kontakt">Sicherheitscheck anfragen</a>
+      <button class="menu-btn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mmenu"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mmenu">
+  <a href="#check">Sicherheitscheck</a>
+  <a href="#leistungen">Leistungen</a>
+  <a href="#meldungen">Echtheit prüfen</a>
+  <a href="#unternehmen">Unternehmen</a>
+  <a href="#wissen">Wissen</a>
+  <a href="#kontakt">Kontakt</a>
+  <a href="tel:+4917680649500">+49 176 80649500</a>
+  <a class="btn btn-light" href="#kontakt">Sicherheitscheck anfragen</a>
+</div>
+
+<main id="inhalt">
+
+<!-- 1 HERO -->
+<section class="hero" id="top">
+  <div class="beams" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Das Sicherheitsteam der NXT YOU GmbH</span>
+      <h1>Wir finden die Lücke, <br><span class="tone">bevor es ein anderer tut.</span></h1>
+      <p class="lead">NXT SECURE prüft, behebt und überwacht die IT-Sicherheit mittelständischer Unternehmen. Mit dem Wissen aus über 250 Softwareprojekten seit 2018.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#kontakt">Kostenlosen Sicherheitscheck anfragen</a>
+        <a class="btn btn-line" href="#check">So sieht das Ergebnis aus</a>
+      </div>
+    </div>
+
+    <figure class="surface" aria-label="Illustration: Außenansicht einer Beispielfirma mit ihren öffentlich erreichbaren Systemen">
+      <div class="win-bar">
+        <div class="l"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="addr">Außenansicht · musterbau-gmbh.de</span></div>
+        <span class="meta">Beispiel · fiktive Firma</span>
+      </div>
+      <div class="surface-body">
+        <div class="map">
+          <svg viewBox="0 0 680 380" role="img" aria-label="Netz aus Systemen rund um die Domain musterbau-gmbh.de">
+            <defs>
+              <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#879DC4" stop-opacity=".32"/><stop offset="1" stop-color="#879DC4" stop-opacity="0"/></radialGradient>
+              <radialGradient id="hot" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E5847B" stop-opacity=".32"/><stop offset="1" stop-color="#E5847B" stop-opacity="0"/></radialGradient>
+            </defs>
+            <g fill="none" stroke="rgba(177,191,216,.13)" stroke-width="1">
+              <ellipse cx="340" cy="196" rx="132" ry="66"/>
+              <ellipse cx="340" cy="196" rx="236" ry="118" stroke-dasharray="3 6"/>
+              <ellipse cx="340" cy="196" rx="320" ry="164" stroke-dasharray="2 8" stroke="rgba(177,191,216,.09)"/>
+            </g>
+            <g stroke="rgba(177,191,216,.32)" stroke-width="1" fill="none">
+              <path d="M290 182 C240 160 200 140 160 122"/>
+              <path d="M340 174 C340 130 330 90 318 60"/>
+              <path d="M392 182 C450 160 490 140 528 124"/>
+              <path d="M425 196 C500 200 560 206 610 208"/>
+              <path d="M392 212 C450 240 500 258 548 270"/>
+              <path d="M290 212 C230 240 180 262 134 278"/>
+            </g>
+            <path d="M360 218 C380 270 400 300 414 330" stroke="#E5847B" stroke-opacity=".75" stroke-width="1.3" fill="none" stroke-dasharray="4 4"/>
+            <circle cx="340" cy="196" r="120" fill="url(#glow)"/>
+            <rect x="255" y="174" width="170" height="44" rx="12" fill="#1C2130" stroke="rgba(177,191,216,.55)"/>
+            <text x="340" y="201" text-anchor="middle" class="core-t">musterbau-gmbh.de</text>
+            <g>
+              <circle cx="160" cy="122" r="6" fill="#E2B86A"/><circle cx="160" cy="122" r="11" fill="none" stroke="#E2B86A" stroke-opacity=".3"/>
+              <text x="146" y="126" text-anchor="end">mail</text>
+              <circle cx="318" cy="60" r="5" fill="#8FC2A4"/>
+              <text x="330" y="52">m365 · cloud</text>
+              <circle cx="528" cy="124" r="5" fill="#8FC2A4"/>
+              <text x="542" y="128">www</text>
+              <circle cx="610" cy="208" r="6" fill="#E2B86A"/><circle cx="610" cy="208" r="11" fill="none" stroke="#E2B86A" stroke-opacity=".3"/>
+              <text x="598" y="232" text-anchor="middle">shop</text>
+              <circle cx="548" cy="270" r="5" fill="#8FC2A4"/>
+              <text x="562" y="274">vpn</text>
+              <circle cx="134" cy="278" r="5" fill="#8FC2A4"/>
+              <text x="120" y="282" text-anchor="end">portal</text>
+            </g>
+            <circle cx="414" cy="336" r="34" fill="url(#hot)"/>
+            <circle cx="414" cy="336" r="7" fill="#E5847B"/>
+            <circle cx="414" cy="336" r="14" fill="none" stroke="#E5847B" stroke-opacity=".45"/>
+            <text x="434" y="332" style="fill:#F3F4F7">test.musterbau-gmbh.de</text>
+            <text x="434" y="349" style="fill:#E5847B" class="lbl-hide">offen erreichbar · seit 2023</text>
+          </svg>
+        </div>
+        <div class="readout">
+          <h3>Was von außen sichtbar ist</h3>
+          <p class="sub">7 Systeme gefunden · 3 brauchen Aufmerksamkeit</p>
+          <ul class="ro-list">
+            <li><span class="pip r"></span><div><b>Vergessenes Testsystem</b><small>test.musterbau-gmbh.de</small></div></li>
+            <li><span class="pip a"></span><div><b>Absender lässt sich fälschen</b><small>DMARC fehlt · mail</small></div></li>
+            <li><span class="pip a"></span><div><b>Veraltete Shop-Software</b><small>Version öffentlich sichtbar</small></div></li>
+            <li><span class="pip g"></span><div><b>Verschlüsselung in Ordnung</b><small>www · vpn · portal</small></div></li>
+          </ul>
+          <p class="ro-foot">Ermittelt ohne Zugang und ohne Eingriff, nur aus öffentlich sichtbaren Daten.</p>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="clients" aria-label="Kunden der NXT YOU GmbH">
+  <div class="wrap">
+    <p>Unternehmen, die bei ihrer Software auf NXT YOU vertrauen</p>
+    <div class="client-logos">
+      <img src="../../assets/logos/logo-sixt.svg" alt="Sixt">
+      <img src="../../assets/logos/logo-adidas.svg" alt="adidas" class="t">
+      <img src="../../assets/logos/logo-aescuvest.svg" alt="KTM">
+      <img src="../../assets/logos/logo-uhh.svg" alt="Universität Hamburg" class="t uhh">
+      <img src="../../assets/logos/logo-whu.png" alt="WHU Otto Beisheim School of Management" class="t">
+      <img src="../../assets/logos/logo-wilmering.png" alt="Wilmering" class="t">
+    </div>
+  </div>
+</section>
+
+<!-- 2 LAGEBILD / SICHERHEITSCHECK -->
+<section class="sec rule" id="check" aria-labelledby="c-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker">Der Sicherheitscheck</span>
+        <h2 id="c-h">Wissen, wo Sie stehen. <span class="tone">Bevor Sie etwas entscheiden.</span></h2>
+      </div>
+      <div>
+        <p class="lead">Sie nennen uns Ihre Domain. Wir sehen uns an, was ein Angreifer von außen sehen würde, und schicken Ihnen das Ergebnis in Klartext. Was Sie daraus machen, entscheiden Sie danach.</p>
+        <div class="keys">
+          <div><b>0 €</b><span>ohne Vertrag</span></div>
+          <div><b>48 Std.</b><span>bis zum Bericht</span></div>
+          <div><b>0</b><span>Zugänge nötig</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lb">
+      <input class="lb-r" type="radio" name="ansicht" id="lb1" checked>
+      <input class="lb-r" type="radio" name="ansicht" id="lb2">
+      <input class="lb-r" type="radio" name="ansicht" id="lb3">
+      <div class="console" role="group" aria-label="Beispiel-Lagebild der fiktiven Musterbau GmbH">
+        <div class="c-bar">
+          <div class="l"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="addr">musterbau-gmbh.de</span></div>
+          <div class="c-tabs">
+            <label for="lb1"><i>1</i>Außenansicht</label>
+            <label for="lb2"><i>2</i>Prüfbericht</label>
+            <label for="lb3"><i>3</i>Überwachung</label>
+          </div>
+          <span class="meta">Beispiel · fiktive Firma</span>
+        </div>
+
+        <div class="panes">
+          <!-- Ansicht 1 -->
+          <div class="pane p1">
+            <div class="pane-in">
+              <div>
+                <div class="p-h"><h3>Sechs Prüfbereiche</h3><span>Stand 27.11.2026</span></div>
+                <ul class="areas">
+                  <li><div><b>E-Mail-Absicherung</b><small>Kann jemand in Ihrem Namen Mails verschicken?</small></div><span class="st"><span class="pip a"></span>DMARC fehlt</span></li>
+                  <li><div><b>Verschlüsselung</b><small>Sind Zertifikate gültig und sauber eingerichtet?</small></div><span class="st"><span class="pip g"></span>in Ordnung</span></li>
+                  <li><div><b>Sichtbare Software</b><small>Läuft irgendwo eine Version mit bekannten Lücken?</small></div><span class="st"><span class="pip a"></span>Shop veraltet</span></li>
+                  <li><div><b>Offene Zugänge</b><small>Welche Anmeldeseiten und Dienste sind erreichbar?</small></div><span class="st"><span class="pip r"></span>1 ohne Schutz</span></li>
+                  <li><div><b>Datenlecks</b><small>Tauchen Ihre Adressen in bekannten Sammlungen auf?</small></div><span class="st"><span class="pip r"></span>2 Passwörter</span></li>
+                  <li><div><b>Vergessene Systeme</b><small>Gibt es Subdomains, von denen niemand mehr weiß?</small></div><span class="st"><span class="pip r"></span>1 gefunden</span></li>
+                </ul>
+              </div>
+              <div>
+                <div class="p-h"><h3>Erreichbare Systeme</h3><span>7 gefunden</span></div>
+                <table class="hosts">
+                  <tbody>
+                    <tr class="hot"><td>test.musterbau-gmbh.de</td><td>Testsystem</td><td><span class="pip r" role="img" aria-label="dringend"></span></td></tr>
+                    <tr><td>mail.musterbau-gmbh.de</td><td>Mailserver</td><td><span class="pip a" role="img" aria-label="bald"></span></td></tr>
+                    <tr><td>shop.musterbau-gmbh.de</td><td>Onlineshop</td><td><span class="pip a" role="img" aria-label="bald"></span></td></tr>
+                    <tr><td>www.musterbau-gmbh.de</td><td>Webseite</td><td><span class="pip g" role="img" aria-label="in Ordnung"></span></td></tr>
+                    <tr><td>portal.musterbau-gmbh.de</td><td>Kundenportal</td><td><span class="pip g" role="img" aria-label="in Ordnung"></span></td></tr>
+                    <tr><td>vpn.musterbau-gmbh.de</td><td>Fernzugang</td><td><span class="pip g" role="img" aria-label="in Ordnung"></span></td></tr>
+                    <tr><td>m365 · cloud</td><td>Microsoft 365</td><td><span class="pip g" role="img" aria-label="in Ordnung"></span></td></tr>
+                  </tbody>
+                </table>
+                <p class="p-note">Alles ermittelt aus öffentlich sichtbaren Daten. Wir melden uns nirgends an und dringen in kein System ein.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ansicht 2 -->
+          <div class="pane p2">
+            <div class="pane-in">
+              <div>
+                <figure class="doc" aria-label="Beispiel eines Prüfberichts">
+                  <div class="doc-head"><span class="b"><img src="../../assets/logos/nxtyou-mark.svg" alt="">NXT SECURE · Prüfbericht</span><span>Vertraulich</span></div>
+                  <div class="doc-title">
+                    <div><b>musterbau-gmbh.de</b><span>Geprüft am 27.11.2026 · Fall NXS-2026-4F7K</span></div>
+                    <div class="grade" aria-label="Gesamtnote C">C</div>
+                  </div>
+                  <div class="doc-sec">
+                    <h4>Dringend</h4>
+                    <div class="finding"><span class="pip r"></span><div><b>Vergessenes Testsystem offen erreichbar</b><small>test.musterbau-gmbh.de · seit 2023 · Anmeldeseite ohne Schutz</small></div><em>ca. 1 Std.</em></div>
+                    <div class="finding"><span class="pip r"></span><div><b>Zwei Mitarbeiter-Passwörter in Datenleck</b><small>Sammlung aus 2025 · Konten noch aktiv</small></div><em>ca. 1 Std.</em></div>
+                  </div>
+                  <div class="doc-sec">
+                    <h4>Bald</h4>
+                    <div class="finding"><span class="pip a"></span><div><b>Absender lässt sich fälschen</b><small>DMARC fehlt · mail</small></div><em>ca. 30 Min.</em></div>
+                    <div class="finding"><span class="pip a"></span><div><b>Shop-Software veraltet</b><small>Version öffentlich sichtbar</small></div><em>ca. 2 Std.</em></div>
+                  </div>
+                  <div class="doc-foot"><span>Seite 1 von 6</span><span>Ihre IT kann 3 von 4 Punkten selbst beheben</span></div>
+                </figure>
+              </div>
+              <div>
+                <div class="p-h"><h3>Gesamtnote C</h3><span>7 Systeme · 6 Bereiche</span></div>
+                <div class="dist">
+                  <div class="dist-bar" aria-hidden="true"><i style="flex:2;background:var(--red)"></i><i style="flex:2;background:var(--amber)"></i><i style="flex:3;background:var(--green)"></i></div>
+                  <ul>
+                    <li><span><i class="pip r"></i>Dringend</span><b>2</b></li>
+                    <li><span><i class="pip a"></i>Bald</span><b>2</b></li>
+                    <li><span><i class="pip g"></i>In Ordnung</span><b>3</b></li>
+                  </ul>
+                </div>
+                <ul class="contains">
+                  <li>Jeder Befund in Klartext, bewertet nach Risiko für Ihr Geschäft</li>
+                  <li>Aufwand je Maßnahme, damit Ihre IT planen kann</li>
+                  <li>Ein Link, über den Sie bei Bedarf einen Termin buchen</li>
+                </ul>
+                <p class="p-note">Der Bericht geht nur an eine Adresse unter Ihrer eigenen Domain.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ansicht 3 -->
+          <div class="pane p3">
+            <div class="pane-in">
+              <div>
+                <div class="p-h"><h3>Lage über fünf Monate</h3><span>monatlich geprüft</span></div>
+                <div class="chart">
+                  <svg viewBox="0 0 480 250" role="img" aria-label="Verlauf der Sicherheitslage von Juli bis November, im Oktober ein neuer Befund">
+                    <defs><linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#879DC4" stop-opacity=".28"/><stop offset="1" stop-color="#879DC4" stop-opacity="0"/></linearGradient></defs>
+                    <g stroke="rgba(255,255,255,.06)"><path d="M0 40h480M0 100h480M0 160h480M0 220h480"/></g>
+                    <path d="M10 150 L125 152 L240 148 L355 70 L470 182 L470 220 L10 220Z" fill="url(#wf)"/>
+                    <path d="M10 150 L125 152 L240 148 L355 70 L470 182" fill="none" stroke="#B1BFD8" stroke-width="1.8"/>
+                    <circle cx="10" cy="150" r="3.5" fill="#B1BFD8"/><circle cx="125" cy="152" r="3.5" fill="#B1BFD8"/><circle cx="240" cy="148" r="3.5" fill="#B1BFD8"/><circle cx="470" cy="182" r="5" fill="#8FC2A4"/>
+                    <text x="462" y="206" text-anchor="end" style="fill:#8FC2A4">geschlossen</text>
+                    <circle cx="355" cy="70" r="6" fill="#E5847B"/><circle cx="355" cy="70" r="13" fill="none" stroke="#E5847B" stroke-opacity=".4"/>
+                    <text x="355" y="44" text-anchor="middle" style="fill:#E5847B">shop-alt</text>
+                    <text x="10" y="244">Jul</text><text x="125" y="244" text-anchor="middle">Aug</text><text x="240" y="244" text-anchor="middle">Sep</text><text x="355" y="244" text-anchor="middle">Okt</text><text x="470" y="244" text-anchor="end">Nov</text>
+                  </svg>
+                </div>
+                <p class="p-note">Die Linie zeigt die Angriffsfläche: je höher, desto mehr ist von außen offen. Jedes Update und jede neue Subdomain verändert sie.</p>
+              </div>
+              <div>
+                <div class="p-h"><h3>Meldungen</h3><span>letzte 3</span></div>
+                <ul class="log">
+                  <li><time datetime="2026-11-03">03.11.2026</time><div><b><span class="pip g"></span>Nachgeprüft, geschlossen</b><small>shop-alt.musterbau-gmbh.de abgeschaltet, DMARC eingerichtet</small></div></li>
+                  <li><time datetime="2026-10-14">14.10.2026</time><div><b><span class="pip r"></span>Neues System erreichbar</b><small>shop-alt.musterbau-gmbh.de · alte Shop-Version · Geschäftsführung informiert</small></div></li>
+                  <li><time datetime="2026-09-02">02.09.2026</time><div><b><span class="pip g"></span>Monatliche Prüfung</b><small>keine Veränderung</small></div></li>
+                </ul>
+                <p class="p-note">Monatliche Prüfung, Bericht pro Quartal. Wenn sich etwas verschlechtert, melden wir uns sofort.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div><small>Tag 0 bis 2</small><b>Prüfen</b><p>Wir erfassen Ihre Außenansicht und bewerten jeden Befund nach Risiko für Ihr Geschäft.</p></div>
+      <div><small>nach Absprache</small><b>Beheben</b><p>Wir schließen die Lücken zum Festpreis oder geben Ihrer IT eine klare Anleitung.</p></div>
+      <div><small>laufend</small><b>Überwachen</b><p>Wir behalten Ihre Lage im Blick und melden uns rechtzeitig. Sie können nach jedem Schritt aufhören.</p></div>
+    </div>
+    <div class="lb-cta">
+      <a class="btn btn-light" href="#kontakt">Sicherheitscheck anfragen</a>
+      <small>Der Bericht geht nur an eine Adresse Ihrer eigenen Domain.</small>
+    </div>
+  </div>
+</section>
+
+<!-- 3 LEISTUNGEN -->
+<section class="sec rule" id="leistungen" aria-labelledby="l-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker">Leistungen</span>
+        <h2 id="l-h">Von der ersten Prüfung <span class="tone">bis zur laufenden Überwachung.</span></h2>
+      </div>
+      <p class="lead">Fünf Leistungen mit klarem Umfang. Sie beginnen dort, wo Sie gerade stehen, und hören auf, wann Sie wollen.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-row">
+        <div><h3>Sicherheitscheck</h3><span class="meta">Kostenloser Einstieg · Bericht in 48 Std.</span></div>
+        <div><p>Wir prüfen, was über Ihre Domain öffentlich erreichbar ist, und schicken Ihnen einen Bericht mit Note, Befunden und Maßnahmen. Ohne Installation, ohne Zugangsdaten, ohne Vertrag.</p><a class="arrow-link" href="#check">Beispiel ansehen <span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="svc-row">
+        <div><h3>Behebung und Härtung</h3><span class="meta">Festpreis · vorher vereinbart</span></div>
+        <div><p>Wir schließen die Befunde zum Festpreis, allein oder zusammen mit Ihrer IT. Danach prüfen wir nach, ob die Lücke wirklich zu ist.</p></div>
+      </div>
+      <div class="svc-row">
+        <div><h3>Laufende Überwachung</h3><span class="meta">Monatliche Prüfung · Bericht pro Quartal</span></div>
+        <div><p>Jedes Update und jede neue Subdomain verändert Ihre Lage. Wir prüfen monatlich und melden uns, wenn sich etwas verschlechtert.</p></div>
+      </div>
+      <div class="svc-row">
+        <div><h3>Sichere Software</h3><span class="meta">Code · Apps · Schnittstellen</span></div>
+        <div><p>Software zu bauen ist unser Kerngeschäft. Wir prüfen Apps, Portale und Schnittstellen auf Schwachstellen im Code und im Rechtekonzept.</p></div>
+      </div>
+      <div class="svc-row">
+        <div><h3>NIS2-Einordnung</h3><span class="meta">Zusammen mit Ihrer Kanzlei</span></div>
+        <div><p>Wir klären, ob Ihr Unternehmen unter das Gesetz fällt, und zeigen die Lücken zu den Pflichten. Die rechtliche Bewertung übernimmt Ihre Kanzlei.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 MELDUNGEN -->
+<section class="sec rule" id="meldungen" aria-labelledby="m-h">
+  <div class="wrap">
+    <div class="head center">
+      <span class="kicker">Wie wir Lücken melden</span>
+      <h2 id="m-h">Sie haben Post von uns bekommen? <span class="tone">So prüfen Sie, ob sie echt ist.</span></h2>
+      <p class="lead" style="margin-top:28px">Wenn wir in öffentlich sichtbaren Daten auf ein Sicherheitsproblem stoßen, sagen wir dem Unternehmen Bescheid. So eine Nachricht kommt unerwartet, und Misstrauen ist die richtige Reaktion. Deshalb sieht jede Meldung von uns gleich aus.</p>
+    </div>
+
+    <div class="mail-stage">
+      <figure class="mail" aria-label="Beispiel einer Meldung von NXT SECURE mit vier markierten Merkmalen">
+        <div class="mail-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Posteingang</span><em>Beispiel</em></div>
+        <div class="mail-in">
+          <div class="m-head">
+            <div class="m-row"><span>Von</span><b>NXT SECURE &lt;sicherheit@nxtyou.de&gt;</b></div>
+            <div class="m-row"><span>An</span><b>geschaeftsfuehrung@musterbau-gmbh.de</b></div>
+            <div class="m-subj"><span class="mk" aria-label="Merkmal 1">1</span><mark>[NXS-2026-4F7K]</mark> Sicherheitshinweis zu musterbau-gmbh.de</div>
+          </div>
+          <div class="m-body">
+            <p>Guten Tag Frau Berger,</p>
+            <p class="mk-at"><span class="mk" aria-label="Merkmal 2">2</span>bei einer Prüfung öffentlich sichtbarer Daten sind wir auf ein Sicherheitsproblem bei <b>musterbau-gmbh.de</b> gestoßen. Ein System ist von außen erreichbar, das es vermutlich nicht sein sollte.</p>
+            <p>Die Details schicken wir Ihnen oder Ihrer IT gern an eine Adresse unter Ihrer Domain. Sie können uns auch über die Nummer im Impressum der NXT YOU GmbH anrufen.</p>
+            <p class="sig mk-at"><span class="mk" aria-label="Merkmal 3">3</span>Valentin Seeger<span>NXT SECURE · NXT YOU GmbH · HRB 265113</span></p>
+          </div>
+          <div class="m-foot"><span class="mk" aria-label="Merkmal 4">4</span><span class="pip g"></span>Keine Anhänge</div>
+        </div>
+      </figure>
+    </div>
+
+    <ol class="legend">
+      <li><span class="n" aria-hidden="true">1</span><div><b>Fall-Nummer im Betreff</b><span>Jede Meldung hat eine eigene Nummer im Format NXS-2026-4F7K. Die können Sie bei uns nachfragen.</span></div></li>
+      <li><span class="n" aria-hidden="true">2</span><div><b>Nur die Domain, kein Detail</b><span>Was genau offen ist, steht nicht in der Mail. Das schicken wir nur an eine Adresse Ihrer Domain.</span></div></li>
+      <li><span class="n" aria-hidden="true">3</span><div><b>Ein Mensch mit Namen</b><span>Jede Meldung unterschreibt jemand aus unserem Team. Die Personen finden Sie weiter unten.</span></div></li>
+      <li><span class="n" aria-hidden="true">4</span><div><b>Kein Anhang, kein Link zum Anmelden</b><span>Wir fragen nie nach Passwörtern oder Fernzugriff und verlangen kein Geld.</span></div></li>
+    </ol>
+
+    <div class="verify">
+      <div><b>Fall-Nummer prüfen</b><p>Nennen Sie uns die Nummer aus der Nachricht, zum Beispiel <span class="mono">NXS-2026-4F7K</span>. Wir bestätigen Ihnen, ob sie von uns stammt.</p></div>
+      <a class="btn btn-light" href="#kontakt" data-case>Fall-Nummer angeben</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5 UNTERNEHMEN -->
+<section class="sec rule" id="unternehmen" aria-labelledby="a-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker">Hinter NXT SECURE</span>
+        <h2 id="a-h">Ein neuer Name. <span class="tone">Kein neues Unternehmen.</span></h2>
+      </div>
+      <div>
+        <p class="lead">NXT SECURE ist das Sicherheitsteam der NXT YOU GmbH. Seit 2018 bauen wir Software für Mittelstand und Konzerne. Wer Systeme baut, weiß, wo sie brechen.</p>
+      </div>
+      <div class="nums">
+        <div><b>250+</b><span>Softwareprojekte</span></div>
+        <div><b>4,8/5</b><span>Kundenbewertung</span></div>
+      </div>
+    </div>
+
+    <p class="register" aria-label="Registerdaten">
+      <span>NXT YOU GmbH</span><span>HRB 265113 · Amtsgericht München</span><span>gegründet 2018</span><span>Berlin · München</span>
+    </p>
+
+    <div class="wall">
+      <div class="wl">Ausgezeichnet</div>
+      <div class="span2"><img src="../../assets/img/gwa.avif" alt="German Web Awards 2024, Official Winner" loading="lazy" class="xl"></div>
+      <div><img src="../../assets/img/missiontop5.avif" alt="Mission Top Five" loading="lazy"></div>
+      <div><img src="../../assets/img/awwwards.avif" alt="Awwwards" loading="lazy" class="sm"></div>
+      <div class="wl">Verbände und Partner</div>
+      <div><img src="../../assets/img/bitmi.avif" alt="BITMi, Bundesverband IT-Mittelstand e.V." loading="lazy" class="lg"></div>
+      <div><img src="../../assets/img/senat.avif" alt="Senat der Wirtschaft" loading="lazy"></div>
+      <div><img src="../../assets/img/bmbf.avif" alt="Bundesministerium für Bildung und Forschung" loading="lazy" class="lg"></div>
+      <div><img src="../../assets/img/fortschrittcenter.avif" alt="Fortschrittcenter Mittelstand" loading="lazy"></div>
+      <div class="wl">Bekannt aus</div>
+      <div><img src="../../assets/img/forbes.avif" alt="Forbes" loading="lazy"></div>
+      <div><img src="../../assets/img/businesspunk.avif" alt="Business Punk" loading="lazy" class="lg"></div>
+      <div><img src="../../assets/img/prosieben.avif" alt="ProSieben" loading="lazy"></div>
+      <div><img src="../../assets/img/laureus.avif" alt="Laureus" loading="lazy" class="xl"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 TEAM -->
+<section class="sec rule" id="team" aria-labelledby="u-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker">Team und Standorte</span>
+        <h2 id="u-h">Menschen, die Sie <span class="tone">anrufen können.</span></h2>
+      </div>
+      <p class="lead">Kein Callcenter und keine anonyme Plattform. Sie sprechen mit dem Team, das auch Ihre Prüfung macht.</p>
+    </div>
+    <div class="people">
+      <figure class="person"><div class="ph"><img src="../../assets/team/t_clemens.avif" alt="Clemens Kauschke" loading="lazy"></div><figcaption><b>Clemens Kauschke</b><span>Geschäftsführer und Gründer</span></figcaption></figure>
+      <figure class="person"><div class="ph"><img src="../../assets/team/t_marin.avif" alt="Marin Delija" loading="lazy"></div><figcaption><b>Marin Delija</b><span>CTO</span></figcaption></figure>
+      <figure class="person"><div class="ph"><img src="../../assets/team/t_valentin.png" alt="Valentin Seeger" loading="lazy"></div><figcaption><b>Valentin Seeger</b><span>Technical Lead</span></figcaption></figure>
+      <figure class="person"><div class="ph"><img src="../../assets/team/t_julian.avif" alt="Julian Förster" loading="lazy"></div><figcaption><b>Julian Förster</b><span>COO</span></figcaption></figure>
+    </div>
+    <div class="places">
+      <div class="places-t"><small>Standorte</small><b>Berlin und München.</b><span>Sie erreichen uns in Berlin und am Firmensitz bei München. Beide Büros gehören zur NXT YOU GmbH.</span></div>
+      <figure class="place"><div class="ph"><img src="../../assets/img/office-berlin.avif" alt="Büro der NXT YOU in Berlin" loading="lazy"></div><figcaption><small>Standort</small><b>Berlin</b><span>Atrium Tower</span></figcaption></figure>
+      <figure class="place"><div class="ph"><img src="../../assets/img/office-munich.avif" alt="Büro der NXT YOU in München" loading="lazy"></div><figcaption><small>Firmensitz</small><b>München</b><span>Grünwald bei München</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7 STIMMEN -->
+<section class="sec rule" aria-labelledby="s-h">
+  <div class="wrap">
+    <span class="kicker" id="s-h">Was Kunden über die Zusammenarbeit sagen</span>
+    <figure class="q-main">
+      <blockquote>„In 20 Jahren Logistik habe ich nicht gedacht, dass eine simple App unser Grundproblem lösen könnte. Die Ersparnis ist beeindruckend, aber dass unser Team endlich wirklich zusammenarbeitet, ist unbezahlbar.“</blockquote>
+      <figcaption><img src="../../assets/team/leo-wilmering.png" alt="Leo Wilmering" loading="lazy"><div><b>Leo Wilmering</b><span>Unternehmensinhaber, Wilmering Verwaltungs GmbH</span></div></figcaption>
+    </figure>
+    <div class="q-more">
+      <figure>
+        <blockquote>„Ich habe im Laufe meiner Karriere mit mehreren Dienstleistern und externen Partnern zusammengearbeitet und noch NIE wurde das Wort Partnerschaft so gelebt wie mit NXT YOU!“</blockquote>
+        <figcaption><b>Tom Teichmann</b> · Founder und CEO, Azqira</figcaption>
+      </figure>
+      <figure>
+        <blockquote>„Ein so hohes Maß an Kommunikation, Qualität und Schnelligkeit habe ich noch in keiner Partnerschaft erlebt.“</blockquote>
+        <figcaption><b>Michelle Meidl</b> · Kundin der NXT YOU GmbH</figcaption>
+      </figure>
+    </div>
+    <p class="q-note">Stimmen aus Softwareprojekten der NXT YOU GmbH. Dasselbe Team arbeitet jetzt an Ihrer Sicherheit.</p>
+  </div>
+</section>
+
+<!-- 8 WISSEN -->
+<section class="sec rule" id="wissen" aria-labelledby="w-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker">Wissen</span>
+        <h2 id="w-h">Sicherheit, <span class="tone">verständlich erklärt.</span></h2>
+      </div>
+      <p class="lead">Für Geschäftsführer, die mitreden wollen, ohne selbst Administrator zu werden.</p>
+    </div>
+    <div class="posts">
+      <a class="post" href="../../wissen/nis2.html">
+        <span class="cat">Regulierung · 6 Min.</span>
+        <h3>NIS2 gilt. Betrifft es Ihr Unternehmen?</h3>
+        <p>Rund 29.500 Organisationen sind betroffen. So finden Sie heraus, ob Sie dazugehören.</p>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="post" href="../../wissen/dmarc.html">
+        <span class="cat">E-Mail · 5 Min.</span>
+        <h3>Wie Betrüger im Namen Ihrer Geschäftsführung schreiben</h3>
+        <p>Drei DNS-Einträge entscheiden, ob jemand mit Ihrer Absenderadresse Mails verschicken kann.</p>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="post" href="../../wissen/vergessene-systeme.html">
+        <span class="cat">Angriffsfläche · 5 Min.</span>
+        <h3>Das Testsystem, an das sich niemand erinnert</h3>
+        <p>Alte Subdomains gehören zu den häufigsten Einfallstoren. Warum sie entstehen und wie Sie sie finden.</p>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 9 FAQ -->
+<section class="sec rule" id="fragen" aria-labelledby="f-h">
+  <div class="wrap faq">
+    <div>
+      <span class="kicker">Häufige Fragen</span>
+      <h2 id="f-h">Was Geschäftsführer uns <span class="tone">zuerst fragen.</span></h2>
+      <p class="lead" style="margin-top:26px">Ihre Frage ist nicht dabei? Rufen Sie uns an.</p>
+      <a class="faq-call" href="tel:+4917680649500"><span>Direkt anrufen</span><b>+49 176 80649500</b></a>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Was machen Sie bei der Prüfung genau?</summary>
+        <div class="ans"><p>Wir werten aus, was jeder im Internet über Ihre Domain sehen kann: DNS-Einträge, Zertifikate, die Antworten Ihrer Webseite und Ihres Mailservers sowie bekannte Sammlungen aus Datenlecks. Wir melden uns nirgends an und dringen in kein System ein.</p></div>
+      </details>
+      <details>
+        <summary>Müssen wir etwas installieren oder Zugänge freigeben?</summary>
+        <div class="ans"><p>Nein. Wir brauchen nur Ihre Domain und eine geschäftliche E-Mail-Adresse unter dieser Domain.</p></div>
+      </details>
+      <details>
+        <summary>Warum geht der Bericht nur an unsere eigene Domain?</summary>
+        <div class="ans"><p>Damit niemand einen Bericht über ein fremdes Unternehmen anfordern kann. In falschen Händen wäre er eine Anleitung für Angreifer.</p></div>
+      </details>
+      <details>
+        <summary>Worin unterscheidet sich der Check von einem Penetrationstest?</summary>
+        <div class="ans"><p>Ein Penetrationstest greift Ihre Systeme mit Ihrem schriftlichen Auftrag aktiv an und dauert Tage bis Wochen. Der Check zeigt in 48 Stunden die Außenansicht. Wenn er ernsten Bedarf zeigt, kann ein Penetrationstest der nächste Schritt sein.</p></div>
+      </details>
+      <details>
+        <summary>Was kostet es, wenn wir danach Unterstützung wollen?</summary>
+        <div class="ans"><p>Das hängt von den Befunden ab. Sie bekommen vorher ein Angebot zum Festpreis. Viele Punkte aus dem Bericht kann Ihre IT auch selbst beheben, und das sagen wir Ihnen dann auch.</p></div>
+      </details>
+      <details>
+        <summary>Was passiert mit unseren Daten?</summary>
+        <div class="ans"><p>Wir verarbeiten Ihre Angaben und die Prüfergebnisse in Deutschland und nur für den Bericht. Ohne Zusammenarbeit löschen wir sie nach 90 Tagen. Auf Wunsch unterschreiben wir vor dem Gespräch eine Verschwiegenheitserklärung.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 10 KONTAKT -->
+<section class="sec contact" id="kontakt" aria-labelledby="k-h">
+  <div class="beams" aria-hidden="true"></div>
+  <div class="wrap contact-grid">
+    <div>
+      <span class="kicker">Kontakt</span>
+      <h2 id="k-h">Sprechen wir über <span class="tone">Ihre Sicherheit.</span></h2>
+      <p class="lead" style="margin-top:26px">Fordern Sie den kostenlosen Sicherheitscheck an. Danach passiert Folgendes:</p>
+      <ol class="next">
+        <li><div><b>Wir prüfen Ihre Domain</b><span>von außen, ohne Zugang und ohne Eingriff</span></div></li>
+        <li><div><b>Sie bekommen den Bericht</b><span>innerhalb von 48 Stunden per E-Mail</span></div></li>
+        <li><div><b>Sie entscheiden</b><span>über einen Link in der Mail buchen Sie bei Bedarf einen Termin</span></div></li>
+      </ol>
+      <div class="direct">
+        <a href="tel:+4917680649500"><span>Telefon</span><b>+49 176 80649500</b></a>
+        <a href="mailto:info@nxtyou.de"><span>E-Mail</span><b>info@nxtyou.de</b></a>
+      </div>
+    </div>
+
+    <div class="form-card" id="formcard">
+      <form id="checkform" novalidate>
+        <h3>Sicherheitscheck anfragen</h3>
+        <p class="sub">Kostenlos und ohne Vertrag. Dauert etwa eine Minute.</p>
+        <div class="fields">
+          <div class="field">
+            <label for="f-firma">Unternehmen</label>
+            <input id="f-firma" name="firma" type="text" autocomplete="organization" required>
+            <span class="err">Bitte den Firmennamen eingeben.</span>
+          </div>
+          <div class="field">
+            <label for="f-domain">Domain</label>
+            <input id="f-domain" name="domain" type="text" inputmode="url" autocomplete="url" placeholder="musterbau-gmbh.de" required>
+            <span class="err">Bitte eine Domain wie musterbau-gmbh.de eingeben.</span>
+          </div>
+          <div class="field">
+            <label for="f-name">Ihr Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <span class="err">Bitte Ihren Namen eingeben.</span>
+          </div>
+          <div class="field">
+            <label for="f-tel">Telefon <span class="opt">(optional)</span></label>
+            <input id="f-tel" name="telefon" type="tel" autocomplete="tel">
+          </div>
+          <div class="field full">
+            <label for="f-mail">Geschäftliche E-Mail</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="name@musterbau-gmbh.de" required aria-describedby="mail-hint">
+            <span class="hint" id="mail-hint">Der Bericht geht nur an eine Adresse unter Ihrer Domain.</span>
+            <span class="err">Bitte eine Adresse unter der oben genannten Domain angeben.</span>
+          </div>
+          <details class="case-toggle" id="case">
+            <summary>Ich habe eine Nachricht mit Fall-Nummer erhalten</summary>
+            <div class="field">
+              <label for="f-fall">Fall-Nummer</label>
+              <input id="f-fall" name="fallnummer" type="text" placeholder="NXS-2026-XXXX" autocomplete="off" spellcheck="false">
+              <span class="err">Format: NXS-2026-XXXX</span>
+            </div>
+          </details>
+          <label class="check-box" id="c-auth"><input type="checkbox" name="berechtigt" required><span>Ich bin berechtigt, die Prüfung für dieses Unternehmen anzufragen, und habe die <a href="https://nxtyou.de/privacy" rel="noopener">Datenschutzhinweise</a> gelesen.</span></label>
+          <div class="submit-row">
+            <button class="btn btn-light" type="submit">Check anfragen</button>
+            <small>Keine Weitergabe an Dritte.</small>
+          </div>
+        </div>
+      </form>
+
+      <div class="success" role="status" aria-live="polite">
+        <div class="ok"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8FC2A4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <h3>Danke, Ihre Anfrage ist da.</h3>
+        <ol>
+          <li><span>Wir prüfen <b id="s-domain">Ihre Domain</b> von außen.</span></li>
+          <li><span>Innerhalb von 48 Stunden kommt der Bericht an <b id="s-mail">Ihre Adresse</b>.</span></li>
+          <li><span>In der Mail finden Sie einen Link, über den Sie einen Termin mit uns buchen können.</span></li>
+        </ol>
+        <p class="ref">Ihre Referenz: <code id="s-ref">NXS</code>. Unsere Mail trägt dieselbe Nummer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" aria-label="NXT SECURE, nach oben"><img src="../../assets/logos/nxtyou-mark.svg" alt="" width="30" height="18"><span class="brand-text"><span class="brand-name">NXT SECURE</span><span class="brand-sub">by NXT YOU GmbH</span></span></a>
+        <p>IT-Sicherheit für den deutschen Mittelstand. Eine Marke der NXT YOU GmbH. Diese Seite setzt keine Cookies.</p>
+      </div>
+      <div>
+        <h4>Leistungen</h4>
+        <ul>
+          <li><a href="#check">Sicherheitscheck</a></li>
+          <li><a href="#leistungen">Behebung und Härtung</a></li>
+          <li><a href="#leistungen">Laufende Überwachung</a></li>
+          <li><a href="#leistungen">NIS2-Einordnung</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Unternehmen</h4>
+        <ul>
+          <li><a href="#team">Team und Standorte</a></li>
+          <li><a href="#meldungen">Wie wir Lücken melden</a></li>
+          <li><a href="#wissen">Wissen</a></li>
+          <li><a href="https://nxtyou.de" rel="noopener">NXT YOU GmbH</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="tel:+4917680649500">+49 176 80649500</a></li>
+          <li><a href="mailto:info@nxtyou.de">info@nxtyou.de</a></li>
+          <li><a href="https://nxtyou.de/impressum" rel="noopener">Impressum</a></li>
+          <li><a href="https://nxtyou.de/privacy" rel="noopener">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 NXT YOU GmbH · HRB 265113, Amtsgericht München</span>
+      <span>Alle Werte zur Musterbau GmbH sind Beispiele einer fiktiven Firma.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/site.js?v=13"></script>
+</body>
+</html>
