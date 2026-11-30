@@ -3,270 +3,289 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NXT SECURE · Konzept der Sicherheitsmarke</title>
+<title>NXT SECURE · Konzept (intern)</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#020203">
+<meta name="theme-color" content="#0C0C10">
 <link rel="icon" href="assets/logos/nxtyou-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="preload" href="assets/fonts/Satoshi-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=12">
 <style>
-  .doc{max-width:900px;margin:0 auto;padding:0 32px}
-  .doc-hero{padding:80px 0 56px;border-bottom:1px solid var(--line)}
-  .doc-hero h1{font-size:clamp(38px,4.6vw,58px);margin:22px 0 20px}
-  .toc{display:grid;grid-template-columns:1fr 1fr;gap:6px 32px;margin-top:36px;padding:24px 26px;border:1px solid var(--line);border-radius:16px;background:var(--glass)}
-  .toc a{text-decoration:none;color:var(--text-2);font-size:15px;padding:4px 0}
+  .k-hero{padding:96px 0 72px;border-bottom:1px solid var(--line)}
+  .k-hero h1{font-size:clamp(40px,5.4vw,68px);max-width:980px;margin-top:26px}
+  .k-hero .lead{max-width:720px;margin-top:26px}
+  .k-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .k-meta span{font-size:13px;color:var(--text-2);border:1px solid var(--line-2);border-radius:999px;padding:6px 13px}
+  .k-layout{display:grid;grid-template-columns:230px 1fr;gap:72px;padding:72px 0 120px}
+  .k-layout>div{min-width:0}
+  .toc{position:sticky;top:104px;align-self:start}
+  .toc a{display:block;padding:7px 0;font-size:14.5px;color:var(--muted);text-decoration:none}
   .toc a:hover{color:var(--text)}
-  .toc span{font-family:var(--mono);color:var(--peri);font-size:12px;margin-right:10px}
-  .ch{padding:72px 0;border-bottom:1px solid var(--line)}
-  .ch h2{font-size:clamp(28px,3vw,38px);margin:14px 0 22px}
-  .ch h3{margin:36px 0 12px;font-size:20px}
-  .ch p{color:var(--text-2);margin-top:14px}
-  .ch p:first-of-type{margin-top:0}
-  .ch ul.l{margin:14px 0 0;padding-left:20px;color:var(--text-2)}
-  .ch ul.l li{margin:8px 0}
+  .toc a b{display:inline-block;width:28px;color:var(--peri);font-weight:700;font-variant-numeric:tabular-nums}
+  .ch{padding-bottom:72px;margin-bottom:72px;border-bottom:1px solid var(--line)}
+  .ch:last-child{border-bottom:0;margin-bottom:0}
+  .ch h2{font-size:clamp(28px,3vw,40px);margin-top:14px}
+  .ch h3{font-size:19px;margin:36px 0 10px}
+  .ch h2+p,.ch h2+.grid2,.ch h2+.callout{margin-top:20px}
+  .ch p,.ch li{color:var(--text-2);font-size:17px;line-height:1.68}
+  .ch p+p{margin-top:16px}
+  .ch ul,.ch ol{padding-left:22px;margin:14px 0}
+  .ch li{margin:7px 0}
   .ch b{color:var(--text)}
-  .box{margin-top:24px;border:1px solid var(--line-2);border-radius:16px;padding:24px 26px;background:var(--glass)}
-  .box.warn{border-color:rgba(226,180,92,.35);background:rgba(226,180,92,.05)}
-  .box.warn .eyebrow{color:var(--sev-mid)}
-  .box.key{border-color:rgba(135,157,196,.4);background:rgba(135,157,196,.07)}
-  .box p{margin-top:10px}
-  .tbl{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
-  .tbl th{text-align:left;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line-2)}
-  .tbl td{padding:14px 12px;border-bottom:1px solid var(--line);color:var(--text-2);vertical-align:top}
-  .tbl td:first-child{color:var(--text);font-weight:500}
-  .tbl-wrap{overflow-x:auto}
-  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
-  .flow div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--glass);font-size:14px;color:var(--text-2)}
-  .flow b{display:block;font-size:15px;margin-bottom:6px}
-  .flow small{display:block;font-family:var(--mono);color:var(--peri);margin-bottom:8px}
-  .script{margin-top:18px;border-left:2px solid var(--peri);padding:4px 0 4px 20px;color:var(--text-2);font-size:16px}
-  .script p{margin-top:10px}
-  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-  .tags span{font-size:12.5px;border:1px solid var(--line-2);border-radius:999px;padding:5px 11px;color:var(--text-2)}
-  .check-l{list-style:none;margin:18px 0 0;padding:0}
-  .check-l li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--text-2)}
-  .check-l li::before{content:"";width:16px;height:16px;border:1.5px solid var(--peri-line);border-radius:4px;margin-top:4px}
-  .src-l{font-size:14px;color:var(--muted)}
-  .src-l a{color:var(--text-2)}
-  @media (max-width:680px){.doc{padding:0 20px}.toc,.flow{grid-template-columns:1fr}}
+  .big{font-size:clamp(22px,2.2vw,28px)!important;line-height:1.4!important;color:var(--text)!important;font-weight:500;letter-spacing:-.015em}
+  .callout{margin:30px 0;padding:24px 26px;border-radius:18px;border:1px solid var(--line-2);background:var(--glass)}
+  .callout.warn{border-color:rgba(226,184,106,.35);background:rgba(226,184,106,.05)}
+  .callout p{font-size:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  .tile{padding:22px 24px;border-radius:16px;border:1px solid var(--line);background:var(--glass)}
+  .tile b{display:block;font-size:16px}
+  .tile p{font-size:15px!important;margin-top:6px}
+  .shift{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:26px;border:1px solid var(--line-2);border-radius:18px;overflow:hidden}
+  .shift div{padding:22px 24px}
+  .shift div:first-child{border-right:1px solid var(--line);background:rgba(229,132,123,.04)}
+  .shift h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .shift ul{list-style:none;padding:0;margin:12px 0 0}
+  .shift li{font-size:15.5px;padding:7px 0;border-top:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}
+  th{text-align:left;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 14px 12px 0;border-bottom:1px solid var(--line-2)}
+  td{padding:15px 14px 15px 0;border-bottom:1px solid var(--line);color:var(--text-2);vertical-align:top;line-height:1.5}
+  td:first-child{color:var(--text);font-weight:700;white-space:nowrap}
+  .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}
+  .sw{border-radius:14px;border:1px solid var(--line);overflow:hidden}
+  .sw i{display:block;height:64px}
+  .sw span{display:block;padding:10px 12px;font-size:12.5px;color:var(--text-2)}
+  .sw code{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .journey{list-style:none;padding:0!important;margin:26px 0 0!important;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .journey li{margin:0!important;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--glass);font-size:14.5px!important;line-height:1.5!important}
+  .journey li b{display:block;font-size:15.5px;margin-bottom:6px}
+  .journey li small{display:block;color:var(--peri);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+  .script{margin-top:18px;padding:20px 24px;border-left:2px solid var(--peri);background:rgba(135,157,196,.05);border-radius:0 14px 14px 0;font-size:16px;color:var(--text);line-height:1.6}
+  .todo{list-style:none;padding:0!important}
+  .todo li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);margin:0!important}
+  .todo li::before{content:"";width:16px;height:16px;border:1.5px solid var(--peri);border-radius:5px;margin-top:5px}
+  @media (max-width:960px){.k-layout{grid-template-columns:1fr;gap:40px}.toc{position:static;display:none}.journey{grid-template-columns:1fr 1fr}.swatches{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:600px){.grid2,.shift{grid-template-columns:1fr}.shift div:first-child{border-right:0;border-bottom:1px solid var(--line)}.journey{grid-template-columns:1fr}.swatches{grid-template-columns:1fr 1fr}table{font-size:14px}td:first-child{white-space:normal}.tbl{overflow-x:auto}}
 </style>
 </head>
 <body>
-<header class="nav">
+<header class="nav scrolled" id="nav">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Zur Landingpage">
-      <img src="assets/logos/nxtyou-mark.svg" alt="" width="38" height="22">
+    <a class="brand" href="./" aria-label="Zur Website">
+      <img src="assets/logos/nxtyou-mark.svg" alt="" width="30" height="18">
       <span class="brand-text"><span class="brand-name">NXT SECURE</span><span class="brand-sub">Konzept · intern</span></span>
     </a>
-    <a class="btn btn-primary" href="index.html">Zur Landingpage <span class="arr">→</span></a>
+    <div class="nav-cta"><a class="btn btn-glow" href="./">Zur Website</a></div>
   </div>
 </header>
 
-<main class="doc">
-  <section class="doc-hero">
-    <span class="kicker"><span class="dot"></span>Konzept · Stand 30.11.2026</span>
-    <h1>NXT SECURE. <span class="accent">Eine Sicherheitsmarke, die ihr Vertrauen von NXT YOU erbt.</span></h1>
-    <p class="lead">Wie wir aus dem Prüf-Tool eine Marke machen, die ein Geschäftsführer ernst nimmt, wenn wir ihm schreiben, dass bei ihm etwas offen steht. Mit Markenaufbau, Funnel, Erstkontakt, Angebotsleiter und den Punkten, die vor dem Start geklärt sein müssen.</p>
-    <nav class="toc" aria-label="Inhalt">
-      <a href="#k1"><span>01</span>Die Idee in fünf Sätzen</a>
-      <a href="#k2"><span>02</span>Marke und Name</a>
-      <a href="#k3"><span>03</span>Zielgruppe und Kernbotschaft</a>
-      <a href="#k4"><span>04</span>Trust-Architektur</a>
-      <a href="#k5"><span>05</span>Funnel vom Fund bis zum Auftrag</a>
-      <a href="#k6"><span>06</span>Erstkontakt und Recht</a>
-      <a href="#k7"><span>07</span>Angebotsleiter</a>
-      <a href="#k8"><span>08</span>Messen und testen</a>
-      <a href="#k9"><span>09</span>Vor dem Livegang</a>
-      <a href="#k10"><span>10</span>Aufbau der Landingpage</a>
-    </nav>
-  </section>
-
-  <section class="ch" id="k1">
-    <span class="eyebrow">01 · Die Idee</span>
-    <h2>Die Idee in fünf Sätzen</h2>
-    <p>Unser Tool findet von außen Sicherheitslücken bei Unternehmen. Das ist ein starker Türöffner, weil wir mit einem echten, konkreten Befund ins Gespräch kommen statt mit einem Pitch. Das Problem: Eine unerwartete Nachricht über eine Sicherheitslücke sieht exakt aus wie Phishing, und genau das wird die Reaktion sein. Deshalb braucht es eine eigene Marke, die nach Sicherheitsfirma aussieht, ihren Ruf von NXT YOU erbt und das Misstrauen des Empfängers aktiv auflöst. Das Angebot ist ein kostenloser Security-Check mit Bericht per E-Mail, danach bucht der Kunde selbst einen Termin.</p>
-    <div class="box key">
-      <span class="eyebrow">Der zentrale Gedanke</span>
-      <p><b>Wir verkaufen keine Angst, wir verkaufen Klarheit.</b> Jede Sicherheitsfirma zeigt Hacker im Kapuzenpulli und rote Warnlampen. NXT SECURE wirkt wie ein ruhiger Prüfer: nüchtern, belegt, mit festen Regeln. Das passt zum NXT-YOU-Stil und ist im Mittelstand das stärkere Verkaufsargument.</p>
-    </div>
-  </section>
-
-  <section class="ch" id="k2">
-    <span class="eyebrow">02 · Marke</span>
-    <h2>Marke und Name</h2>
-    <h3>Name: NXT SECURE</h3>
-    <p>Kurz, sofort verständlich, und das NXT stellt die Verbindung zur Mutter her. Geschrieben wie die Wortmarke von NXT YOU: Versalien, weit gesperrt. Darunter immer „by NXT YOU GmbH“. Geprüfte Alternativen: NXT SHIELD (bildhafter, aber verspielter) und NXT DEFENSE (zu militärisch für den Mittelstand).</p>
-    <h3>Markenarchitektur: gestützte Marke</h3>
-    <p>NXT SECURE tritt eigenständig auf, sagt aber an jeder Stelle, wer dahinter steht. Das ist der wichtigste Trust-Hebel: Eine neue Sicherheitsfirma ohne Geschichte ist verdächtig. Eine neue Marke eines Software-Unternehmens mit 250+ Projekten seit 2018, Auszeichnungen und Verbandsnähe ist es nicht.</p>
-    <h3>Domain</h3>
-    <p>Am 30.11.2026 per DNS-Abfrage geprüft: <b>nxtsecure.de ist vergeben</b>. Für <b>nxt-secure.de</b> und <b>nxtshield.de</b> gibt es keine Nameserver, sie wirken frei. Das ist kein verbindlicher Registrierungs-Check, also vor dem Kauf beim Registrar bestätigen. Empfehlung: nxt-secure.de sichern und für den Versand eine zweite Domain nutzen, damit die Hauptdomain im Outbound nicht leidet.</p>
-    <h3>Gestaltung</h3>
-    <ul class="l">
-      <li><b>Übernommen von NXT YOU:</b> blaustichiges Schwarz, Periwinkle als einzige Akzentfarbe, Satoshi, Glasflächen mit feinen Linien, Pill-Badges, Lichtbahnen im Hero.</li>
-      <li><b>Neu für Security:</b> eine Ampel aus Rot, Gelb und Grün, aber nur für Befunde, nie als Deko. Monospace-Schrift für Domains, Fall-Nummern und Prüfdaten. Das signalisiert Technik, ohne nach Hacker-Film auszusehen.</li>
-      <li><b>Bewusst weggelassen:</b> Animationen, Schlösser-Stockfotos, Matrix-Grün, Countdown-Timer, Warnbanner. Alles, was nach Druck aussieht, kostet hier Vertrauen.</li>
-    </ul>
-  </section>
-
-  <section class="ch" id="k3">
-    <span class="eyebrow">03 · Zielgruppe</span>
-    <h2>Zielgruppe und Kernbotschaft</h2>
-    <p><b>Wer entscheidet:</b> Geschäftsführung und Inhaber im Mittelstand, ungefähr 20 bis 500 Mitarbeitende, ohne eigene Sicherheitsabteilung. <b>Wer prüft:</b> IT-Leitung oder externer IT-Dienstleister. Die Seite muss beide bedienen: Klartext für die Geschäftsführung, Belastbarkeit für die IT.</p>
-    <p><b>Was sie wollen:</b> wissen, ob sie ein Problem haben, ohne ein Projekt zu starten, ohne Zugänge herauszugeben und ohne sich vor dem eigenen IT-Dienstleister zu blamieren.</p>
-    <p><b>Was sie fürchten:</b> Betrug, Gesichtsverlust, Kosten ohne Ende und dass der Absender selbst der Angreifer ist.</p>
-    <div class="box">
-      <span class="eyebrow">Kernbotschaft</span>
-      <p style="font-size:20px;color:var(--text)">„Wir sehen Ihr Unternehmen so, wie ein Angreifer es sieht.“</p>
-      <p>Sie erklärt in einem Satz, was wir tun, warum es relevant ist und warum wir dafür keinen Zugang brauchen.</p>
-    </div>
-  </section>
-
-  <section class="ch" id="k4">
-    <span class="eyebrow">04 · Trust</span>
-    <h2>Trust-Architektur in vier Ebenen</h2>
-    <p>Vertrauen entsteht hier nicht durch ein Siegel, sondern durch vier Ebenen, die sich gegenseitig stützen. Jede Ebene beantwortet eine Frage, die sich der Empfänger stellt.</p>
-    <div class="tbl-wrap"><table class="tbl">
-      <thead><tr><th>Ebene</th><th>Frage im Kopf des Kunden</th><th>Umsetzung auf der Seite</th></tr></thead>
-      <tbody>
-        <tr><td>Herkunft</td><td>Wer seid ihr überhaupt?</td><td>NXT YOU GmbH mit Impressum, HRB, Standorten Berlin und München, Team mit Gesicht, Auszeichnungen (German Web Awards, Mission Top Five, Awwwards), Verbände und Partner (BITMi, Senat der Wirtschaft, BMBF, Fortschrittcenter Mittelstand), Presse (Forbes, Business Punk, ProSieben), Kundenlogos.</td></tr>
-        <tr><td>Methode</td><td>Was macht ihr mit meinen Systemen?</td><td>Rein passive Prüfung, sechs klar benannte Bereiche, fünf öffentliche Grundsätze, Abgrenzung zum Penetrationstest.</td></tr>
-        <tr><td>Beweis</td><td>Bringt mir das was?</td><td>Beispielbericht direkt im Hero, Aufbau des Berichts, Zahlen von Bitkom und BSI mit Quelle, Kundenstimmen.</td></tr>
-        <tr><td>Anti-Phishing</td><td>Ist das hier Betrug?</td><td>Eigener Abschnitt „Gut, dass Sie misstrauisch sind“: vier Dinge, die wir nie tun, Fall-Nummer in jeder Nachricht, Rückruf über die Nummer im Impressum, Bericht nur an die eigene Domain.</td></tr>
-      </tbody>
-    </table></div>
-    <div class="box key">
-      <span class="eyebrow">Der stärkste Trust-Baustein</span>
-      <p><b>Der Bericht geht nur an eine Adresse unter der geprüften Domain.</b> Das ist gleichzeitig Sicherheitsmaßnahme, Qualitätsfilter für Leads und Beweis, dass wir verstanden haben, worum es geht. Das Formular prüft das schon beim Ausfüllen.</p>
-    </div>
-    <h3>Trust-Lücken, die wir vor dem Start schließen</h3>
-    <ul class="l">
-      <li><b>Wir müssen unseren eigenen Check bestehen.</b> Die Versanddomain braucht SPF, DKIM und DMARC mit Richtlinie reject, aktuelles TLS und alle Sicherheits-Header. Ein Kunde, der uns zurückprüft, darf nichts finden.</li>
-      <li><b>security.txt</b> unter /.well-known/ auf der eigenen Domain, mit Kontakt und Ablaufdatum.</li>
-      <li><b>Eine Festnetznummer</b> zusätzlich zur Mobilnummer. Für Sicherheitsthemen wirkt eine Mobilnummer als einzige Nummer schwächer.</li>
-      <li><b>Sicherheitsnachweise ehrlich aufbauen:</b> Teilnahme an der Allianz für Cyber-Sicherheit des BSI ist ein realistischer erster Schritt. ISO 27001 oder TeleTrusT-Zeichen erst nennen, wenn sie wirklich vorliegen.</li>
-      <li><b>BITMi-Logo:</b> auf nxtyou.de steht es unter „Ausgezeichnet von“. Vor dem Livegang klären, ob es eine Mitgliedschaft, ein Siegel oder eine Auszeichnung ist, und die Beschriftung entsprechend anpassen.</li>
-    </ul>
-  </section>
-
-  <section class="ch" id="k5">
-    <span class="eyebrow">05 · Funnel</span>
-    <h2>Funnel vom Fund bis zum Auftrag</h2>
-    <div class="flow">
-      <div><small>01</small><b>Tool findet Befund</b>Nur passive Daten. Pro Firma eine Fall-Nummer, Befund intern bewertet.</div>
-      <div><small>02</small><b>Erstkontakt</b>Telefon oder Brief mit einem konkreten, ungefährlichen Befund. Siehe Kapitel 06.</div>
-      <div><small>03</small><b>Landingpage</b>Prüft Echtheit, baut Vertrauen auf, Formular mit Fall-Nummer.</div>
-      <div><small>04</small><b>Formular</b>Domain, Firma, Name, E-Mail unter der Domain, Rolle, Größe.</div>
-      <div><small>05</small><b>Bericht per E-Mail</b>Innerhalb von 48 Stunden, von einem Techniker gegengelesen.</div>
-      <div><small>06</small><b>Termin</b>Buchungslink in der Bericht-Mail, 30 Minuten.</div>
-      <div><small>07</small><b>Nachfassen</b>Tag 3 und Tag 10 nach dem Bericht, danach Pause.</div>
-      <div><small>08</small><b>Angebot</b>Festpreis für die Behebung, danach Überwachung.</div>
-    </div>
-    <p style="margin-top:24px">Die Seite funktioniert auch ohne Erstkontakt, zum Beispiel für Google Ads auf „IT-Sicherheitscheck“ oder als Freebie für bestehende NXT-YOU-Kunden. Bei kritischen Funden wird die Reihenfolge umgedreht: erst anrufen, dann Bericht.</p>
-  </section>
-
-  <section class="ch" id="k6">
-    <span class="eyebrow">06 · Erstkontakt</span>
-    <h2>Erstkontakt und Recht</h2>
-    <div class="box warn">
-      <span class="eyebrow">Vor dem ersten Versand klären</span>
-      <p><b>Kalte E-Mails sind in Deutschland auch an Unternehmen heikel.</b> Nach § 7 Abs. 2 UWG ist Werbung per E-Mail ohne vorherige ausdrückliche Einwilligung unzulässig, das gilt auch im B2B. Eine Mail „Wir haben eine Lücke gefunden, lassen Sie uns sprechen“ ist Werbung. Das Risiko sind Abmahnungen, und für eine Marke, die von Vertrauen lebt, auch der Ruf.</p>
-      <p>Zusätzlich: Nur passiv prüfen. Aktives Scannen, Login-Versuche oder das Ausnutzen einer Lücke ohne Auftrag kann strafbar sein (§§ 202a ff. StGB). In Berichten keine Passwörter aus Leaks zeigen, nur Anzahl und Quelle. Das alles ist eine Einschätzung, keine Rechtsberatung. Vor dem Start einmal von einer Kanzlei für IT- und Wettbewerbsrecht prüfen lassen.</p>
-    </div>
-    <h3>Drei Wege, die besser funktionieren als die Kaltmail</h3>
-    <p><b>1. Telefon zuerst.</b> Bei Unternehmen reicht für Anrufe eine mutmaßliche Einwilligung, und ein konkreter Sicherheitsbefund ist ein guter Grund für einen Anruf. Am Telefon lässt sich das Phishing-Misstrauen am schnellsten auflösen. Danach kommt die Mail mit Einwilligung.</p>
-    <div class="script">
-      <p>„Guten Tag, (Vorname Nachname) von NXT SECURE, das ist die Sicherheitsmarke der NXT YOU aus Berlin und München. Ich rufe an, weil uns bei einer Prüfung öffentlich sichtbarer Daten zu Ihrer Domain etwas aufgefallen ist, das Ihre IT kennen sollte. Darf ich Ihnen kurz sagen, worum es geht?“</p>
-      <p>„Bei Ihnen fehlt ein Eintrag, der verhindert, dass jemand E-Mails in Ihrem Namen verschickt. Das ist in einer halben Stunde behoben. Den vollständigen Bericht schicke ich Ihnen gern kostenlos zu, allerdings nur an eine Adresse unter Ihrer Domain. An welche Adresse darf er gehen?“</p>
-      <p>„Damit Sie prüfen können, dass ich echt bin: Unsere Fall-Nummer für Sie ist NXS-2026-…, die steht auch in der Mail. Die Nummer im Impressum von nxtyou.de erreicht uns jederzeit.“</p>
-    </div>
-    <p><b>2. Brief an die Geschäftsführung.</b> Postwerbung an Unternehmen ist erlaubt, solange kein Widerspruch vorliegt. Ein gut gemachter Brief mit einem einzelnen Befund, der Fall-Nummer und einem QR-Code auf die Landingpage ist im Posteingang eines Geschäftsführers selten und wirkt seriöser als jede Mail. Kein Prüfbericht im Brief, nur der Hinweis und der Weg zum Bericht.</p>
-    <p><b>3. Reine Sicherheitsmeldung.</b> Hat die Firma eine security.txt oder eine Sicherheitsadresse, kann eine Meldung ohne jedes Angebot an diesen Kontakt gehen (Responsible Disclosure). Der Vertrieb läuft dann getrennt davon. Auch diese Variante vorher rechtlich prüfen lassen.</p>
-    <h3>Regeln für jede Nachricht</h3>
-    <ul class="l">
-      <li>Ein Befund, konkret und ungefährlich beschrieben. Nie die Details einer kritischen Lücke in die erste Nachricht.</li>
-      <li>Fall-Nummer, Absender und Telefonnummer müssen zur Landingpage und zum Impressum passen.</li>
-      <li>Keine Anhänge, keine Fristen, keine Drohungen, kein Preis.</li>
-      <li>Abmeldung und Widerspruch werden sofort und dauerhaft gesperrt.</li>
-    </ul>
-  </section>
-
-  <section class="ch" id="k7">
-    <span class="eyebrow">07 · Angebot</span>
-    <h2>Angebotsleiter</h2>
-    <p>Der kostenlose Check ist der Einstieg, nicht das Produkt. Preise sind ein erster Vorschlag, nicht am Markt validiert. Sie folgen der NXT-YOU-Logik: Festpreise, klare Phasen, kein offenes Stundenkonto.</p>
-    <div class="tbl-wrap"><table class="tbl">
-      <thead><tr><th>Stufe</th><th>Inhalt</th><th>Preis (Vorschlag)</th></tr></thead>
-      <tbody>
-        <tr><td>Security-Check</td><td>Außenansicht, Bericht in 48 Stunden, optional 30 Minuten Gespräch</td><td>kostenlos</td></tr>
-        <tr><td>Behebung</td><td>Alle Befunde aus dem Bericht beheben oder mit der IT des Kunden umsetzen, danach Nachprüfung</td><td>Festpreis nach Befunden, etwa 990 bis 2.490 €</td></tr>
-        <tr><td>Überwachung</td><td>Monatliche Außenprüfung, Alarm bei neuen Befunden, Quartalsbericht für die Geschäftsführung</td><td>etwa 149 bis 390 € pro Monat</td></tr>
-        <tr><td>NIS2-Einschätzung</td><td>Betroffenheit klären, Lücken zu den Pflichten aufzeigen, Plan</td><td>ab 4.900 € als Phase 1</td></tr>
-        <tr><td>Penetrationstest</td><td>Aktiver Test mit schriftlichem Auftrag</td><td>nach Umfang, ggf. mit Partner</td></tr>
-      </tbody>
-    </table></div>
-    <p>Für den Penetrationstest ehrlich prüfen, ob die Kompetenz im Haus ist. Wenn nicht, mit einem zertifizierten Partner arbeiten und das offen sagen. Die Überwachung ist der wiederkehrende Umsatz und sollte im Gespräch das Ziel sein.</p>
-  </section>
-
-  <section class="ch" id="k8">
-    <span class="eyebrow">08 · Messen</span>
-    <h2>Messen und testen</h2>
-    <p>Erste Welle mit 100 Unternehmen aus einer Branche und Region, damit Ansprache und Befunde vergleichbar sind. Gemessen wird jede Stufe einzeln, damit klar wird, wo es hakt.</p>
-    <div class="tbl-wrap"><table class="tbl">
-      <thead><tr><th>Stufe</th><th>Kennzahl</th></tr></thead>
-      <tbody>
-        <tr><td>Erstkontakt</td><td>Erreicht, Gespräch, Einwilligung zum Bericht</td></tr>
-        <tr><td>Landingpage</td><td>Besuche mit Fall-Nummer, Formularabschlüsse, Abbruch im Formular</td></tr>
-        <tr><td>Bericht</td><td>Versendet, geöffnet, Termin gebucht</td></tr>
-        <tr><td>Vertrieb</td><td>Gespräch geführt, Angebot, Auftrag, Umsatz je Auftrag</td></tr>
-      </tbody>
-    </table></div>
-    <p>Zielwerte legen wir nach der ersten Welle fest, nicht vorher. Getestet wird immer nur eine Sache zur Zeit: erst der Kanal (Telefon gegen Brief), dann der Einstiegsbefund, dann die Seite.</p>
-  </section>
-
-  <section class="ch" id="k9">
-    <span class="eyebrow">09 · Livegang</span>
-    <h2>Vor dem Livegang</h2>
-    <ul class="check-l">
-      <li>Domain sichern (nxt-secure.de), Versanddomain einrichten, SPF, DKIM und DMARC auf reject.</li>
-      <li>Rechtliche Prüfung: Erstkontakt, passive Prüfmethode, Datenschutzhinweise für das Formular und den Bericht.</li>
-      <li>Formular anbinden: Webhook in form.js eintragen (aktuell Entwurfsmodus ohne Versand), Lead mit Fall-Nummer ins CRM.</li>
-      <li>Bericht-Mail mit Buchungslink und Fall-Nummer aufsetzen, Nachfass-Mails Tag 3 und Tag 10.</li>
-      <li>Prüfbereiche auf der Seite mit den echten Fähigkeiten des Tools abgleichen. Nichts versprechen, was das Tool nicht prüft.</li>
-      <li>Grundsätze intern bestätigen: Löschung nach 90 Tagen, Gegenlesen jedes Berichts, Anruf bei kritischen Funden.</li>
-      <li>BITMi-Beziehung klären und Beschriftung anpassen, Festnetznummer ergänzen, security.txt veröffentlichen.</li>
-      <li>Eigene Domain mit dem eigenen Tool prüfen. Ergebnis muss Note A sein.</li>
-      <li>Entwurfshinweis und noindex entfernen, Impressum und Datenschutz unter der eigenen Domain spiegeln.</li>
-    </ul>
-  </section>
-
-  <section class="ch" id="k10" style="border-bottom:0">
-    <span class="eyebrow">10 · Landingpage</span>
-    <h2>Aufbau der Landingpage</h2>
-    <p>Die Reihenfolge folgt den Fragen, die sich ein misstrauischer Geschäftsführer stellt, in genau dieser Abfolge.</p>
-    <div class="tbl-wrap"><table class="tbl">
-      <thead><tr><th>Abschnitt</th><th>Aufgabe</th></tr></thead>
-      <tbody>
-        <tr><td>Hero mit Beispielbericht</td><td>In fünf Sekunden zeigen, was man bekommt. Der Bericht ist das Produkt, also steht er oben.</td></tr>
-        <tr><td>Hinter NXT SECURE steht NXT YOU</td><td>Herkunft sofort klären: Auszeichnungen, Verbände, Presse, Kunden.</td></tr>
-        <tr><td>Gut, dass Sie misstrauisch sind</td><td>Das Phishing-Misstrauen offen ansprechen und mit festen Regeln auflösen.</td></tr>
-        <tr><td>Die Lage</td><td>Relevanz mit belegten Zahlen, ohne Panik.</td></tr>
-        <tr><td>Was wir prüfen</td><td>Sechs Bereiche mit der Frage dahinter, Hinweis auf passive Prüfung.</td></tr>
-        <tr><td>Der Check und Ablauf</td><td>Was drin ist, warum es kostenlos ist, wie es weitergeht.</td></tr>
-        <tr><td>Der Bericht</td><td>Aufbau und Vertraulichkeit.</td></tr>
-        <tr><td>Grundsätze, Unternehmen, Stimmen</td><td>Methode und Menschen sichtbar machen.</td></tr>
-        <tr><td>Fragen und Formular</td><td>Letzte Einwände, dann zwei Minuten Formular mit Domain-Prüfung.</td></tr>
-      </tbody>
-    </table></div>
-    <p>Technisch: eine statische Seite ohne Cookies, ohne Tracking und ohne eigene Schriften oder Skripte von Dritten. Auf der Vorschau-URL unter reports.skael.de fügt Cloudflare automatisch ein cookieloses Analyse-Skript ein. Auf der eigenen Domain sollte das abgeschaltet bleiben, dann kann der Footer auch „lädt nichts von Dritten“ sagen. Für eine Sicherheitsmarke ist das selbst ein Argument. Wenn später Tracking dazukommt, dann nur mit Einwilligung, und der Hinweis im Footer muss angepasst werden.</p>
-    <h3>Quellen</h3>
-    <p class="src-l">Bitkom, Wirtschaftsschutz 2025, Pressemitteilung vom 18.09.2025: <a href="https://www.bitkom.org/Presse/Presseinformation/Russland-China-deutsche-Wirtschaft-Visier" rel="noopener">bitkom.org</a> · NIS2-Umsetzung, Inkrafttreten 06.12.2025 und rund 29.500 betroffene Organisationen laut BSI: <a href="https://www.heuking.de/de/news-events/newsletter-fachbeitraege/artikel/ab-jetzt-gilts-nis2-umsetzungsgesetz-in-kraft.html" rel="noopener">heuking.de</a>, <a href="https://www.ihk.de/darmstadt/produktmarken/digitalisierung/datenschutz-und-it-sicherheit2/nis-2-pflichten-fuer-unternehmen-6218248" rel="noopener">ihk.de</a> · Trust-Elemente und Teamdaten von nxtyou.de und site-nxt-you-enterprise.vercel.app, abgerufen am 30.11.2026.</p>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap foot-base" style="margin-top:0;border-top:0;padding-top:0">
-    <span>NXT SECURE · Konzept · intern, nicht zur Weitergabe an Kunden</span>
-    <a href="index.html" style="color:var(--peri);text-decoration:none">Zur Landingpage →</a>
+<main>
+<section class="k-hero">
+  <div class="wrap">
+    <span class="label">Konzept · Stand 30.11.2026 · Version 2</span>
+    <h1>NXT SECURE. <span class="tone">Eine Sicherheitsfirma, kein Funnel.</span></h1>
+    <p class="lead">Wie wir aus dem Prüf-Tool eine eigenständige Sicherheitsmarke der NXT YOU machen, die ein Geschäftsführer ernst nimmt, wenn wir ihm sagen, dass bei ihm etwas offen steht. Marke, Website, Erstkontakt, Angebot und was vor dem Start geklärt sein muss.</p>
+    <div class="k-meta"><span>Intern, nicht an Kunden weitergeben</span><span>Website: 1 Startseite + 3 Wissensartikel</span><span>Ohne Animationen, ohne Cookies</span></div>
   </div>
-</footer>
+</section>
+
+<div class="wrap k-layout">
+  <nav class="toc" aria-label="Kapitel">
+    <a href="#idee"><b>01</b>Die Idee</a>
+    <a href="#v2"><b>02</b>Was sich geändert hat</a>
+    <a href="#marke"><b>03</b>Marke</a>
+    <a href="#website"><b>04</b>Website</a>
+    <a href="#trust"><b>05</b>Vertrauen</a>
+    <a href="#reise"><b>06</b>Kundenreise</a>
+    <a href="#kontakt"><b>07</b>Erstkontakt und Recht</a>
+    <a href="#angebot"><b>08</b>Angebot</a>
+    <a href="#messen"><b>09</b>Messen</a>
+    <a href="#start"><b>10</b>Vor dem Start</a>
+  </nav>
+
+  <div>
+    <section class="ch" id="idee">
+      <span class="label">01 · Die Idee</span>
+      <h2>Wir verkaufen nicht. Wir melden.</h2>
+      <p class="big">Unser Tool findet von außen Sicherheitslücken. Statt diese Funde als Verkaufsaufhänger zu nutzen, behandeln wir sie so, wie es seriöse Sicherheitsfirmen tun: als Meldung an das betroffene Unternehmen. Das Gespräch über Behebung und Überwachung ergibt sich daraus.</p>
+      <p>Das Problem jeder unerwarteten Nachricht über eine Sicherheitslücke ist, dass sie aussieht wie Phishing. Ein Geschäftsführer, der so eine Nachricht bekommt, sucht als Erstes nach dem Absender. Was er dann findet, entscheidet alles. Findet er eine Kampagnenseite mit Formular und Häkchenliste, fühlt er sich bestätigt. Findet er eine Firma mit Leistungen, Team, Standorten, Auszeichnungen, Fachartikeln und einer veröffentlichten Richtlinie, wie sie Lücken meldet, glaubt er der Nachricht.</p>
+      <div class="callout"><p><b>Deshalb ist die Website kein Funnel, sondern der Beweis, dass es uns gibt.</b> Der kostenlose Sicherheitscheck ist eine Leistung unter mehreren, nicht der einzige Inhalt der Seite.</p></div>
+    </section>
+
+    <section class="ch" id="v2">
+      <span class="label">02 · Was sich geändert hat</span>
+      <h2>Von der Kampagnenseite zur Firmen-Homepage.</h2>
+      <p>Version 1 war um das Formular herum gebaut. Jeder Abschnitt hat auf den Check hingeführt. Das wirkt wie Marketing und genau das kostet bei diesem Thema Vertrauen.</p>
+      <div class="shift">
+        <div>
+          <h4>Version 1 · Funnel</h4>
+          <ul>
+            <li>Leiste mit Telefonnummer und „E-Mail erhalten?“ über der Navigation</li>
+            <li>Beispielbericht als Verkaufsargument im Hero</li>
+            <li>„0 €“-Preisbox und „Warum kostenlos?“</li>
+            <li>Häkchenlisten in fast jedem Abschnitt</li>
+            <li>Zehn Buttons auf das Formular</li>
+            <li>Langes Formular mit Rolle und Firmengröße</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Version 2 · Firma</h4>
+          <ul>
+            <li>Ruhige Navigation: Leistungen, Vorgehen, Unternehmen, Wissen, Kontakt</li>
+            <li>Hero mit Haltung und der Außenansicht als Bild</li>
+            <li>Fünf Leistungen, der Check ist der Einstieg</li>
+            <li>Veröffentlichte Regeln, wie wir Lücken melden</li>
+            <li>Team, Standorte, Auszeichnungen, Fachartikel</li>
+            <li>Kurzes Kontaktformular, Fall-Nummer nur bei Bedarf</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch" id="marke">
+      <span class="label">03 · Marke</span>
+      <h2>NXT SECURE, by NXT YOU GmbH.</h2>
+      <h3>Name und Architektur</h3>
+      <p>Gestützte Marke: NXT SECURE tritt eigenständig auf, nennt aber an jeder Stelle die NXT YOU GmbH mit Handelsregister. Eine neue Sicherheitsfirma ohne Geschichte ist verdächtig. Eine neue Marke eines Softwarehauses mit über 250 Projekten seit 2018 ist es nicht. Die Wortmarke folgt NXT YOU: Versalien, weit gesperrt, das NXT-Zeichen davor.</p>
+      <h3>Claim und Ton</h3>
+      <p><b>„Wir finden die Lücke, bevor es ein anderer tut.“</b> Ein Satz, der erklärt, was wir tun, ohne Angst zu machen. Der Ton ist der eines ruhigen Prüfers: sachlich, kurz, mit Belegen. Keine Kapuzenpullis, keine roten Warnlampen, kein „Handeln Sie jetzt“.</p>
+      <h3>Gestaltung</h3>
+      <p>Komplett aus dem NXT-YOU-System: blaustichiges Schwarz, Periwinkle, Satoshi, Glasflächen, zweifarbige Headlines, Pill-Buttons mit Schein, Lichtbahnen im Hero. Neu ist nur eine Ampel, und die erscheint ausschließlich bei Befunden. Domains und Fall-Nummern stehen in Monospace.</p>
+      <div class="swatches">
+        <div class="sw"><i style="background:#0C0C10"></i><span>Grund<br><code>#0C0C10</code></span></div>
+        <div class="sw"><i style="background:#16171E"></i><span>Fläche<br><code>#16171E</code></span></div>
+        <div class="sw"><i style="background:#879DC4"></i><span>Periwinkle<br><code>#879DC4</code></span></div>
+        <div class="sw"><i style="background:#B1BFD8"></i><span>Hell<br><code>#B1BFD8</code></span></div>
+        <div class="sw"><i style="background:linear-gradient(90deg,#E5847B 33%,#E2B86A 33% 66%,#8FC2A4 66%)"></i><span>Ampel<br><code>nur Befunde</code></span></div>
+        <div class="sw"><i style="background:#F3F4F7"></i><span>Text<br><code>#F3F4F7</code></span></div>
+      </div>
+      <h3>Das Erkennungszeichen</h3>
+      <p>Die Außenansicht im Hero: eine Karte aller Systeme einer Beispielfirma, wie wir sie von außen sehen, mit einem vergessenen Testsystem in Rot. Sie zeigt in einem Bild, was wir können, und dass wir dafür keinen Zugang brauchen. Dieses Motiv trägt auch Briefe, Berichte und Anzeigen.</p>
+    </section>
+
+    <section class="ch" id="website">
+      <span class="label">04 · Website</span>
+      <h2>Aufbau der Startseite.</h2>
+      <p>Die Reihenfolge folgt einer klassischen Firmen-Homepage. Jeder Abschnitt beantwortet eine Frage, die sich ein vorsichtiger Geschäftsführer stellt.</p>
+      <div class="tbl"><table>
+        <tr><th>Abschnitt</th><th>Frage im Kopf</th><th>Antwort auf der Seite</th></tr>
+        <tr><td>Hero</td><td>Was ist das hier?</td><td>Claim, ein Satz Erklärung, Außenansicht als Bild</td></tr>
+        <tr><td>Kundenleiste</td><td>Kennt die jemand?</td><td>Sixt, adidas, KTM, Uni Hamburg, WHU, Wilmering</td></tr>
+        <tr><td>Warum wir</td><td>Warum ausgerechnet ihr?</td><td>Softwarehaus seit 2018, wer baut, weiß wo es bricht; vier Kennzahlen</td></tr>
+        <tr><td>Leistungen</td><td>Was macht ihr genau?</td><td>Check, Behebung, Überwachung, sichere Software, NIS2</td></tr>
+        <tr><td>Sicherheitscheck</td><td>Was bekomme ich?</td><td>Umfang, Ergebnis, Dauer, Kosten, Beispielbericht</td></tr>
+        <tr><td>Vorgehen</td><td>Werde ich in ein Projekt gedrängt?</td><td>Drei Schritte, jeder für sich abgeschlossen</td></tr>
+        <tr><td>Wie wir melden</td><td>Ist eure Nachricht echt?</td><td>Fünf feste Regeln, Fall-Nummer, Rückruf über Impressum</td></tr>
+        <tr><td>Hinter NXT SECURE</td><td>Wer steht dahinter?</td><td>HRB, Auszeichnungen, Verbände, Presse</td></tr>
+        <tr><td>Unternehmen</td><td>Gibt es da echte Menschen?</td><td>Vier Personen mit Foto, Büros in Berlin und München</td></tr>
+        <tr><td>Stimmen</td><td>Sind andere zufrieden?</td><td>Kundenzitate aus NXT-YOU-Projekten</td></tr>
+        <tr><td>Wissen</td><td>Verstehen die ihr Fach?</td><td>Drei Fachartikel: NIS2, E-Mail-Fälschung, vergessene Systeme</td></tr>
+        <tr><td>Fragen, Kontakt</td><td>Was jetzt?</td><td>Sechs Antworten, kurzes Formular, Telefon und E-Mail</td></tr>
+      </table></div>
+      <h3>Technische Details, die Vertrauen schaffen</h3>
+      <ul>
+        <li>Statische Seite ohne Cookies, ohne Tracking, ohne Schriften oder Skripte von Dritten.</li>
+        <li>Das Formular nimmt den Bericht nur für eine Adresse unter der angegebenen Domain an.</li>
+        <li>Links aus Briefen oder Anrufen tragen die Fall-Nummer mit (<code class="mono">?fall=NXS-2026-4F7K</code>), das Formular füllt sie automatisch aus.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="trust">
+      <span class="label">05 · Vertrauen</span>
+      <h2>Vier Ebenen, die sich gegenseitig stützen.</h2>
+      <div class="grid2">
+        <div class="tile"><b>Herkunft</b><p>NXT YOU GmbH mit HRB, zwei Standorte, Team mit Gesicht, Kundenlogos, Auszeichnungen, Verbände, Presse.</p></div>
+        <div class="tile"><b>Methode</b><p>Nur passive Prüfung, sechs benannte Prüfbereiche, klare Abgrenzung zum Penetrationstest.</p></div>
+        <div class="tile"><b>Kompetenz</b><p>Fachartikel, die erklären statt verkaufen. Ein Beispielbericht, der zeigt, wie konkret wir werden.</p></div>
+        <div class="tile"><b>Echtheit</b><p>Veröffentlichte Regeln für Meldungen, Fall-Nummer in jeder Nachricht, Rückruf über die Nummer im Impressum.</p></div>
+      </div>
+      <div class="callout warn"><p><b>Wir müssen unseren eigenen Check bestehen.</b> Wer uns zurückprüft, darf nichts finden: SPF, DKIM und DMARC auf „ablehnen“, aktuelles TLS, alle Sicherheits-Header, eine <span class="mono">security.txt</span> unter <span class="mono">/.well-known/</span>. Dazu eine Festnetznummer, denn eine Mobilnummer allein wirkt bei Sicherheitsthemen schwach.</p></div>
+      <p>Sicherheitsnachweise ehrlich aufbauen: Die Teilnahme an der Allianz für Cyber-Sicherheit des BSI ist ein realistischer erster Schritt. ISO 27001 oder ähnliche Siegel erst nennen, wenn sie wirklich vorliegen.</p>
+    </section>
+
+    <section class="ch" id="reise">
+      <span class="label">06 · Kundenreise</span>
+      <h2>Vom Fund bis zur Überwachung.</h2>
+      <ol class="journey">
+        <li><small>Schritt 1</small><b>Fund</b>Das Tool prüft passiv. Pro Firma eine Fall-Nummer, Befund intern bewertet.</li>
+        <li><small>Schritt 2</small><b>Meldung</b>Anruf oder Brief mit einem konkreten, ungefährlichen Befund und der Fall-Nummer.</li>
+        <li><small>Schritt 3</small><b>Website</b>Der Empfänger prüft uns. Die Seite beantwortet jede Zweifelsfrage.</li>
+        <li><small>Schritt 4</small><b>Anfrage</b>Formular mit Domain und Adresse unter dieser Domain.</li>
+        <li><small>Schritt 5</small><b>Bericht</b>Per E-Mail innerhalb von 48 Stunden, von einem Techniker gegengelesen.</li>
+        <li><small>Schritt 6</small><b>Termin</b>Buchungslink in der Bericht-Mail, 30 Minuten.</li>
+        <li><small>Schritt 7</small><b>Behebung</b>Angebot zum Festpreis, Umsetzung, Nachprüfung.</li>
+        <li><small>Schritt 8</small><b>Überwachung</b>Monatlich. Das ist der wiederkehrende Umsatz.</li>
+      </ol>
+      <p style="margin-top:22px">Die Seite funktioniert auch ohne Meldung: für Google-Anzeigen auf „IT-Sicherheitscheck“, als Angebot an bestehende NXT-YOU-Kunden oder für Empfehlungen. Bei kritischen Funden wird die Reihenfolge umgedreht: erst anrufen, dann Bericht.</p>
+    </section>
+
+    <section class="ch" id="kontakt">
+      <span class="label">07 · Erstkontakt und Recht</span>
+      <h2>Der heikelste Teil. Vor dem ersten Kontakt klären.</h2>
+      <div class="callout warn"><p><b>Kalte E-Mails sind in Deutschland auch an Unternehmen riskant.</b> Nach § 7 Abs. 2 UWG ist E-Mail-Werbung ohne vorherige ausdrückliche Einwilligung unzulässig, auch im B2B. Eine Mail „Wir haben eine Lücke gefunden, lassen Sie uns sprechen“ ist Werbung. Das Risiko sind Abmahnungen und, für eine Marke, die von Vertrauen lebt, der Ruf.</p></div>
+      <p>Außerdem gilt: nur passiv prüfen. Aktives Scannen, Login-Versuche oder das Ausnutzen einer Lücke ohne Auftrag kann strafbar sein (§§ 202a ff. StGB). In Berichten nie Passwörter aus Datenlecks zeigen, nur Anzahl und Quelle. Das ist eine Einschätzung, keine Rechtsberatung. Vor dem Start von einer Kanzlei für IT- und Wettbewerbsrecht prüfen lassen.</p>
+      <h3>Drei Wege, die besser funktionieren als die Kaltmail</h3>
+      <p><b>1. Telefon zuerst.</b> Bei Unternehmen reicht für Anrufe eine mutmaßliche Einwilligung, und ein konkreter Sicherheitsbefund ist ein guter Grund. Am Telefon löst sich das Misstrauen am schnellsten. Die Mail mit dem Bericht kommt danach, mit Einwilligung.</p>
+      <div class="script">„Guten Tag, (Name) von NXT SECURE, das ist das Sicherheitsteam der NXT YOU aus Berlin und München. Mir ist bei einer Prüfung öffentlich sichtbarer Daten zu Ihrer Domain etwas aufgefallen, das Ihre IT kennen sollte. Darf ich kurz sagen, worum es geht?“</div>
+      <div class="script">„Bei Ihnen fehlt ein Eintrag, der verhindert, dass jemand E-Mails in Ihrem Namen verschickt. Das ist schnell behoben. Den vollständigen Bericht schicke ich Ihnen gern kostenlos, allerdings nur an eine Adresse unter Ihrer Domain. Wohin darf er gehen?“</div>
+      <div class="script">„Damit Sie prüfen können, dass ich echt bin: Ihre Fall-Nummer ist NXS-2026-…, die steht auch in der Mail. Auf unserer Website finden Sie unter ‚Wie wir Lücken melden‘ unsere Regeln, und über die Nummer im Impressum der NXT YOU erreichen Sie uns jederzeit.“</div>
+      <p style="margin-top:22px"><b>2. Brief an die Geschäftsführung.</b> Postwerbung an Unternehmen ist erlaubt, solange kein Widerspruch vorliegt. Ein Brief mit einem einzelnen Befund, der Fall-Nummer und einem QR-Code auf die Website mit <span class="mono">?fall=</span> ist selten und wirkt seriöser als jede Mail. Keine Details der Lücke im Brief.</p>
+      <p><b>3. Reine Sicherheitsmeldung.</b> Hat die Firma eine <span class="mono">security.txt</span> oder eine Sicherheitsadresse, kann eine Meldung ohne Angebot dorthin gehen. Der Vertrieb läuft getrennt. Auch das vorher rechtlich prüfen lassen.</p>
+      <h3>Regeln für jede Nachricht</h3>
+      <ul>
+        <li>Ein Befund, konkret und ungefährlich beschrieben. Nie Details einer kritischen Lücke in der ersten Nachricht.</li>
+        <li>Fall-Nummer, Absender und Telefonnummer passen zur Website und zum Impressum.</li>
+        <li>Keine Anhänge, keine Fristen, keine Drohungen, kein Preis. Genau so, wie es auf der Website steht.</li>
+        <li>Widerspruch wird sofort und dauerhaft gesperrt.</li>
+      </ul>
+    </section>
+
+    <section class="ch" id="angebot">
+      <span class="label">08 · Angebot</span>
+      <h2>Der Check ist der Einstieg, nicht das Produkt.</h2>
+      <p>Alle Leistungen folgen der NXT-YOU-Logik: Festpreis, klare Phasen, kein offenes Stundenkonto. Preise sind bewusst noch nicht festgelegt und müssen von NXT YOU kalkuliert werden.</p>
+      <div class="tbl"><table>
+        <tr><th>Leistung</th><th>Inhalt</th><th>Preis</th></tr>
+        <tr><td>Sicherheitscheck</td><td>Außenansicht, Bericht in 48 Stunden, optional 30 Minuten Gespräch</td><td>kostenlos</td></tr>
+        <tr><td>Behebung und Härtung</td><td>Befunde schließen, allein oder mit der IT des Kunden, danach Nachprüfung</td><td>Festpreis nach Befund, festzulegen</td></tr>
+        <tr><td>Laufende Überwachung</td><td>Monatliche Außenprüfung, Meldung bei neuen Befunden, Quartalsbericht</td><td>monatlich, festzulegen</td></tr>
+        <tr><td>Sichere Software</td><td>Code-, Schnittstellen- und Rechteprüfung von Apps und Portalen</td><td>nach Umfang</td></tr>
+        <tr><td>NIS2-Einordnung</td><td>Betroffenheit, Lückenanalyse, Maßnahmenplan</td><td>Festpreis, festzulegen</td></tr>
+      </table></div>
+      <p style="margin-top:20px">Die Überwachung ist der wiederkehrende Umsatz und sollte im Gespräch das Ziel sein. Penetrationstests stehen bewusst nicht auf der Seite. Wenn sie angeboten werden sollen, ehrlich prüfen, ob die Kompetenz im Haus ist, sonst mit einem zertifizierten Partner arbeiten und das offen sagen.</p>
+    </section>
+
+    <section class="ch" id="messen">
+      <span class="label">09 · Messen</span>
+      <h2>Jede Stufe einzeln messen.</h2>
+      <p>Erste Welle mit 100 Unternehmen aus einer Branche und Region, damit Ansprache und Befunde vergleichbar sind.</p>
+      <div class="tbl"><table>
+        <tr><th>Stufe</th><th>Kennzahl</th></tr>
+        <tr><td>Meldung</td><td>Erreicht, Gespräch geführt, Einwilligung zum Bericht</td></tr>
+        <tr><td>Website</td><td>Besuche mit Fall-Nummer, Anfragen, Abbrüche im Formular</td></tr>
+        <tr><td>Bericht</td><td>Versendet, geöffnet, Termin gebucht</td></tr>
+        <tr><td>Vertrieb</td><td>Gespräch, Angebot, Auftrag, Umsatz, Anteil mit Überwachung</td></tr>
+      </table></div>
+      <p style="margin-top:20px">Zielwerte nach der ersten Welle festlegen, nicht vorher. Immer nur eine Sache gleichzeitig testen: erst der Kanal (Telefon gegen Brief), dann der Einstiegsbefund, dann die Seite.</p>
+    </section>
+
+    <section class="ch" id="start">
+      <span class="label">10 · Vor dem Start</span>
+      <h2>Was erledigt sein muss.</h2>
+      <ul class="todo">
+        <li><span><b>Domain sichern.</b> nxtsecure.de ist vergeben, nxt-secure.de wirkte am 30.11.2026 laut DNS frei. Beim Registrar bestätigen. Für den Versand eine zweite Domain nutzen.</span></li>
+        <li><span><b>Rechtliche Prüfung:</b> Erstkontakt, passive Prüfmethode, Datenschutzhinweise für Formular und Bericht.</span></li>
+        <li><span><b>Formular anbinden.</b> Webhook in <span class="mono">assets/site.js</span> eintragen, Anfrage mit Fall-Nummer ins CRM. Aktuell Vorschaumodus ohne Versand.</span></li>
+        <li><span><b>Bericht-Mail</b> mit Buchungslink und Fall-Nummer aufsetzen, Nachfassen an Tag 3 und Tag 10.</span></li>
+        <li><span><b>Prüfbereiche abgleichen.</b> Die sechs Bereiche auf der Seite mit dem abgleichen, was das Tool wirklich prüft.</span></li>
+        <li><span><b>Leistungen bestätigen.</b> Nur stehen lassen, was NXT YOU heute liefern kann, und Preise kalkulieren.</span></li>
+        <li><span><b>Grundsätze bestätigen:</b> Löschung nach 90 Tagen, jeder Bericht gegengelesen, Anruf bei kritischen Funden.</span></li>
+        <li><span><b>BITMi klären.</b> Mitgliedschaft, Siegel oder Auszeichnung? Davon hängt ab, unter welcher Überschrift das Logo steht.</span></li>
+        <li><span><b>Eigene Domain härten</b> und mit dem eigenen Tool prüfen. Ergebnis muss Note A sein. Festnetznummer und <span class="mono">security.txt</span> ergänzen.</span></li>
+        <li><span><b>Impressum und Datenschutz</b> unter der eigenen Domain spiegeln, <span class="mono">noindex</span> entfernen.</span></li>
+      </ul>
+      <p class="src" style="margin-top:40px;font-size:14px;color:var(--muted)">Quellen: Bitkom, Wirtschaftsschutz 2025 · NIS2-Umsetzungsgesetz in Kraft seit 06.12.2025, rund 29.500 betroffene Organisationen laut BSI (Heuking, IHK Darmstadt) · Trust-Elemente und Team von nxtyou.de, abgerufen am 30.11.2026.</p>
+    </section>
+  </div>
+</div>
+</main>
 </body>
 </html>

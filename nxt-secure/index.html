@@ -3,555 +3,542 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NXT SECURE · Kostenloser Security-Check für den Mittelstand</title>
-<meta name="description" content="Der kostenlose NXT Security-Check prüft von außen, was über Ihre Domain öffentlich angreifbar ist. Passiv, ohne Installation, Bericht in 48 Stunden per E-Mail. Ein Unternehmen der NXT YOU GmbH.">
+<title>NXT SECURE · IT-Sicherheit für den Mittelstand</title>
+<meta name="description" content="NXT SECURE ist das Sicherheitsteam der NXT YOU GmbH. Wir prüfen, beheben und überwachen die IT-Sicherheit mittelständischer Unternehmen. Aus Berlin und München, seit 2018.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#020203">
+<meta name="theme-color" content="#0C0C10">
 <link rel="icon" href="assets/logos/nxtyou-mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Satoshi-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/Satoshi-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=12">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-<div class="topbar">
+<header class="nav" id="nav">
   <div class="wrap">
-    <div class="tb-left"><strong>NXT SECURE</strong> ist ein Unternehmen der NXT YOU GmbH · Berlin · München · seit 2018</div>
-    <div class="tb-right">
-      <a href="#echt">E-Mail von uns erhalten?</a>
-      <a href="tel:+4917680649500">+49 176 80649500</a>
-    </div>
-  </div>
-</div>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="NXT SECURE Startseite">
-      <img src="assets/logos/nxtyou-mark.svg" alt="" width="38" height="22">
+    <a class="brand" href="#top" aria-label="NXT SECURE, zur Startseite">
+      <img src="assets/logos/nxtyou-mark.svg" alt="" width="30" height="18">
       <span class="brand-text"><span class="brand-name">NXT SECURE</span><span class="brand-sub">by NXT YOU GmbH</span></span>
     </a>
     <nav class="nav-links" aria-label="Hauptnavigation">
-      <a href="#pruefung">Was wir prüfen</a>
-      <a href="#check">Der Check</a>
-      <a href="#grundsaetze">Grundsätze</a>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#vorgehen">Vorgehen</a>
       <a href="#unternehmen">Unternehmen</a>
-      <a href="#faq">Fragen</a>
+      <a href="#wissen">Wissen</a>
+      <a href="#kontakt">Kontakt</a>
     </nav>
-    <a class="btn btn-primary" href="#anfordern">Kostenloser Check <span class="arr">→</span></a>
+    <div class="nav-cta">
+      <a class="tel" href="tel:+4917680649500">+49 176 80649500</a>
+      <a class="btn btn-glow" href="#kontakt">Sicherheitscheck anfragen</a>
+      <button class="menu-btn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mmenu"><span></span></button>
+    </div>
   </div>
 </header>
+<div class="mobile-menu" id="mmenu">
+  <a href="#leistungen">Leistungen</a>
+  <a href="#vorgehen">Vorgehen</a>
+  <a href="#unternehmen">Unternehmen</a>
+  <a href="#wissen">Wissen</a>
+  <a href="#kontakt">Kontakt</a>
+  <a class="btn btn-light" href="#kontakt">Sicherheitscheck anfragen</a>
+</div>
 
 <main id="inhalt">
 
-<!-- ============ HERO ============ -->
+<!-- HERO -->
 <section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="kicker"><span class="dot"></span>IT-Sicherheit für den Mittelstand</span>
-      <h1>Wir sehen Ihr Unternehmen so, <span class="accent">wie ein Angreifer es sieht.</span></h1>
-      <p class="lead">Der kostenlose NXT Security-Check prüft von außen, was über Ihre Domain öffentlich angreifbar ist: E-Mail-Absicherung, Verschlüsselung, veraltete Software, vergessene Systeme. Den Bericht bekommen Sie innerhalb von 48 Stunden per E-Mail. Ohne Installation, ohne Zugangsdaten, ohne Kosten.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="#anfordern">Kostenlosen Security-Check anfordern <span class="arr">→</span></a>
-        <a class="btn btn-ghost" href="#bericht">Beispielbericht ansehen</a>
+  <div class="beams" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="hero-eyebrow"><b>Neu</b>Das Sicherheitsteam der NXT YOU GmbH</span>
+      <h1>Wir finden die Lücke,<br><span class="tone">bevor es ein anderer tut.</span></h1>
+      <p class="lead">NXT SECURE prüft, behebt und überwacht die IT-Sicherheit mittelständischer Unternehmen. Mit dem Wissen aus über 250 Softwareprojekten seit 2018.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#kontakt">Kostenlosen Sicherheitscheck anfragen</a>
+        <a class="btn btn-line" href="#leistungen">Unsere Leistungen</a>
       </div>
-      <p class="hero-note">Dauert zwei Minuten. Kein Eingriff in Ihre Systeme.</p>
-      <ul class="hero-checks">
-        <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3" stroke="#B1BFD8" stroke-width="1.8" fill="none"/></svg></span>Rein passive Prüfung: Wir werten nur aus, was ohnehin öffentlich sichtbar ist.</li>
-        <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3" stroke="#B1BFD8" stroke-width="1.8" fill="none"/></svg></span>Bericht nur an eine Adresse Ihrer eigenen Domain. Nie an Dritte.</li>
-        <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3" stroke="#B1BFD8" stroke-width="1.8" fill="none"/></svg></span>Deutsches Team, Datenverarbeitung in Deutschland, Verschwiegenheit auf Wunsch per NDA.</li>
-      </ul>
     </div>
 
-    <figure class="report" aria-label="Beispiel eines Prüfberichts">
-      <div class="report-head">
-        <div class="rh-l"><img src="assets/logos/nxtyou-mark.svg" alt="">NXT SECURE · Prüfbericht</div>
-        <span class="tag">Beispiel</span>
+    <figure class="surface" aria-label="Illustration: Außenansicht einer Beispielfirma mit ihren öffentlich erreichbaren Systemen">
+      <div class="surface-bar">
+        <div class="l"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="addr">Außenansicht · musterbau-gmbh.de</span></div>
+        <span class="meta">Beispiel · fiktive Firma</span>
       </div>
-      <div class="report-body">
-        <div class="report-top">
-          <div class="grade" aria-label="Gesamtnote C"><span>C</span></div>
-          <div>
-            <div class="rt-domain">musterbau-gmbh.de</div>
-            <div class="rt-meta">Außenansicht · 6 Prüfbereiche · ohne Eingriff</div>
-            <div class="rt-verdict">Handlungsbedarf in 2 Punkten</div>
-          </div>
+      <div class="surface-body">
+        <div class="map">
+          <svg viewBox="0 0 680 380" role="img" aria-label="Netz aus Systemen rund um die Domain musterbau-gmbh.de">
+            <defs>
+              <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#879DC4" stop-opacity=".35"/><stop offset="1" stop-color="#879DC4" stop-opacity="0"/></radialGradient>
+              <radialGradient id="hot" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E5847B" stop-opacity=".35"/><stop offset="1" stop-color="#E5847B" stop-opacity="0"/></radialGradient>
+            </defs>
+            <g fill="none" stroke="rgba(177,191,216,.13)" stroke-width="1">
+              <ellipse cx="340" cy="196" rx="132" ry="66"/>
+              <ellipse cx="340" cy="196" rx="236" ry="118" stroke-dasharray="3 6"/>
+              <ellipse cx="340" cy="196" rx="320" ry="164" stroke-dasharray="2 8" stroke="rgba(177,191,216,.09)"/>
+            </g>
+            <g stroke="rgba(177,191,216,.32)" stroke-width="1" fill="none">
+              <path d="M290 182 C240 160 200 140 160 122"/>
+              <path d="M340 174 C340 130 330 90 318 60"/>
+              <path d="M392 182 C450 160 490 140 528 124"/>
+              <path d="M425 196 C500 200 560 206 610 208"/>
+              <path d="M392 212 C450 240 500 258 548 270"/>
+              <path d="M290 212 C230 240 180 262 134 278"/>
+            </g>
+            <path d="M360 218 C380 270 400 300 414 330" stroke="#E5847B" stroke-opacity=".75" stroke-width="1.3" fill="none" stroke-dasharray="4 4"/>
+            <circle cx="340" cy="196" r="120" fill="url(#glow)"/>
+            <rect x="255" y="174" width="170" height="44" rx="12" fill="#1C2130" stroke="rgba(177,191,216,.55)"/>
+            <text x="340" y="201" text-anchor="middle" class="core-t">musterbau-gmbh.de</text>
+
+            <g>
+              <circle cx="160" cy="122" r="6" fill="#E2B86A"/><circle cx="160" cy="122" r="11" fill="none" stroke="#E2B86A" stroke-opacity=".3"/>
+              <text x="146" y="126" text-anchor="end">mail</text>
+              <circle cx="318" cy="60" r="5" fill="#8FC2A4"/>
+              <text x="330" y="52">m365 · cloud</text>
+              <circle cx="528" cy="124" r="5" fill="#8FC2A4"/>
+              <text x="542" y="128">www</text>
+              <circle cx="610" cy="208" r="6" fill="#E2B86A"/><circle cx="610" cy="208" r="11" fill="none" stroke="#E2B86A" stroke-opacity=".3"/>
+              <text x="598" y="232" text-anchor="middle">shop</text>
+              <circle cx="548" cy="270" r="5" fill="#8FC2A4"/>
+              <text x="562" y="274">vpn</text>
+              <circle cx="134" cy="278" r="5" fill="#8FC2A4"/>
+              <text x="120" y="282" text-anchor="end">portal</text>
+            </g>
+            <circle cx="414" cy="336" r="34" fill="url(#hot)"/>
+            <circle cx="414" cy="336" r="7" fill="#E5847B"/>
+            <circle cx="414" cy="336" r="14" fill="none" stroke="#E5847B" stroke-opacity=".45"/>
+            <text x="434" y="332" style="fill:#F3F4F7">test.musterbau-gmbh.de</text>
+            <text x="434" y="349" style="fill:#E5847B" class="lbl-hide">offen erreichbar · seit 2023</text>
+          </svg>
         </div>
-        <ul class="findings">
-          <li class="finding"><span class="sev sev-high">Hoch</span><div><b>Absender-Fälschung möglich</b><small>Kein DMARC-Eintrag. Mails im Namen der Geschäftsführung lassen sich ohne Hürde fälschen.</small></div></li>
-          <li class="finding"><span class="sev sev-high">Hoch</span><div><b>3 Firmenadressen in bekannten Datenlecks</b><small>Zugangsdaten tauchen in öffentlich gehandelten Leak-Sammlungen auf.</small></div></li>
-          <li class="finding"><span class="sev sev-mid">Mittel</span><div><b>Veraltete CMS-Version öffentlich sichtbar</b><small>Für die Version sind 2 Schwachstellen dokumentiert.</small></div></li>
-          <li class="finding"><span class="sev sev-low">Niedrig</span><div><b>4 Sicherheits-Header fehlen</b><small>Schnell behoben, schließt mehrere Angriffswege im Browser.</small></div></li>
-        </ul>
+        <div class="readout">
+          <h3>Was von außen sichtbar ist</h3>
+          <p class="sub">7 Systeme gefunden · 3 brauchen Aufmerksamkeit</p>
+          <ul class="ro-list">
+            <li><span class="pip r"></span><div><b>Vergessenes Testsystem</b><small>test.musterbau-gmbh.de</small></div></li>
+            <li><span class="pip a"></span><div><b>Absender lässt sich fälschen</b><small>DMARC fehlt · mail</small></div></li>
+            <li><span class="pip a"></span><div><b>Veraltete Shop-Software</b><small>Version öffentlich sichtbar</small></div></li>
+            <li><span class="pip g"></span><div><b>Verschlüsselung in Ordnung</b><small>www · vpn · portal</small></div></li>
+          </ul>
+          <p class="ro-foot">Ermittelt ohne Zugang und ohne Eingriff, nur aus öffentlich sichtbaren Daten.</p>
+        </div>
       </div>
-      <div class="report-foot"><span>Erstellt in 48 Stunden</span><span>Vertraulich · nur für den Domaininhaber</span></div>
     </figure>
   </div>
 </section>
 
-<!-- ============ TRUST ============ -->
-<section class="trust" aria-labelledby="trust-h">
+<!-- KUNDEN -->
+<section class="clients" aria-label="Kunden der NXT YOU GmbH">
   <div class="wrap">
-    <h2 class="trust-label" id="trust-h">Hinter NXT SECURE steht die NXT YOU GmbH</h2>
-    <div class="trust-grid">
-      <div class="trust-col">
-        <h3>Ausgezeichnet</h3>
-        <div class="badges">
-          <div class="badge wide"><img src="assets/img/gwa.avif" alt="German Web Awards 2024, Official Winner" loading="lazy"></div>
-          <div class="badge"><img src="assets/img/missiontop5.avif" alt="Mission Top Five" loading="lazy"></div>
-          <div class="badge"><img src="assets/img/awwwards.avif" alt="Awwwards" loading="lazy"></div>
-        </div>
-      </div>
-      <div class="trust-col">
-        <h3>Verbände und Partner</h3>
-        <div class="badges">
-          <div class="badge"><img class="tall" src="assets/img/bitmi.avif" alt="BITMi, Bundesverband IT-Mittelstand e.V." loading="lazy"></div>
-          <div class="badge"><img src="assets/img/senat.avif" alt="Senat der Wirtschaft" loading="lazy"></div>
-          <div class="badge"><img class="tall" src="assets/img/bmbf.avif" alt="Bundesministerium für Bildung und Forschung" loading="lazy"></div>
-          <div class="badge"><img src="assets/img/fortschrittcenter.avif" alt="Fortschrittcenter Mittelstand" loading="lazy"></div>
-        </div>
-      </div>
-      <div class="trust-col">
-        <h3>Bekannt aus</h3>
-        <div class="badges">
-          <div class="badge"><img src="assets/img/forbes.avif" alt="Forbes" loading="lazy"></div>
-          <div class="badge"><img src="assets/img/businesspunk.avif" alt="Business Punk" loading="lazy"></div>
-          <div class="badge"><img class="tall" src="assets/img/prosieben.avif" alt="ProSieben" loading="lazy"></div>
-          <div class="badge"><img class="tall" src="assets/img/laureus.avif" alt="Laureus" loading="lazy"></div>
-        </div>
-      </div>
-    </div>
-    <div class="clients">
-      <p>Unternehmen, die bei ihrer Software auf NXT YOU setzen</p>
-      <div class="logos">
-        <img src="assets/logos/logo-sixt.svg" alt="Sixt" loading="lazy">
-        <img src="assets/logos/logo-adidas.svg" alt="adidas" loading="lazy">
-        <img src="assets/logos/logo-aescuvest.svg" alt="KTM" loading="lazy">
-        <img src="assets/logos/logo-uhh.svg" alt="Universität Hamburg" loading="lazy">
-        <img src="assets/logos/logo-whu.png" alt="WHU Otto Beisheim School of Management" loading="lazy">
-        <img src="assets/logos/logo-wilmering.png" alt="Wilmering" loading="lazy">
-      </div>
+    <p>Unternehmen, die bei ihrer Software auf NXT YOU vertrauen</p>
+    <div class="client-logos">
+      <img src="assets/logos/logo-sixt.svg" alt="Sixt">
+      <img src="assets/logos/logo-adidas.svg" alt="adidas" class="t">
+      <img src="assets/logos/logo-aescuvest.svg" alt="KTM">
+      <img src="assets/logos/logo-uhh.svg" alt="Universität Hamburg" class="t">
+      <img src="assets/logos/logo-whu.png" alt="WHU Otto Beisheim School of Management" class="t">
+      <img src="assets/logos/logo-wilmering.png" alt="Wilmering" class="t">
     </div>
   </div>
 </section>
 
-<!-- ============ ECHT? (Anti-Phishing) ============ -->
-<section class="sec sec-alt" id="echt" aria-labelledby="echt-h">
-  <div class="wrap verify">
+<!-- STATEMENT -->
+<section class="sec">
+  <div class="wrap statement">
     <div>
-      <span class="eyebrow">Sie haben eine E-Mail von uns bekommen?</span>
-      <h2 id="echt-h" style="margin:18px 0 20px">Gut, dass Sie misstrauisch sind.</h2>
-      <p class="lead">Eine unerwartete Nachricht über eine Sicherheitslücke sieht auf den ersten Blick aus wie Phishing. Genau so sollte Ihr Team reagieren. Deshalb halten wir uns an feste Regeln, an denen Sie eine echte Nachricht von NXT SECURE erkennen.</p>
-      <p class="lead" style="margin-top:16px">Im Zweifel rufen Sie uns über die Nummer im <a href="https://nxtyou.de/impressum" rel="noopener">Impressum der NXT YOU GmbH</a> an und nennen die Fall-Nummer. Wir bestätigen Ihnen am Telefon, ob die Nachricht von uns stammt.</p>
+      <span class="label">Warum NXT SECURE</span>
+      <h2 style="margin-top:22px">Wir bauen seit 2018 Software für den Mittelstand. <strong>Wer Systeme baut, weiß, wo sie brechen.</strong> <span class="dim">Dieses Wissen setzen wir jetzt für die Sicherheit Ihres Unternehmens ein.</span></h2>
     </div>
-    <div class="verify-card">
-      <ul class="never">
-        <li><span class="x">1</span><div><b>Keine Anhänge.</b><span>Wir schicken in der ersten Nachricht nie Dateien, Makros oder ZIP-Archive.</span></div></li>
-        <li><span class="x">2</span><div><b>Keine Fragen nach Passwörtern.</b><span>Wir brauchen weder Zugangsdaten noch Fernzugriff, auch später nicht für den Check.</span></div></li>
-        <li><span class="x">3</span><div><b>Keine Zahlungsaufforderung.</b><span>Der Check ist kostenlos. Wir drohen nicht mit Fristen und verlangen kein Geld für Details.</span></div></li>
-        <li><span class="x">4</span><div><b>Details nur an Sie.</b><span>Den vollständigen Befund schicken wir ausschließlich an eine E-Mail-Adresse Ihrer eigenen Domain.</span></div></li>
+    <div class="facts">
+      <div class="fact"><b>250+</b><span>Softwareprojekte umgesetzt</span></div>
+      <div class="fact"><b>2018</b><span>gegründet, Sitz in Bayern</span></div>
+      <div class="fact"><b>2</b><span>Standorte: Berlin und München</span></div>
+      <div class="fact"><b>4,8/5</b><span>Kundenbewertung auf verschiedenen Plattformen</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- LEISTUNGEN -->
+<section class="sec" id="leistungen" aria-labelledby="l-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Leistungen</span>
+      <h2 id="l-h">Sicherheit, die man prüfen kann. <span class="tone">Nicht nur versprechen.</span></h2>
+      <p class="lead">Wir begleiten Sie vom ersten Blick von außen bis zur laufenden Überwachung. Jede Leistung hat einen klaren Umfang und einen Festpreis.</p>
+    </div>
+    <div class="services">
+      <article class="service featured">
+        <span class="s-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></span>
+        <div><h3>Sicherheitscheck</h3><p class="tagline">Die Außenansicht Ihres Unternehmens</p></div>
+        <div>
+          <p>Wir prüfen, was über Ihre Domain öffentlich erreichbar ist, und zeigen Ihnen in einem kurzen Bericht, wo Handlungsbedarf besteht. Ohne Installation und ohne Zugangsdaten.</p>
+          <div class="tags"><span>E-Mail-Absicherung</span><span>Verschlüsselung</span><span>Sichtbare Software</span><span>Offene Zugänge</span><span>Datenlecks</span><span>Vergessene Systeme</span></div>
+        </div>
+      </article>
+      <article class="service">
+        <span class="s-ic"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>
+        <div><h3>Behebung und Härtung</h3><p class="tagline">Befunde schließen, nicht nur benennen</p></div>
+        <div>
+          <p>Wir setzen die Maßnahmen aus dem Bericht um, allein oder gemeinsam mit Ihrer IT oder Ihrem Dienstleister. Danach prüfen wir nach, ob alles geschlossen ist.</p>
+          <div class="tags"><span>Festpreis nach Befund</span><span>Nachprüfung inklusive</span><span>Dokumentation für die IT</span></div>
+        </div>
+      </article>
+      <article class="service">
+        <span class="s-ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></span>
+        <div><h3>Laufende Überwachung</h3><p class="tagline">Neue Lücken erkennen, sobald sie entstehen</p></div>
+        <div>
+          <p>Ihre Außenansicht ändert sich mit jedem Update, jeder neuen Subdomain und jedem neuen Dienst. Wir prüfen regelmäßig und melden uns, wenn sich etwas verschlechtert.</p>
+          <div class="tags"><span>Monatliche Prüfung</span><span>Meldung bei neuen Befunden</span><span>Quartalsbericht</span></div>
+        </div>
+      </article>
+      <article class="service">
+        <span class="s-ic"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>
+        <div><h3>Sichere Software</h3><p class="tagline">Code- und Architekturprüfung</p></div>
+        <div>
+          <p>Unser Kerngeschäft ist Softwareentwicklung. Wir prüfen Apps, Portale und interne Systeme auf Schwachstellen in Code, Schnittstellen und Rechtekonzept.</p>
+          <div class="tags"><span>Web und Mobile</span><span>Schnittstellen</span><span>Rollen und Rechte</span></div>
+        </div>
+      </article>
+      <article class="service">
+        <span class="s-ic"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6z"/><path d="M9 12.5h6M9 9.5h6M9 15.5h4"/></svg></span>
+        <div><h3>NIS2-Einordnung</h3><p class="tagline">Betroffen oder nicht, und was jetzt zu tun ist</p></div>
+        <div>
+          <p>Seit Dezember 2025 gilt das NIS2-Umsetzungsgesetz. Wir klären mit Ihnen, ob Ihr Unternehmen darunter fällt, und zeigen die Lücken zu den Pflichten auf. Die rechtliche Bewertung übernimmt Ihre Kanzlei.</p>
+          <div class="tags"><span>Betroffenheit</span><span>Lückenanalyse</span><span>Maßnahmenplan</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SICHERHEITSCHECK -->
+<section class="sec check" id="check" aria-labelledby="c-h">
+  <div class="wrap check-grid">
+    <div>
+      <span class="label">Der Sicherheitscheck</span>
+      <h2 id="c-h" style="margin-top:18px">Wissen, wo Sie stehen. <span class="tone">Bevor Sie etwas entscheiden.</span></h2>
+      <p class="lead" style="margin-top:22px">Der Einstieg in jede Zusammenarbeit. Sie nennen uns Ihre Domain, wir schicken Ihnen den Bericht per E-Mail. Was Sie daraus machen, entscheiden Sie danach.</p>
+      <ul class="check-list">
+        <li><b>Umfang</b><span>Sechs Prüfbereiche, ausschließlich von außen</span></li>
+        <li><b>Ergebnis</b><span>Gesamtnote, Befunde in Klartext, Maßnahmen nach Dringlichkeit</span></li>
+        <li><b>Dauer</b><span>Bericht innerhalb von 48 Stunden an Werktagen</span></li>
+        <li><b>Danach</b><span>Auf Wunsch 30 Minuten Besprechung, den Termin buchen Sie selbst</span></li>
+        <li><b>Kosten</b><span>Keine. Der Check führt zu keinem Vertrag.</span></li>
       </ul>
-      <div class="case-id">
-        <div><small>Jede Nachricht trägt eine Fall-Nummer</small><br><code>NXS-2026-4F7K</code></div>
-        <a class="btn btn-ghost" href="#anfordern" style="padding:12px 18px;font-size:14.5px">Fall-Nummer eingeben →</a>
+      <div class="check-actions">
+        <a class="btn btn-light" href="#kontakt">Sicherheitscheck anfragen</a>
+        <small>Der Bericht geht nur an eine Adresse Ihrer eigenen Domain.</small>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ LAGE ============ -->
-<section class="sec" aria-labelledby="lage-h">
-  <div class="wrap">
-    <div class="sec-head-split">
-      <div>
-        <span class="kicker"><span class="dot"></span>Die Lage</span>
-        <h2 id="lage-h">Angreifer suchen nicht nach Ihnen. <span class="accent">Sie suchen nach offenen Türen.</span></h2>
-      </div>
-      <p class="lead">Automatisierte Werkzeuge durchsuchen das Internet rund um die Uhr nach bekannten Schwachstellen. Ein Mittelständler wird gefunden, weil irgendwo eine Tür offen steht. Wie bekannt er ist, spielt keine Rolle.</p>
-    </div>
-    <div class="stats">
-      <div class="stat"><div class="num"><em>87</em>&#8239;%</div><div class="lbl">der Unternehmen in Deutschland waren von Datendiebstahl, Spionage oder Sabotage betroffen.</div><div class="src">Bitkom, Wirtschaftsschutz 2025</div></div>
-      <div class="stat"><div class="num"><em>202</em>&#8239;Mrd.&#8239;€</div><div class="lbl">Schaden durch Cyberangriffe in einem Jahr. 70 % des Gesamtschadens.</div><div class="src">Bitkom, Wirtschaftsschutz 2025</div></div>
-      <div class="stat"><div class="num"><em>29.500</em></div><div class="lbl">Organisationen fallen nach Schätzung des BSI unter die neuen NIS2-Pflichten.</div><div class="src">BSI, NIS2-Umsetzung</div></div>
-      <div class="stat"><div class="num"><em>06.12.</em>2025</div><div class="lbl">Seit diesem Tag gilt das NIS2-Umsetzungsgesetz in Deutschland.</div><div class="src">BSIG, Inkrafttreten</div></div>
     </div>
 
-    <div class="scan-explain">
-      <div>
-        <h3 style="font-size:26px;margin-bottom:16px">Was ein Angreifer in fünf Minuten über Sie herausfindet</h3>
-        <p class="lead">Dafür braucht niemand Zugriff auf Ihr Netz. DNS-Einträge, Zertifikate und die Antworten Ihrer Webseite verraten, welche Software Sie einsetzen, wie Ihre E-Mails abgesichert sind und welche Systeme vergessen wurden. Genau diese Außenansicht prüfen wir, bevor es jemand anderes tut.</p>
-      </div>
-      <div class="terminal" aria-label="Beispiel einer Außenansicht">
-        <div class="t-h"><i></i><i></i><i></i></div>
-        <div><span class="dim">$</span> außenansicht musterbau-gmbh.de</div>
-        <div><span class="okc">ok</span>&nbsp;&nbsp; TLS-Zertifikat gültig bis 14.03.2027</div>
-        <div><span class="hit">!!</span>&nbsp;&nbsp; DMARC: kein Eintrag gefunden</div>
-        <div><span class="warn">!</span>&nbsp;&nbsp;&nbsp; mail.musterbau-gmbh.de erlaubt TLS 1.0</div>
-        <div><span class="warn">!</span>&nbsp;&nbsp;&nbsp; CMS-Version im Quelltext sichtbar</div>
-        <div><span class="hit">!!</span>&nbsp;&nbsp; test.musterbau-gmbh.de öffentlich erreichbar</div>
-        <div><span class="okc">ok</span>&nbsp;&nbsp; SPF-Eintrag vorhanden</div>
-        <div class="dim">Beispieldaten · fiktive Domain</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PRÜFBEREICHE ============ -->
-<section class="sec sec-alt" id="pruefung" aria-labelledby="pr-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker"><span class="dot"></span>Was wir prüfen</span>
-      <h2 id="pr-h">Sechs Bereiche. <span class="accent">Alles von außen.</span></h2>
-      <p class="lead">Jeder Bereich beantwortet eine Frage, die Geschäftsführung und IT-Leitung gleichermaßen verstehen. Die technischen Details stehen für Ihre IT im Anhang des Berichts.</p>
-    </div>
-    <div class="areas">
-      <article class="area">
-        <div class="area-top"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="no">01</span></div>
-        <h3>E-Mail-Absicherung</h3>
-        <p>SPF, DKIM und DMARC. Diese drei Einträge entscheiden, ob jemand Mails in Ihrem Namen verschicken kann.</p>
-        <div class="q"><b>Die Frage dahinter:</b> Kann jemand Ihrer Buchhaltung eine gefälschte Zahlungsanweisung vom Chef schicken?</div>
-      </article>
-      <article class="area">
-        <div class="area-top"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="no">02</span></div>
-        <h3>Verschlüsselung</h3>
-        <p>TLS-Versionen, Zertifikate und Ablaufdaten für Webseite, Mailserver und alle gefundenen Subdomains.</p>
-        <div class="q"><b>Die Frage dahinter:</b> Läuft irgendwo noch eine Verbindung, die heute als unsicher gilt?</div>
-      </article>
-      <article class="area">
-        <div class="area-top"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.5"/></svg></span><span class="no">03</span></div>
-        <h3>Sichtbare Software</h3>
-        <p>Welche Versionen von CMS, Webserver und Plugins nach außen sichtbar sind und ob dafür Schwachstellen dokumentiert sind.</p>
-        <div class="q"><b>Die Frage dahinter:</b> Läuft bei Ihnen Software mit einer bekannten, öffentlich beschriebenen Lücke?</div>
-      </article>
-      <article class="area">
-        <div class="area-top"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="no">04</span></div>
-        <h3>Offene Zugänge</h3>
-        <p>Öffentlich erreichbare Anmeldeseiten, Fernwartung und Verwaltungsoberflächen, soweit sie aus öffentlichen Quellen erkennbar sind.</p>
-        <div class="q"><b>Die Frage dahinter:</b> Steht eine Login-Seite im Netz, die dort nicht stehen müsste?</div>
-      </article>
-      <article class="area">
-        <div class="area-top"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg></span><span class="no">05</span></div>
-        <h3>Datenlecks</h3>
-        <p>Ob Adressen Ihrer Domain in bekannten Leak-Sammlungen auftauchen. Wir nennen Anzahl und Quelle, nie Passwörter.</p>
-        <div class="q"><b>Die Frage dahinter:</b> Kursieren Zugangsdaten Ihrer Mitarbeitenden bereits im Netz?</div>
-      </article>
-      <article class="area">
-        <div class="area-top"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 10.5 16M16 7.5 13.5 16"/></svg></span><span class="no">06</span></div>
-        <h3>Vergessene Systeme</h3>
-        <p>Subdomains, alte Testumgebungen und verwaiste DNS-Einträge, die niemand mehr pflegt.</p>
-        <div class="q"><b>Die Frage dahinter:</b> Gibt es Systeme, von denen Ihre IT gar nichts mehr weiß?</div>
-      </article>
-    </div>
-    <div class="passive-note">
-      <span class="ic-s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#879DC4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-      <span>Wir versuchen nie, uns anzumelden, Passwörter zu erraten oder in Systeme einzudringen. Wir erzeugen keine Last auf Ihren Servern. Alles, was wir auswerten, ist ohnehin öffentlich sichtbar.</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ANGEBOT ============ -->
-<section class="sec" id="check" aria-labelledby="check-h">
-  <div class="wrap">
-    <div class="offer">
-      <div class="offer-l">
-        <span class="kicker"><span class="dot"></span>Der NXT Security-Check</span>
-        <h2 id="check-h" style="margin-top:18px">Ein klarer Bericht statt eines Verkaufsgesprächs.</h2>
-        <div class="price"><b>0&#8239;€</b><span>kostenlos und unverbindlich</span></div>
-        <ul class="incl">
-          <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3" stroke="#B1BFD8" stroke-width="1.8" fill="none"/></svg></span><span><b>Gesamtnote von A bis F</b> und eine Ampel je Prüfbereich, auf einer Seite.</span></li>
-          <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3" stroke="#B1BFD8" stroke-width="1.8" fill="none"/></svg></span><span><b>Jeder Befund in Klartext</b> für die Geschäftsführung, mit technischem Anhang für Ihre IT.</span></li>
-          <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3" stroke="#B1BFD8" stroke-width="1.8" fill="none"/></svg></span><span><b>Maßnahmen nach Dringlichkeit</b> sortiert, mit geschätztem Aufwand. Vieles kann Ihre IT selbst beheben.</span></li>
-          <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3" stroke="#B1BFD8" stroke-width="1.8" fill="none"/></svg></span><span><b>Optional 30 Minuten Besprechung</b> mit einem unserer Techniker. Den Termin buchen Sie selbst über den Link in der Bericht-Mail.</span></li>
-        </ul>
-      </div>
-      <div class="offer-r">
-        <h3 style="font-size:22px">Warum kostenlos?</h3>
-        <p class="lead" style="margin-top:12px">Weil wir die Prüfung automatisiert haben und sie uns wenig kostet. Unser Geschäft beginnt erst, wenn Sie bei der Behebung Unterstützung wollen. Das entscheiden Sie nach dem Bericht, nicht vorher.</p>
-        <div class="why-free">
-          <b>Was danach möglich ist, aber nicht muss</b>
-          Behebung zum Festpreis, regelmäßige Überwachung Ihrer Außenansicht, ein Penetrationstest mit Auftrag oder eine Einschätzung, ob NIS2 Sie betrifft. Wenn Ihre IT alles selbst lösen kann, sagen wir Ihnen das.
+    <figure class="report" aria-label="Beispiel eines Prüfberichts">
+      <div class="rp-head"><span class="b"><img src="assets/logos/nxtyou-mark.svg" alt="">Prüfbericht</span><span>Beispiel</span></div>
+      <div class="rp-body">
+        <div class="rp-top">
+          <div class="grade" aria-label="Gesamtnote C">C</div>
+          <div><div class="d">musterbau-gmbh.de</div><div class="m">Geprüft am 27.11.2026 · 7 Systeme · 2 dringende Maßnahmen</div></div>
         </div>
-        <a class="btn btn-primary" href="#anfordern" style="margin-top:28px;width:100%">Check jetzt anfordern <span class="arr">→</span></a>
-        <p class="hero-note" style="text-align:center;margin-top:12px">Bericht innerhalb von 48 Stunden an Werktagen.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ABLAUF ============ -->
-<section class="sec-tight" aria-labelledby="ablauf-h" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head" style="margin-bottom:40px">
-      <span class="kicker"><span class="dot"></span>Ablauf</span>
-      <h2 id="ablauf-h" style="margin-top:18px">Vom Formular zum Bericht in vier Schritten.</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><span class="when">2 Minuten</span><div class="n">01</div><h3>Domain eintragen</h3><p>Firma, Domain und eine geschäftliche E-Mail-Adresse. Mehr brauchen wir nicht.</p></div>
-      <div class="step"><span class="when">bis 48 Stunden</span><div class="n">02</div><h3>Wir prüfen passiv</h3><p>Unsere Prüfung läuft automatisch. Ein Techniker sieht jeden Bericht vor dem Versand durch.</p></div>
-      <div class="step"><span class="when">per E-Mail</span><div class="n">03</div><h3>Bericht kommt an</h3><p>Als PDF an Ihre Adresse unter der geprüften Domain. Bei kritischen Funden rufen wir vorher an.</p></div>
-      <div class="step"><span class="when">optional</span><div class="n">04</div><h3>Termin buchen</h3><p>Wenn Sie Fragen haben, buchen Sie über den Link in der Mail 30 Minuten mit uns.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ BERICHT ============ -->
-<section class="sec sec-alt" id="bericht" aria-labelledby="ber-h">
-  <div class="wrap">
-    <div class="sec-head-split">
-      <div>
-        <span class="kicker"><span class="dot"></span>Der Bericht</span>
-        <h2 id="ber-h">Geschrieben für die Geschäftsführung. <span class="accent">Belastbar für die IT.</span></h2>
-      </div>
-      <p class="lead">Kein Export aus einem Scanner mit 80 Seiten Fachbegriffen. Vorne steht, was zu tun ist. Hinten steht, wie.</p>
-    </div>
-    <div class="anatomy">
-      <div class="anat">
-        <span class="eyebrow">Seite 1</span>
-        <h3>Die Zusammenfassung</h3>
-        <p>Gesamtnote, die drei wichtigsten Befunde und was sie für Ihr Unternehmen bedeuten. In fünf Minuten gelesen.</p>
-        <div class="snip">
-          <div class="row"><span>Gesamtnote</span><span>C · Handlungsbedarf</span></div>
-          <div class="row"><span>Kritisch</span><span>2 Befunde</span></div>
-          <div class="row"><span>Geschätzter Aufwand</span><span>ca. 1 Tag IT-Zeit</span></div>
+        <div class="rp-areas">
+          <div class="rp-area"><span class="pip a"></span>E-Mail</div>
+          <div class="rp-area"><span class="pip g"></span>Verschlüsselung</div>
+          <div class="rp-area"><span class="pip a"></span>Software</div>
+          <div class="rp-area"><span class="pip r"></span>Datenlecks</div>
+          <div class="rp-area"><span class="pip r"></span>Systeme</div>
+          <div class="rp-area"><span class="pip g"></span>Zugänge</div>
+        </div>
+        <div class="rp-steps">
+          <h4>Maßnahmen nach Dringlichkeit</h4>
+          <div class="rp-row"><span>Testsystem vom Netz nehmen</span><span>ca. 1 Std.</span></div>
+          <div class="rp-row"><span>Betroffene Passwörter zurücksetzen</span><span>ca. 1 Std.</span></div>
+          <div class="rp-row"><span>DMARC-Eintrag setzen</span><span>ca. 30 Min.</span></div>
+          <div class="rp-row"><span>Shop-Software aktualisieren</span><span>ca. 2 Std.</span></div>
         </div>
       </div>
-      <div class="anat">
-        <span class="eyebrow">Seite 2 bis 4</span>
-        <h3>Maßnahmen nach Dringlichkeit</h3>
-        <p>Jeder Befund mit Risiko in einem Satz, konkreter Abhilfe und Aufwandsschätzung. Zum Weiterleiten an Ihre IT oder Ihren Dienstleister.</p>
-        <div class="snip">
-          <div class="row"><span>1. DMARC-Eintrag setzen</span><span>30 Min</span></div>
-          <div class="row"><span>2. Betroffene Passwörter zurücksetzen</span><span>1 Std</span></div>
-          <div class="row"><span>3. CMS aktualisieren</span><span>2 Std</span></div>
-        </div>
-      </div>
-      <div class="anat">
-        <span class="eyebrow">Anhang</span>
-        <h3>Technische Details</h3>
-        <p>Rohdaten, betroffene Hosts, Referenzen auf dokumentierte Schwachstellen und Prüfzeitpunkte. Nachvollziehbar und wiederholbar.</p>
-      </div>
-      <div class="anat">
-        <span class="eyebrow">Vertraulichkeit</span>
-        <h3>Nur für den Domaininhaber</h3>
-        <p>Wir versenden den Bericht ausschließlich an eine Adresse unter der geprüften Domain. So kann niemand einen Bericht über ein fremdes Unternehmen anfordern.</p>
-      </div>
-    </div>
+      <div class="rp-foot"><span>Vertraulich · nur für den Domaininhaber</span><span>Fall NXS-2026-4F7K</span></div>
+    </figure>
   </div>
 </section>
 
-<!-- ============ GRUNDSÄTZE ============ -->
-<section class="sec" id="grundsaetze" aria-labelledby="gr-h">
+<!-- VORGEHEN -->
+<section class="sec" id="vorgehen" aria-labelledby="v-h">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker"><span class="dot"></span>Unsere Grundsätze</span>
-      <h2 id="gr-h" style="margin-top:18px">Woran Sie uns messen können.</h2>
-      <p class="lead">Wer über Sicherheit spricht, muss sich selbst an Regeln halten. Diese fünf gelten für jede Prüfung.</p>
+    <div class="sec-head center">
+      <span class="label">Vorgehen</span>
+      <h2 id="v-h">Erst verstehen. <span class="tone">Dann handeln.</span></h2>
+      <p class="lead">Wir drängen niemanden in ein Projekt. Jeder Schritt steht für sich und endet mit einem Ergebnis, das Ihnen gehört.</p>
     </div>
-    <div class="principles">
-      <div class="pr"><div class="pn">01</div><h3>Nur von außen</h3><p>Kein Login-Versuch, kein Eindringen, keine Lasttests. Aktiv geprüft wird nur mit Ihrem schriftlichen Auftrag.</p></div>
-      <div class="pr"><div class="pn">02</div><h3>Befunde gehören Ihnen</h3><p>Wir veröffentlichen nichts, verkaufen nichts und geben keine Ergebnisse an Dritte weiter.</p></div>
-      <div class="pr"><div class="pn">03</div><h3>Daten bleiben hier</h3><p>Verarbeitung in Deutschland. Ohne Zusammenarbeit löschen wir Ihre Prüfdaten nach 90 Tagen.</p></div>
-      <div class="pr"><div class="pn">04</div><h3>Keine Angstmache</h3><p>Was kritisch ist, nennen wir kritisch. Was harmlos ist, nennen wir harmlos. Auch wenn es uns keinen Auftrag bringt.</p></div>
-      <div class="pr"><div class="pn">05</div><h3>Keine Verpflichtung</h3><p>Der Check kostet nichts und führt zu keinem Vertrag. Eine Absage reicht als Antwort.</p></div>
+    <div class="phases">
+      <div class="phase">
+        <div class="ph-n">1</div>
+        <h3>Prüfen</h3>
+        <p>Wir erfassen Ihre Außenansicht und bewerten jeden Befund nach Risiko für Ihr Geschäft, nicht nach technischer Punktzahl.</p>
+        <span class="when">Bericht in 48 Stunden</span>
+      </div>
+      <div class="phase">
+        <div class="ph-n">2</div>
+        <h3>Beheben</h3>
+        <p>Wir schließen die Lücken zum Festpreis oder übergeben Ihrer IT eine klare Anleitung. Danach prüfen wir nach.</p>
+        <span class="when">Festpreis, bevor wir anfangen</span>
+      </div>
+      <div class="phase">
+        <div class="ph-n">3</div>
+        <h3>Überwachen</h3>
+        <p>Neue Systeme, Updates und Datenlecks verändern Ihre Lage. Wir behalten sie im Blick und melden uns, bevor es eng wird.</p>
+        <span class="when">Monatlich, mit Bericht pro Quartal</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ UNTERNEHMEN ============ -->
-<section class="sec sec-alt" id="unternehmen" aria-labelledby="un-h">
-  <div class="wrap company">
+<!-- MELDUNGEN -->
+<section class="sec check" id="meldungen" aria-labelledby="m-h">
+  <div class="wrap disclosure">
     <div>
-      <span class="kicker"><span class="dot"></span>Wer dahinter steht</span>
-      <h2 id="un-h" style="margin:18px 0 20px">Wir bauen Software. <span class="accent">Deshalb wissen wir, wo sie bricht.</span></h2>
-      <p class="lead">NXT SECURE ist die Sicherheitsmarke der NXT YOU GmbH. Seit 2018 entwickeln wir Plattformen, Apps und interne Systeme für den deutschen Mittelstand, darunter Anwendungen mit Gesundheitsdaten und ein Multi-Mandanten-System für die Universität Hamburg. Sicherheit planen wir in jeder Architektur von Anfang an mit.</p>
-      <div class="facts">
-        <div class="fact"><b>seit 2018</b><span>am Markt</span></div>
-        <div class="fact"><b>250+</b><span>umgesetzte Projekte</span></div>
-        <div class="fact"><b>50+</b><span>Apps und Plattformen live</span></div>
-        <div class="fact"><b>4,8 / 5</b><span>Bewertung auf verschiedenen Plattformen</span></div>
+      <span class="label">Wie wir Lücken melden</span>
+      <h2 id="m-h" style="margin-top:18px">Sie haben eine Nachricht von uns erhalten?</h2>
+      <p class="lead" style="margin-top:22px">Wenn wir bei öffentlich sichtbaren Daten auf ein Sicherheitsproblem stoßen, sagen wir dem Unternehmen Bescheid. Eine solche Nachricht kommt unerwartet, und Misstrauen ist die richtige Reaktion.</p>
+      <p class="lead">Deshalb halten wir uns an feste Regeln. Im Zweifel rufen Sie uns über die Nummer im <a class="link" href="https://nxtyou.de/impressum" rel="noopener">Impressum der NXT YOU GmbH</a> an und nennen die Fall-Nummer aus der Nachricht.</p>
+    </div>
+    <div class="rules">
+      <ol>
+        <li><div><b>Wir prüfen nur, was öffentlich sichtbar ist.</b><span>Kein Login-Versuch, kein Eindringen, keine Last auf Ihren Servern.</span></div></li>
+        <li><div><b>Wir schicken keine Anhänge.</b><span>Keine Dateien, keine Makros, keine Archive in der ersten Nachricht.</span></div></li>
+        <li><div><b>Wir fragen nie nach Passwörtern.</b><span>Weder für den Check noch später. Auch nicht nach Fernzugriff.</span></div></li>
+        <li><div><b>Wir verlangen kein Geld und setzen keine Fristen.</b><span>Die Meldung und der Check sind kostenlos.</span></div></li>
+        <li><div><b>Details gehen nur an Ihre Domain.</b><span>Den vollständigen Befund schicken wir an eine Adresse unter der geprüften Domain, sonst an niemanden.</span></div></li>
+      </ol>
+      <div class="verify">
+        <div><small>Jede Nachricht trägt eine Fall-Nummer</small><code>NXS-2026-4F7K</code></div>
+        <a class="btn btn-glow" href="#kontakt" data-case>Fall-Nummer angeben</a>
       </div>
-      <div class="offices"><span>Berlin · Atrium Tower</span><span>München</span><span>Deutschsprachiges Team</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUSZEICHNUNGEN -->
+<section class="sec" aria-labelledby="a-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="label">Hinter NXT SECURE</span>
+      <h2 id="a-h">Ein neuer Name. <span class="tone">Kein neues Unternehmen.</span></h2>
+      <p class="lead">NXT SECURE gehört zur NXT YOU GmbH, eingetragen beim Amtsgericht München unter HRB 265113. Unsere Arbeit wurde ausgezeichnet, wir sind im Mittelstand vernetzt und in der Presse bekannt.</p>
+    </div>
+    <div class="honors">
+      <div class="honor-group">
+        <h3>Ausgezeichnet</h3>
+        <div class="honor-logos">
+          <div class="wide"><img src="assets/img/gwa.avif" alt="German Web Awards 2024, Official Winner" loading="lazy" class="t"></div>
+          <div><img src="assets/img/missiontop5.avif" alt="Mission Top Five" loading="lazy"></div>
+          <div><img src="assets/img/awwwards.avif" alt="Awwwards" loading="lazy" style="max-height:30px"></div>
+        </div>
+      </div>
+      <div class="honor-group">
+        <h3>Verbände und Partner</h3>
+        <div class="honor-logos">
+          <div><img src="assets/img/bitmi.avif" alt="BITMi, Bundesverband IT-Mittelstand e.V." loading="lazy" class="t"></div>
+          <div><img src="assets/img/senat.avif" alt="Senat der Wirtschaft" loading="lazy"></div>
+          <div><img src="assets/img/bmbf.avif" alt="Bundesministerium für Bildung und Forschung" loading="lazy" class="t"></div>
+          <div><img src="assets/img/fortschrittcenter.avif" alt="Fortschrittcenter Mittelstand" loading="lazy" style="max-height:40px"></div>
+        </div>
+      </div>
+      <div class="honor-group">
+        <h3>Bekannt aus</h3>
+        <div class="honor-logos">
+          <div><img src="assets/img/forbes.avif" alt="Forbes" loading="lazy" style="max-height:40px"></div>
+          <div><img src="assets/img/businesspunk.avif" alt="Business Punk" loading="lazy"></div>
+          <div><img src="assets/img/prosieben.avif" alt="ProSieben" loading="lazy"></div>
+          <div><img src="assets/img/laureus.avif" alt="Laureus" loading="lazy" class="t"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- UNTERNEHMEN -->
+<section class="sec" id="unternehmen" aria-labelledby="u-h">
+  <div class="wrap">
+    <div class="sec-row">
+      <div class="sec-head">
+        <span class="label">Unternehmen</span>
+        <h2 id="u-h">Menschen, die Sie <span class="tone">anrufen können.</span></h2>
+      </div>
+      <p class="lead" style="max-width:440px">Kein Callcenter und keine anonyme Plattform. Sie sprechen mit dem Team, das auch Ihre Prüfung macht.</p>
     </div>
     <div class="team">
-      <div class="person"><div class="ph"><img src="assets/team/t_clemens.avif" alt="Clemens Kauschke" loading="lazy"></div><div class="pi"><b>Clemens Kauschke</b><span>Geschäftsführer &amp; Gründer</span></div></div>
-      <div class="person"><div class="ph"><img src="assets/team/t_marin.avif" alt="Marin Delija" loading="lazy"></div><div class="pi"><b>Marin Delija</b><span>CTO</span></div></div>
-      <div class="person"><div class="ph"><img src="assets/team/t_valentin.png" alt="Valentin Seeger" loading="lazy"></div><div class="pi"><b>Valentin Seeger</b><span>Technical Lead</span></div></div>
-      <div class="person"><div class="ph"><img src="assets/team/t_julian.avif" alt="Julian Förster" loading="lazy"></div><div class="pi"><b>Julian Förster</b><span>COO</span></div></div>
+      <div class="person"><div class="ph"><img src="assets/team/t_clemens.avif" alt="Clemens Kauschke" loading="lazy"></div><b>Clemens Kauschke</b><span>Geschäftsführer und Gründer</span></div>
+      <div class="person"><div class="ph"><img src="assets/team/t_marin.avif" alt="Marin Delija" loading="lazy"></div><b>Marin Delija</b><span>CTO</span></div>
+      <div class="person"><div class="ph"><img src="assets/team/t_valentin.png" alt="Valentin Seeger" loading="lazy"></div><b>Valentin Seeger</b><span>Technical Lead</span></div>
+      <div class="person"><div class="ph"><img src="assets/team/t_julian.avif" alt="Julian Förster" loading="lazy"></div><b>Julian Förster</b><span>COO</span></div>
+    </div>
+    <div class="offices">
+      <div class="office"><img src="assets/img/office-berlin.avif" alt="Büro der NXT YOU in Berlin" loading="lazy"><div><b>Berlin</b><span>Atrium Tower</span></div></div>
+      <div class="office"><img src="assets/img/office-munich.avif" alt="Büro der NXT YOU in München" loading="lazy"><div><b>München</b><span>Firmensitz in Grünwald bei München</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- ============ STIMMEN ============ -->
-<section class="sec" aria-labelledby="st-h">
+<!-- STIMMEN -->
+<section class="sec check" aria-labelledby="s-h">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker"><span class="dot"></span>Stimmen</span>
-      <h2 id="st-h" style="margin-top:18px">Was Kunden über die Zusammenarbeit sagen.</h2>
-    </div>
-    <div class="quotes">
-      <figure class="quote big">
-        <div class="stars" aria-label="5 von 5 Sternen">★★★★★</div>
+    <h2 id="s-h" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Stimmen unserer Kunden</h2>
+    <figure class="voice">
+      <img src="assets/team/leo-wilmering.png" alt="Leo Wilmering" loading="lazy">
+      <div>
         <blockquote>„In 20 Jahren Logistik habe ich nicht gedacht, dass eine simple App unser Grundproblem lösen könnte. Die Ersparnis ist beeindruckend, aber dass unser Team endlich wirklich zusammenarbeitet, ist unbezahlbar.“</blockquote>
-        <figcaption class="who"><img src="assets/team/leo-wilmering.png" alt="" loading="lazy"><div><b>Leo Wilmering</b><span>Unternehmensinhaber · Wilmering Verwaltungs GmbH</span></div></figcaption>
-      </figure>
-      <figure class="quote">
-        <div class="stars" aria-label="5 von 5 Sternen">★★★★★</div>
-        <blockquote>„Ich habe im Laufe meiner Karriere mit mehreren Dienstleistern und externen Partnern zusammengearbeitet und noch NIE wurde das Wort Partnerschaft so gelebt wie mit NXT YOU!“</blockquote>
-        <figcaption class="who"><span class="av">T</span><div><b>Tom Teichmann</b><span>Founder &amp; CEO · Azqira</span></div></figcaption>
-      </figure>
-      <figure class="quote">
-        <div class="stars" aria-label="5 von 5 Sternen">★★★★★</div>
-        <blockquote>„Ein so hohes Maß an Kommunikation, Qualität und Schnelligkeit habe ich noch in keiner Partnerschaft erlebt.“</blockquote>
-        <figcaption class="who"><span class="av">M</span><div><b>Michelle Meidl</b><span>Kundin der NXT YOU GmbH</span></div></figcaption>
-      </figure>
+        <figcaption><b>Leo Wilmering</b> · Unternehmensinhaber, Wilmering Verwaltungs GmbH</figcaption>
+      </div>
+    </figure>
+    <div class="voices-small">
+      <div class="vs"><p>„Ich habe im Laufe meiner Karriere mit mehreren Dienstleistern und externen Partnern zusammengearbeitet und noch NIE wurde das Wort Partnerschaft so gelebt wie mit NXT YOU!“</p><span><b>Tom Teichmann</b> · Founder und CEO, Azqira</span></div>
+      <div class="vs"><p>„Ein so hohes Maß an Kommunikation, Qualität und Schnelligkeit habe ich noch in keiner Partnerschaft erlebt.“</p><span><b>Michelle Meidl</b> · Kundin der NXT YOU GmbH</span></div>
     </div>
-    <p class="quote-note">Stimmen aus Software-Projekten der NXT YOU GmbH.</p>
+    <p class="voice-note">Stimmen aus Softwareprojekten der NXT YOU GmbH</p>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section class="sec sec-alt" id="faq" aria-labelledby="faq-h">
+<!-- WISSEN -->
+<section class="sec" id="wissen" aria-labelledby="w-h">
+  <div class="wrap">
+    <div class="sec-row">
+      <div class="sec-head">
+        <span class="label">Wissen</span>
+        <h2 id="w-h">Sicherheit, <span class="tone">verständlich erklärt.</span></h2>
+      </div>
+      <p class="lead" style="max-width:440px">87 % der Unternehmen in Deutschland waren 2025 von Datendiebstahl, Spionage oder Sabotage betroffen. <span class="dim">Bitkom, Wirtschaftsschutz 2025</span></p>
+    </div>
+    <div class="articles">
+      <a class="article" href="wissen/nis2.html">
+        <span class="cat">Regulierung</span>
+        <h3>NIS2 gilt. Betrifft es Ihr Unternehmen?</h3>
+        <p>Seit dem 6. Dezember 2025 ist das Gesetz in Kraft. Rund 29.500 Organisationen sind betroffen. So finden Sie heraus, ob Sie dazugehören.</p>
+        <span class="more">Artikel lesen →</span>
+      </a>
+      <a class="article" href="wissen/dmarc.html">
+        <span class="cat">E-Mail</span>
+        <h3>Wie Betrüger im Namen Ihrer Geschäftsführung schreiben</h3>
+        <p>Drei DNS-Einträge entscheiden, ob jemand Mails mit Ihrer Absenderadresse verschicken kann. Die meisten lassen sich in einer Stunde setzen.</p>
+        <span class="more">Artikel lesen →</span>
+      </a>
+      <a class="article" href="wissen/vergessene-systeme.html">
+        <span class="cat">Angriffsfläche</span>
+        <h3>Das Testsystem, an das sich niemand erinnert</h3>
+        <p>Alte Subdomains und Testumgebungen gehören zu den häufigsten Einfallstoren. Warum sie entstehen und wie Sie sie finden.</p>
+        <span class="more">Artikel lesen →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FAQ -->
+<section class="sec" id="fragen" aria-labelledby="f-h">
   <div class="wrap faq">
     <div>
-      <span class="kicker"><span class="dot"></span>Fragen</span>
-      <h2 id="faq-h" style="margin:18px 0 18px">Was Geschäftsführer uns zuerst fragen.</h2>
-      <p class="lead">Ihre Frage ist nicht dabei? Rufen Sie an: <a href="tel:+4917680649500" style="color:var(--text);font-weight:700;text-decoration:none">+49 176 80649500</a></p>
+      <span class="label">Häufige Fragen</span>
+      <h2 id="f-h" style="margin-top:18px">Was Geschäftsführer uns zuerst fragen.</h2>
     </div>
     <div>
-      <details open>
-        <summary>Was genau machen Sie bei der Prüfung?</summary>
-        <div class="ans"><p>Wir werten aus, was jeder im Internet über Ihre Domain sehen kann: DNS-Einträge, Zertifikate, die Antworten Ihrer Webseite und Ihres Mailservers sowie bekannte Leak-Sammlungen. Wir melden uns nirgends an, erraten keine Passwörter und dringen in kein System ein.</p></div>
+      <details>
+        <summary>Was machen Sie bei der Prüfung genau?</summary>
+        <div class="ans"><p>Wir werten aus, was jeder im Internet über Ihre Domain sehen kann: DNS-Einträge, Zertifikate, die Antworten Ihrer Webseite und Ihres Mailservers sowie bekannte Sammlungen aus Datenlecks. Wir melden uns nirgends an und dringen in kein System ein.</p></div>
       </details>
       <details>
         <summary>Müssen wir etwas installieren oder Zugänge freigeben?</summary>
-        <div class="ans"><p>Nein. Für den Check brauchen wir nur Ihre Domain und eine geschäftliche E-Mail-Adresse unter dieser Domain.</p></div>
+        <div class="ans"><p>Nein. Wir brauchen nur Ihre Domain und eine geschäftliche E-Mail-Adresse unter dieser Domain.</p></div>
       </details>
       <details>
-        <summary>Warum geht der Bericht nur an eine Adresse unserer Domain?</summary>
-        <div class="ans"><p>Damit niemand einen Bericht über ein fremdes Unternehmen anfordern kann. Ein Sicherheitsbericht ist eine Anleitung für Angreifer, wenn er in die falschen Hände gerät.</p></div>
+        <summary>Warum geht der Bericht nur an unsere eigene Domain?</summary>
+        <div class="ans"><p>Damit niemand einen Bericht über ein fremdes Unternehmen anfordern kann. In falschen Händen wäre er eine Anleitung für Angreifer.</p></div>
       </details>
       <details>
-        <summary>Was passiert, wenn Sie etwas Kritisches finden?</summary>
-        <div class="ans"><p>Dann rufen wir an, statt auf den Bericht zu warten. Deshalb fragen wir im Formular optional nach einer Telefonnummer.</p></div>
+        <summary>Worin unterscheidet sich der Check von einem Penetrationstest?</summary>
+        <div class="ans"><p>Ein Penetrationstest greift Ihre Systeme mit Ihrem schriftlichen Auftrag aktiv an und dauert Tage bis Wochen. Der Check zeigt in 48 Stunden die Außenansicht. Wenn er ernsten Bedarf zeigt, kann ein Penetrationstest der nächste Schritt sein.</p></div>
       </details>
       <details>
-        <summary>Was unterscheidet den Check von einem Penetrationstest?</summary>
-        <div class="ans"><p>Ein Penetrationstest greift Ihre Systeme mit Ihrem Auftrag aktiv an und dauert Tage bis Wochen. Der Check zeigt in 48 Stunden die Außenansicht. Wenn der Bericht ernsten Bedarf zeigt, kann ein Penetrationstest der nächste Schritt sein.</p></div>
-      </details>
-      <details>
-        <summary>Betrifft uns NIS2?</summary>
-        <div class="ans"><p>Seit dem 6. Dezember 2025 gilt in Deutschland das NIS2-Umsetzungsgesetz. Das BSI rechnet mit rund 29.500 betroffenen Organisationen. Ob Sie dazugehören, hängt von Branche, Mitarbeiterzahl und Umsatz ab.</p><p>Im Gespräch schätzen wir das mit Ihnen ein. Verbindlich klärt es Ihre Rechtsberatung.</p></div>
+        <summary>Was kostet es, wenn wir danach Unterstützung wollen?</summary>
+        <div class="ans"><p>Das hängt von den Befunden ab. Sie bekommen vorher ein Angebot zum Festpreis. Viele Punkte aus dem Bericht kann Ihre IT auch selbst beheben, und das sagen wir Ihnen dann auch.</p></div>
       </details>
       <details>
         <summary>Was passiert mit unseren Daten?</summary>
-        <div class="ans"><p>Wir verarbeiten Ihre Angaben und Prüfergebnisse in Deutschland und nur für den Bericht. Ohne Zusammenarbeit löschen wir sie nach 90 Tagen. Auf Wunsch unterschreiben wir vor dem Gespräch eine Verschwiegenheitserklärung.</p></div>
-      </details>
-      <details>
-        <summary>Was kostet es, wenn wir danach Hilfe wollen?</summary>
-        <div class="ans"><p>Das hängt von den Befunden ab. Sie bekommen vorher ein Festpreis-Angebot, keine offene Abrechnung nach Stunden. Viele Punkte aus dem Bericht kann Ihre IT auch selbst beheben.</p></div>
+        <div class="ans"><p>Wir verarbeiten Ihre Angaben und die Prüfergebnisse in Deutschland und nur für den Bericht. Ohne Zusammenarbeit löschen wir sie nach 90 Tagen. Auf Wunsch unterschreiben wir vor dem Gespräch eine Verschwiegenheitserklärung.</p></div>
       </details>
     </div>
   </div>
 </section>
 
-<!-- ============ FORMULAR ============ -->
-<section class="cta-sec" id="anfordern" aria-labelledby="form-h">
-  <div class="wrap form-grid">
-    <div class="form-side">
-      <span class="kicker"><span class="dot"></span>Kostenloser Security-Check</span>
-      <h2 id="form-h" style="margin:18px 0 18px">Wissen, wo Sie stehen. <span class="accent">In 48 Stunden.</span></h2>
-      <p class="lead">Tragen Sie Ihre Domain ein. Wir melden uns per E-Mail mit Ihrem Bericht und einem Link, über den Sie bei Bedarf ein Gespräch buchen.</p>
-      <ul>
-        <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3" stroke="#B1BFD8" stroke-width="1.8" fill="none"/></svg></span>Kostenlos und ohne Vertrag</li>
-        <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3" stroke="#B1BFD8" stroke-width="1.8" fill="none"/></svg></span>Passiv, ohne Eingriff in Ihre Systeme</li>
-        <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3" stroke="#B1BFD8" stroke-width="1.8" fill="none"/></svg></span>Bericht nur an Ihre eigene Domain</li>
-        <li><span class="tick"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3" stroke="#B1BFD8" stroke-width="1.8" fill="none"/></svg></span>Persönlicher Ansprechpartner aus Berlin oder München</li>
-      </ul>
-      <div class="contact">
-        <div class="stack"><img src="assets/team/member1.png" alt=""><img src="assets/team/member2.png" alt=""><img src="assets/team/member3.png" alt=""></div>
-        <p>Lieber direkt sprechen?<br><a href="tel:+4917680649500">+49 176 80649500</a></p>
+<!-- KONTAKT -->
+<section class="sec contact" id="kontakt" aria-labelledby="k-h">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="label">Kontakt</span>
+      <h2 id="k-h" style="margin-top:18px">Sprechen wir über <span class="tone">Ihre Sicherheit.</span></h2>
+      <p class="lead" style="margin-top:22px">Fordern Sie den kostenlosen Sicherheitscheck an. Wir melden uns innerhalb von 48 Stunden per E-Mail mit Ihrem Bericht und einem Link, über den Sie einen Termin mit uns buchen können.</p>
+      <div class="direct">
+        <a href="tel:+4917680649500"><span>Telefon</span><b>+49 176 80649500</b></a>
+        <a href="mailto:info@nxtyou.de"><span>E-Mail</span><b>info@nxtyou.de</b></a>
+        <div><span>Standorte</span><b style="font-weight:500">Berlin · München</b></div>
       </div>
     </div>
 
     <div class="form-card" id="formcard">
       <form id="checkform" novalidate>
-        <h3>Security-Check anfordern</h3>
-        <p class="fc-sub">Pflichtfelder sind markiert. Dauert etwa zwei Minuten.</p>
+        <h3>Sicherheitscheck anfragen</h3>
+        <p class="sub">Kostenlos und ohne Vertrag. Dauert etwa eine Minute.</p>
         <div class="fields">
-          <div class="field full">
-            <label for="f-domain">Domain Ihres Unternehmens *</label>
-            <input id="f-domain" name="domain" type="text" inputmode="url" autocomplete="url" placeholder="musterbau-gmbh.de" required aria-describedby="dom-hint">
-            <span class="hint" id="dom-hint">Ohne https und www, zum Beispiel musterbau-gmbh.de</span>
-            <span class="err">Bitte eine gültige Domain eingeben, zum Beispiel musterbau-gmbh.de</span>
-          </div>
           <div class="field">
-            <label for="f-firma">Firma *</label>
+            <label for="f-firma">Unternehmen</label>
             <input id="f-firma" name="firma" type="text" autocomplete="organization" required>
             <span class="err">Bitte den Firmennamen eingeben.</span>
           </div>
           <div class="field">
-            <label for="f-name">Vor- und Nachname *</label>
+            <label for="f-domain">Domain</label>
+            <input id="f-domain" name="domain" type="text" inputmode="url" autocomplete="url" placeholder="musterbau-gmbh.de" required>
+            <span class="err">Bitte eine Domain wie musterbau-gmbh.de eingeben.</span>
+          </div>
+          <div class="field">
+            <label for="f-name">Ihr Name</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required>
             <span class="err">Bitte Ihren Namen eingeben.</span>
           </div>
           <div class="field">
-            <label for="f-mail">Geschäftliche E-Mail *</label>
-            <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="name@musterbau-gmbh.de" required aria-describedby="mail-hint">
-            <span class="hint" id="mail-hint">Muss zur oben genannten Domain gehören.</span>
-            <span class="err" id="mail-err">Bitte eine Adresse unter Ihrer Domain angeben.</span>
-          </div>
-          <div class="field">
-            <label for="f-tel">Telefon <span class="opt">(optional, für kritische Befunde)</span></label>
+            <label for="f-tel">Telefon <span class="opt">(optional)</span></label>
             <input id="f-tel" name="telefon" type="tel" autocomplete="tel">
           </div>
-          <div class="field">
-            <label for="f-rolle">Ihre Rolle *</label>
-            <select id="f-rolle" name="rolle" required>
-              <option value="">Bitte wählen</option>
-              <option>Geschäftsführung / Inhaber</option>
-              <option>IT-Leitung</option>
-              <option>Datenschutz / Compliance</option>
-              <option>Andere Rolle</option>
-            </select>
-            <span class="err">Bitte eine Rolle wählen.</span>
-          </div>
-          <div class="field">
-            <label for="f-ma">Mitarbeitende *</label>
-            <select id="f-ma" name="mitarbeitende" required>
-              <option value="">Bitte wählen</option>
-              <option>1 bis 19</option>
-              <option>20 bis 49</option>
-              <option>50 bis 249</option>
-              <option>250 bis 999</option>
-              <option>1.000 oder mehr</option>
-            </select>
-            <span class="err">Bitte eine Größe wählen.</span>
-          </div>
           <div class="field full">
-            <label for="f-fall">Fall-Nummer <span class="opt">(optional, falls Sie eine Nachricht von uns erhalten haben)</span></label>
-            <input id="f-fall" name="fallnummer" type="text" placeholder="NXS-2026-XXXX" autocomplete="off" spellcheck="false">
-            <span class="err">Format: NXS-2026-XXXX</span>
+            <label for="f-mail">Geschäftliche E-Mail</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="name@musterbau-gmbh.de" required aria-describedby="mail-hint">
+            <span class="hint" id="mail-hint">Der Bericht geht nur an eine Adresse unter Ihrer Domain.</span>
+            <span class="err">Bitte eine Adresse unter der oben genannten Domain angeben.</span>
           </div>
-          <div class="checks">
-            <label class="check" id="c-auth"><input type="checkbox" name="berechtigt" required><span>Ich bin berechtigt, diese Prüfung für das genannte Unternehmen anzufordern. *</span></label>
-            <label class="check" id="c-dsgvo"><input type="checkbox" name="datenschutz" required><span>Ich habe die <a href="https://nxtyou.de/privacy" rel="noopener">Datenschutzhinweise</a> gelesen. Meine Angaben werden nur für den Bericht und die Kontaktaufnahme verwendet. *</span></label>
-          </div>
+          <details class="case-toggle" id="case">
+            <summary>Ich habe eine Nachricht mit Fall-Nummer erhalten</summary>
+            <div class="field">
+              <label for="f-fall">Fall-Nummer</label>
+              <input id="f-fall" name="fallnummer" type="text" placeholder="NXS-2026-XXXX" autocomplete="off" spellcheck="false">
+              <span class="err">Format: NXS-2026-XXXX</span>
+            </div>
+          </details>
+          <label class="check-box" id="c-auth"><input type="checkbox" name="berechtigt" required><span>Ich bin berechtigt, die Prüfung für dieses Unternehmen anzufragen, und habe die <a href="https://nxtyou.de/privacy" rel="noopener">Datenschutzhinweise</a> gelesen.</span></label>
           <div class="submit-row">
-            <button class="btn btn-primary" type="submit">Security-Check kostenlos anfordern <span class="arr">→</span></button>
-            <small>Bericht innerhalb von 48 Stunden an Werktagen. Keine Weitergabe an Dritte.</small>
+            <button class="btn btn-light" type="submit">Check anfragen</button>
+            <small>Keine Weitergabe an Dritte.</small>
           </div>
         </div>
       </form>
 
       <div class="success" role="status" aria-live="polite">
-        <div class="ok-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8FCBA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
-        <h3>Danke. Ihre Anfrage ist eingegangen.</h3>
-        <p class="fc-sub" style="margin-top:10px">So geht es weiter:</p>
+        <div class="ok"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8FC2A4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <h3>Danke, Ihre Anfrage ist da.</h3>
         <ol>
-          <li><span><b>Wir prüfen <span id="s-domain">Ihre Domain</span></b> passiv von außen.</span></li>
-          <li><span><b>Innerhalb von 48 Stunden</b> kommt der Bericht an <span id="s-mail">Ihre Adresse</span>.</span></li>
-          <li><span><b>In der Mail</b> finden Sie einen Link, über den Sie 30 Minuten mit uns buchen können.</span></li>
+          <li><span>Wir prüfen <b id="s-domain">Ihre Domain</b> von außen.</span></li>
+          <li><span>Innerhalb von 48 Stunden kommt der Bericht an <b id="s-mail">Ihre Adresse</b>.</span></li>
+          <li><span>In der Mail finden Sie einen Link, über den Sie einen Termin mit uns buchen können.</span></li>
         </ol>
         <p class="ref">Ihre Referenz: <code id="s-ref">NXS</code>. Unsere Mail trägt dieselbe Nummer.</p>
       </div>
@@ -565,32 +552,32 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="#top" aria-label="NXT SECURE"><img src="assets/logos/nxtyou-mark.svg" alt="" width="34" height="20"><span class="brand-text"><span class="brand-name">NXT SECURE</span><span class="brand-sub">by NXT YOU GmbH</span></span></a>
-        <p style="margin-top:18px;max-width:330px">Externe Sicherheitsprüfung für den deutschen Mittelstand. Eine Marke der NXT YOU GmbH.</p>
-        <span class="privacy-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#879DC4" stroke-width="2"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6z"/></svg>Diese Seite setzt keine Cookies.</span>
+        <a class="brand" href="#top" aria-label="NXT SECURE"><img src="assets/logos/nxtyou-mark.svg" alt="" width="30" height="18"><span class="brand-text"><span class="brand-name">NXT SECURE</span><span class="brand-sub">by NXT YOU GmbH</span></span></a>
+        <p>IT-Sicherheit für den deutschen Mittelstand. Eine Marke der NXT YOU GmbH. Diese Seite setzt keine Cookies.</p>
+      </div>
+      <div>
+        <h4>Leistungen</h4>
+        <ul>
+          <li><a href="#check">Sicherheitscheck</a></li>
+          <li><a href="#leistungen">Behebung und Härtung</a></li>
+          <li><a href="#leistungen">Laufende Überwachung</a></li>
+          <li><a href="#leistungen">NIS2-Einordnung</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Unternehmen</h4>
+        <ul>
+          <li><a href="#unternehmen">Team und Standorte</a></li>
+          <li><a href="#meldungen">Wie wir Lücken melden</a></li>
+          <li><a href="#wissen">Wissen</a></li>
+          <li><a href="https://nxtyou.de" rel="noopener">NXT YOU GmbH</a></li>
+        </ul>
       </div>
       <div>
         <h4>Kontakt</h4>
         <ul>
-          <li>NXT YOU GmbH</li>
-          <li>Tölzer Straße 1, 82031 Grünwald</li>
           <li><a href="tel:+4917680649500">+49 176 80649500</a></li>
           <li><a href="mailto:info@nxtyou.de">info@nxtyou.de</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Seite</h4>
-        <ul>
-          <li><a href="#pruefung">Was wir prüfen</a></li>
-          <li><a href="#check">Der Check</a></li>
-          <li><a href="#echt">Echtheit einer Nachricht prüfen</a></li>
-          <li><a href="#faq">Fragen</a></li>
-          <li><a href="konzept.html">Konzept (intern)</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Rechtliches</h4>
-        <ul>
           <li><a href="https://nxtyou.de/impressum" rel="noopener">Impressum</a></li>
           <li><a href="https://nxtyou.de/privacy" rel="noopener">Datenschutz</a></li>
         </ul>
@@ -598,13 +585,11 @@
     </div>
     <div class="foot-base">
       <span>© 2026 NXT YOU GmbH · HRB 265113, Amtsgericht München</span>
-      <span>Quellen Statistik: Bitkom Wirtschaftsschutz 2025 · BSI</span>
+      <span>Statistik: Bitkom, Wirtschaftsschutz 2025</span>
     </div>
   </div>
 </footer>
 
-<div class="draft">Entwurf · <a href="konzept.html">Konzept lesen</a></div>
-
-<script src="assets/form.js?v=2"></script>
+<script src="assets/site.js?v=11"></script>
 </body>
 </html>

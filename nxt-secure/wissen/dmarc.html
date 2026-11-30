@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wie Betrüger im Namen Ihrer Geschäftsführung schreiben · NXT SECURE</title>
+<meta name="description" content="SPF, DKIM und DMARC entscheiden, ob jemand E-Mails mit Ihrer Absenderadresse verschicken kann. Was die drei Einträge tun und wie Sie sie prüfen.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0C0C10">
+<link rel="icon" href="../assets/logos/nxtyou-mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/Satoshi-Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=12">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="nav scrolled" id="nav">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="NXT SECURE, zur Startseite">
+      <img src="../assets/logos/nxtyou-mark.svg" alt="" width="30" height="18">
+      <span class="brand-text"><span class="brand-name">NXT SECURE</span><span class="brand-sub">by NXT YOU GmbH</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="../#leistungen">Leistungen</a>
+      <a href="../#vorgehen">Vorgehen</a>
+      <a href="../#unternehmen">Unternehmen</a>
+      <a href="../#wissen">Wissen</a>
+      <a href="../#kontakt">Kontakt</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-glow" href="../#kontakt">Sicherheitscheck anfragen</a>
+    </div>
+  </div>
+</header>
+<main id="inhalt">
+<section class="post-hero">
+  <div class="wrap">
+    <a class="crumb" href="../#wissen">← Wissen</a>
+    <span class="label" style="margin-top:34px">E-Mail</span>
+    <h1>Wie Betrüger im Namen Ihrer Geschäftsführung schreiben</h1>
+    <p class="lead">Eine Mail vom Chef an die Buchhaltung: Bitte heute noch diese Rechnung überweisen, ich bin im Termin. Die Absenderadresse stimmt, der Ton auch. Ob so eine Mail gefälscht werden kann, entscheiden drei Einträge, die viele Unternehmen nie gesetzt haben.</p>
+    <p class="post-meta">NXT SECURE · 4 Minuten Lesezeit · Stand November 2026</p>
+  </div>
+</section>
+<article class="post">
+  <div class="wrap">
+    <h2>Warum das so einfach ist</h2>
+    <p>Das E-Mail-System stammt aus einer Zeit, in der niemand an Betrug dachte. Den Absender einer Mail kann man grundsätzlich frei eintragen, so wie man auf einen Briefumschlag jede beliebige Absenderadresse schreiben kann. Ob der empfangende Mailserver so eine Mail erkennt, hängt davon ab, ob Ihre Domain ihm sagt, woran er echte Mails von Ihnen erkennt.</p>
+    <h2>Die drei Einträge</h2>
+    <ul>
+      <li><b>SPF</b> legt fest, welche Server Mails für Ihre Domain verschicken dürfen. Kommt eine Mail von einem anderen Server, ist sie verdächtig.</li>
+      <li><b>DKIM</b> versieht jede Mail mit einer digitalen Signatur. Der Empfänger kann prüfen, ob die Mail wirklich von Ihnen stammt und unterwegs nicht verändert wurde.</li>
+      <li><b>DMARC</b> sagt dem Empfänger, was er tun soll, wenn eine Mail diese Prüfungen nicht besteht: zustellen, in den Spam-Ordner legen oder ablehnen. Außerdem bekommen Sie Berichte darüber, wer in Ihrem Namen Mails verschickt.</li>
+    </ul>
+    <div class="box"><p><b>Der häufigste Fehler:</b> DMARC ist eingerichtet, steht aber auf „nichts tun“. Dann bekommen Sie zwar Berichte, gefälschte Mails werden aber weiter zugestellt. Erst die Stufen „Quarantäne“ oder „Ablehnen“ schützen wirklich.</p></div>
+    <h2>Woran Sie erkennen, ob Sie geschützt sind</h2>
+    <p>Alle drei Einträge sind öffentlich im DNS Ihrer Domain hinterlegt. Jeder kann sie abfragen, auch ein Angreifer. Genau deshalb prüfen wir sie im Sicherheitscheck als Erstes. Typische Ergebnisse sind:</p>
+    <ul>
+      <li>Kein DMARC-Eintrag vorhanden.</li>
+      <li>DMARC vorhanden, aber ohne Wirkung.</li>
+      <li>SPF erlaubt zu viele Server, zum Beispiel alte Newsletter-Dienste, die niemand mehr nutzt.</li>
+      <li>DKIM fehlt für einen Dienst, der Mails in Ihrem Namen verschickt, etwa das CRM oder die Buchhaltungssoftware.</li>
+    </ul>
+    <h2>Wie aufwendig die Behebung ist</h2>
+    <p>Technisch sind es wenige Zeilen im DNS. Der Aufwand liegt darin, vorher alle Dienste zu kennen, die in Ihrem Namen Mails verschicken. Wer DMARC ohne diese Übersicht auf „ablehnen“ stellt, blockiert womöglich die eigenen Rechnungen. Deshalb gehen wir in Stufen vor: erst beobachten, dann schrittweise verschärfen.</p>
+    <div class="post-cta">
+      <div><b>Kann jemand in Ihrem Namen schreiben?</b><span>Kostenlos, ohne Zugang zu Ihren Systemen, Bericht in 48 Stunden.</span></div>
+      <a class="btn btn-light" href="../#kontakt">Sicherheitscheck anfragen</a>
+    </div>
+
+  </div>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-base" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© 2026 NXT YOU GmbH · HRB 265113, Amtsgericht München</span>
+      <span><a href="https://nxtyou.de/impressum" rel="noopener" style="text-decoration:none">Impressum</a> · <a href="https://nxtyou.de/privacy" rel="noopener" style="text-decoration:none">Datenschutz</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
