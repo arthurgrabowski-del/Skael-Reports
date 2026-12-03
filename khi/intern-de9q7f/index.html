@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>KHI Paid-Ads-Pilot · Interne Einschätzung</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhiger Agentur-Report, ehrliche Zahlen, klare Bitten
+   IDEA: der Skael-Report (reports.skael.de) als Leitfaden durch den Pilot
+   PICTURE: Budget je Kanal als Balken, der Weg einer Anfrage, KHIs heutige Anzeigen
+   COLOUR and TYPE: Skael-Report: Navy, Blau, helles Grau; Poppins + Instrument Serif + DM Mono
+   LAYOUT: Hero mit Kennzahlen, dann Ausgangslage, Zielgruppe, Wettbewerb, Tests, Anfrage-Weg, Budget, Zeitplan, To-dos */
+:root{color-scheme:light;
+  --bg:#fbfcfd;--white:#fff;--border:#e4e6ec;--border2:#d0d3de;--navy:#0f1b2d;
+  --blue:#3a6ef4;--blue-bg:#eef2ff;--blue-mid:#c7d4fd;--muted:#6b7280;--sub:#9ca3af;--body:#374151;
+  --green:#16a34a;--green-bg:#dcfce7;--green-dot:#22c55e;--yellow:#b45309;--yellow-bg:#fef3c7;--yellow-dot:#f59e0b;
+  --red:#dc2626;--red-bg:#fee2e2;--red-dot:#ef4444}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:'Poppins',Arial,sans-serif;font-size:14px;letter-spacing:-0.015em;line-height:1.65;background:var(--bg);color:var(--body);overflow-x:clip}
+a{color:var(--blue);text-decoration:none}
+nav{position:sticky;top:0;z-index:200;min-height:58px;display:flex;align-items:center;padding:0 32px;background:rgba(251,252,253,0.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo-text{font-family:'DM Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--navy);white-space:nowrap}
+.nav-logo-text span{color:var(--blue)}
+.nav-sep{width:1px;height:18px;background:var(--border2);margin:0 20px}
+.nav-tabs{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.nav-tab{font-size:12.5px;color:var(--muted);padding:5px 10px;border-radius:6px}
+.nav-tab:hover{color:var(--navy);background:rgba(0,0,0,0.05)}
+.nav-pill{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);background:var(--blue-bg);padding:4px 10px;border-radius:20px;margin-left:12px;white-space:nowrap}
+.container{max-width:1280px;margin:0 auto;padding:0 48px}
+.hero{padding:60px 0 52px}
+.section{padding:56px 0;border-top:1px solid var(--border)}
+.h-hero{font-size:clamp(36px,5vw,56px);font-weight:500;letter-spacing:-0.04em;line-height:1.05;color:var(--navy);text-wrap:balance}
+.h-hero em,.h-section em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--blue)}
+.h-section{font-size:clamp(28px,3.4vw,38px);font-weight:500;letter-spacing:-0.035em;line-height:1.1;color:var(--navy);margin-bottom:18px;text-wrap:balance}
+.h-sub{font-size:15px;font-weight:600;color:var(--navy);margin:34px 0 12px}
+.lead{color:var(--muted);font-size:14px;margin-bottom:22px;max-width:860px}
+.lead strong{color:var(--navy);font-weight:500}
+.meta-badge{display:inline-block;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:7px 14px;margin-bottom:22px}
+.meta-badge span{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--sub)}
+.hero-meta{display:flex;gap:32px;flex-wrap:wrap;margin-top:24px}
+.hero-meta-item{display:flex;flex-direction:column;gap:2px}
+.hero-meta-label{font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.12em;color:var(--sub)}
+.hero-meta-value{font-size:13px;font-weight:500;color:var(--navy)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.kpi-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.kpi-card.hi{border-color:var(--blue-mid);background:#fafbff}
+.kpi-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.kpi-label{font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.14em;color:var(--sub)}
+.sw{display:flex;align-items:center;gap:5px}
+.sd{width:8px;height:8px;border-radius:50%}
+.sd.b{background:var(--blue);box-shadow:0 0 0 2px rgba(58,110,244,.22)}.sd.g{background:var(--green-dot);box-shadow:0 0 0 2px rgba(34,197,94,.22)}.sd.y{background:var(--yellow-dot);box-shadow:0 0 0 2px rgba(245,158,11,.22)}
+.sl{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap}
+.sl.b{color:var(--blue)}.sl.g{color:var(--green)}.sl.y{color:var(--yellow)}
+.kpi-value{font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-0.02em;color:var(--navy);line-height:1.15}
+.kpi-sub{font-size:11.5px;color:var(--muted);margin-top:4px}
+.insight-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:24px 28px;margin-top:22px}
+.insight-text{font-size:14.5px;color:var(--body);line-height:1.7;max-width:980px}
+.insight-text strong{color:var(--navy);font-weight:500}
+.hint-box{background:var(--blue-bg);border:1px solid var(--blue-mid);border-radius:10px;padding:16px 18px;margin-top:16px}
+.hint-box p{font-size:13px;color:var(--blue);line-height:1.6}
+.hint-box p strong{font-weight:600}
+.hint-box.gray{background:#f6f7f9;border-color:var(--border2)}.hint-box.gray p{color:var(--muted)}.hint-box.gray p strong{color:var(--navy)}
+.hint-box.yellow{background:#fffbf2;border-color:#fcd34d}.hint-box.yellow p{color:var(--yellow)}
+.tbl-wrap{overflow-x:auto;border-radius:10px}
+table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:8px}
+th,td{text-align:left;padding:11px 16px;font-size:12.5px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.1em;color:var(--sub);font-weight:500;background:#fafbfc;white-space:nowrap}
+th.n,td.n{text-align:right}
+td.n{font-variant-numeric:tabular-nums;color:var(--navy);font-weight:500;white-space:nowrap}
+td strong{color:var(--navy);font-weight:500}
+td small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px;line-height:1.5}
+tr:last-child td{border-bottom:none}
+tr.tot td{background:#fafbff;font-weight:600;color:var(--navy)}
+.nw{white-space:nowrap}
+.tag{font-family:'DM Mono',monospace;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;border-radius:20px;padding:2px 9px;white-space:nowrap;display:inline-block}
+.tag.g{background:var(--green-bg);color:var(--green)}.tag.y{background:var(--yellow-bg);color:var(--yellow)}.tag.r{background:var(--red-bg);color:var(--red)}.tag.b{background:var(--blue-bg);color:var(--blue)}.tag.n{background:#f1f2f5;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:22px 26px}
+.card.hi{border-color:var(--blue-mid);background:#fafbff}
+.card-k{font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.12em;color:var(--sub);margin-bottom:6px}
+.card h3{font-size:17px;font-weight:600;color:var(--navy);margin-bottom:8px;letter-spacing:-0.02em}
+.card p{font-size:13px;color:var(--body);line-height:1.65}
+.card ul{margin:10px 0 0 18px;font-size:13px}.card li{margin:3px 0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--border);font-size:12.5px;margin-top:8px}
+.row span:first-child{color:var(--muted)}.row span:last-child{color:var(--navy);font-weight:500;text-align:right}
+.shot{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:18px}
+.shot img{width:100%;display:block;border-bottom:1px solid var(--border)}
+.shot-b{padding:12px 16px 14px;font-size:12px;color:var(--muted)}
+.shot-b strong{color:var(--navy);font-weight:500}
+.split-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:26px 30px;margin-top:8px}
+.split-row{display:grid;grid-template-columns:230px minmax(0,1fr) 130px;align-items:center;gap:14px;margin-bottom:16px}
+.split-row:last-child{margin-bottom:0}
+.split-lbl{font-size:13px;font-weight:500;color:var(--navy)}
+.split-lbl small{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px}
+.split-track{height:36px;background:#f3f5f9;border-radius:6px;overflow:hidden}
+.split-fill{height:100%;border-radius:6px}
+.split-right{text-align:right}
+.split-val{font-size:16px;font-weight:600;color:var(--navy);white-space:nowrap}
+.split-pct{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.step{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px 22px}
+.step.hi{border-color:var(--blue-mid);background:#fafbff}
+.num{font-family:'Instrument Serif',serif;font-style:italic;font-size:30px;color:var(--blue-mid);line-height:1}
+.step h4{font-size:13.5px;font-weight:600;color:var(--navy);margin:6px 0 4px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.step p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.step p strong{color:var(--navy);font-weight:500}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:8px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--white)}
+.flow div{padding:18px 18px 20px;border-right:1px solid var(--border);position:relative}
+.flow div:last-child{border-right:0;background:#fafbff}
+.flow b{display:block;font-size:13px;font-weight:600;color:var(--navy);margin:4px 0 4px}
+.flow span{font-size:12px;color:var(--muted);line-height:1.55;display:block}
+.flow span.num{font-size:28px;color:var(--blue-mid);line-height:1}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:8px;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:8px 24px}
+.gloss div{padding:10px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+.gloss b{color:var(--navy);font-weight:600}
+.tl{background:var(--white);border:1px solid var(--border);border-radius:10px;margin-top:8px}
+.tl-row{display:grid;grid-template-columns:150px minmax(0,1fr) 170px;gap:18px;padding:13px 22px;border-bottom:1px solid var(--border)}
+.tl-row:last-child{border-bottom:none}
+.tl-d{font-family:'DM Mono',monospace;font-size:11px;color:var(--blue);padding-top:1px;white-space:nowrap}
+.tl-t{font-size:12.5px;color:var(--body)}.tl-t strong{color:var(--navy);font-weight:500}
+.tl-w{font-size:11.5px;color:var(--muted);text-align:right}
+.tl-row.key{background:#fafbff}.tl-row.key .tl-d{font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin-top:8px}
+.rules div{font-size:12.5px;color:var(--body);padding-left:16px;position:relative}
+.rules div::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--red-dot)}
+.rec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+.rec-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.rec-card.hi{border-color:var(--blue-mid);background:#fafbff}
+.rec-n{font-family:'Instrument Serif',serif;font-style:italic;font-size:34px;color:var(--blue);line-height:1}
+.rec-card h4{font-size:14.5px;font-weight:600;color:var(--navy);margin:8px 0 6px;letter-spacing:-0.02em}
+.rec-card p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.gantt{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:22px 26px 18px;margin-top:8px}
+.g-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:12px}
+.g-lbl{font-size:12.5px;font-weight:500;color:var(--navy);line-height:1.3}
+.g-lbl small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.g-track{position:relative;height:28px;background:#f3f5f9;border-radius:6px}
+.g-axis{position:relative;height:18px}
+.g-axis span{position:absolute;top:0;font-family:'DM Mono',monospace;font-size:9.5px;color:var(--sub);transform:translateX(-50%);white-space:nowrap}
+.g-axis span.first{transform:none}.g-axis span.last{transform:translateX(-100%)}
+.g-hol{position:absolute;top:0;bottom:0;left:16.07%;width:25%;background:repeating-linear-gradient(135deg,#fef3c7 0 6px,#fdf7e3 6px 12px)}
+.g-hol2{position:absolute;top:0;bottom:0;left:16.07%;width:25%;z-index:2;background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 5px,transparent 5px 10px);pointer-events:none}
+.g-bar{position:absolute;top:4px;bottom:4px;border-radius:4px;font-size:10.5px;font-weight:500;color:#fff;padding:0 8px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-bar.lt{color:var(--navy)}
+.g-mark{position:absolute;top:-5px;bottom:-5px;left:48.21%;border-left:1.5px dashed rgba(15,27,45,.35)}
+.g-leg{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)}
+.g-leg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.fazit{background:var(--navy);border-radius:14px;padding:44px 48px;margin-top:8px;color:#e5e9f0}
+.fazit-lbl{font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.14em;color:#7d8ba3;margin-bottom:14px}
+.fazit h3{font-size:26px;font-weight:500;letter-spacing:-0.03em;color:#fff;line-height:1.25;margin-bottom:18px}
+.fazit h3 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#8ab0ff}
+.fazit p{font-size:13.5px;color:#c3ccdb;line-height:1.75;margin-bottom:12px;max-width:980px}
+.fazit p strong{color:#fff;font-weight:500}
+.cap{font-size:11.5px;color:var(--muted);margin-top:8px}
+footer{padding:40px 0 60px;border-top:1px solid var(--border)}
+.footer-txt{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--sub);line-height:1.8}
+@media(max-width:1100px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow div{border-bottom:1px solid var(--border)}}
+@media(max-width:900px){.rec-grid{grid-template-columns:1fr}.g-row{grid-template-columns:1fr;gap:4px}.g-axis-row{display:none}.gantt{padding:18px 16px}nav{padding:0 16px}.nav-tabs,.nav-sep{display:none}.nav-pill{margin-left:auto}.container{padding:0 16px}.kpi-grid{grid-template-columns:1fr 1fr}.two,.steps,.gloss,.rules{grid-template-columns:1fr}.split-row{grid-template-columns:1fr;gap:6px}.split-right{text-align:left}.tl-row{grid-template-columns:1fr;gap:2px}.tl-w{text-align:left}.fazit{padding:30px 24px}}
+@media(max-width:600px){.kpi-grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow div{border-right:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--border)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(14px + 8em);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);padding-top:2px}.stack td:empty{display:none}}
+
+.prose{max-width:980px}
+.prose p{font-size:14px;color:var(--body);margin:0 0 12px;line-height:1.7}
+.prose p strong,.prose li strong{color:var(--navy);font-weight:600}
+.prose ul,.prose ol{margin:4px 0 16px 0;padding:0;list-style:none}
+.prose li{position:relative;font-size:13.5px;line-height:1.65;padding:10px 16px 10px 44px;background:var(--white);border:1px solid var(--border);border-radius:10px;margin-bottom:8px}
+.prose ul li::before{content:"";position:absolute;left:20px;top:19px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.prose ol{counter-reset:n}
+.prose ol li{counter-increment:n;border-color:#fecaca;background:#fffafa}
+.prose ol li::before{content:counter(n);position:absolute;left:16px;top:8px;font-family:'Instrument Serif',serif;font-style:italic;font-size:24px;color:var(--red)}
+.prose li.cb::before{content:"";left:16px;top:13px;width:14px;height:14px;border-radius:4px;background:#fff;border:1.5px solid var(--border2)}
+.prose a{border-bottom:1px solid var(--blue-mid)}
+.prose table td:first-child{font-weight:500;color:var(--navy)}
+.intern-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--red-bg);color:var(--red);border-radius:20px;padding:3px 10px;margin-left:8px;vertical-align:2px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<nav><div class="nav-logo-text">SKAEL<span>.</span>REPORTS</div><div class="nav-sep"></div><div class="nav-tabs"><a class="nav-tab" href="#kurz">Kurz gesagt</a><a class="nav-tab" href="#plan">Plan</a><a class="nav-tab" href="#gut">Was gut ist</a><a class="nav-tab" href="#probleme">Was nicht passt</a><a class="nav-tab" href="#aenderungen">Änderungen</a><a class="nav-tab" href="#offen">Offene Punkte</a><a class="nav-tab" href="#loom">Loom-Ablauf</a><a class="nav-tab" href="#quellen">Quellen</a></div><div class="nav-pill">Intern · 03.12.2026</div></nav>
+<section class="hero"><div class="container">
+<div class="meta-badge"><span>Interne Einschätzung zu Lios Teststrategie vom 01.12.2026</span></div><span class="intern-badge">Nicht an Kunden</span>
+<h1 class="h-hero">KHI Paid-Ads-Pilot<br><em>Interne Einschätzung</em></h1>
+<div class="hero-meta">
+<div class="hero-meta-item"><div class="hero-meta-label">Kunde</div><div class="hero-meta-value">Know How International (TIER Group)</div></div>
+<div class="hero-meta-item"><div class="hero-meta-label">Für</div><div class="hero-meta-value">Lio, Vorbereitung Loom</div></div>
+<div class="hero-meta-item"><div class="hero-meta-label">Externer Report</div><div class="hero-meta-value"><a href="https://reports.skael.de/khi/paid-ads-pilot/" target="_blank" rel="noopener">Version 2 öffnen</a></div></div>
+<div class="hero-meta-item"><div class="hero-meta-label">Stand</div><div class="hero-meta-value">03.12.2026</div></div>
+</div>
+<div class="kpi-grid">
+<div class="kpi-card hi"><div class="kpi-header"><span class="kpi-label">Urteil</span><span class="sw"><span class="sd g"></span><span class="sl g">gut</span></span></div><div class="kpi-value">Passt</div><div class="kpi-sub">mit 3 nötigen Korrekturen</div></div>
+<div class="kpi-card"><div class="kpi-header"><span class="kpi-label">Änderungen</span><span class="sw"><span class="sd b"></span><span class="sl b">im Report</span></span></div><div class="kpi-value">8</div><div class="kpi-sub">davon 3 groß: L2, L3, Google-Konto</div></div>
+<div class="kpi-card"><div class="kpi-header"><span class="kpi-label">Offene Punkte</span><span class="sw"><span class="sd y"></span><span class="sl y">mit KHI</span></span></div><div class="kpi-value">9</div><div class="kpi-sub">vor allem Fristen und Nachweise</div></div>
+<div class="kpi-card"><div class="kpi-header"><span class="kpi-label">Loom</span><span class="sw"><span class="sd b"></span><span class="sl b">Leitfaden</span></span></div><div class="kpi-value">ca. 11 Min.</div><div class="kpi-sub">entlang der 9 Report-Abschnitte</div></div>
+</div></div></section>
+<section class="section" id="kurz"><div class="container"><h2 class="h-section">Kurz <em>gesagt</em></h2><div class="prose"><p>Lios Paper dreht sich um <strong>Know How International (KHI)</strong>, die Hirschauer Sonderanfertigungs-Tochter der TIER Group. Auftraggeber ist die TIER Group, sie trägt das Media-Budget, beworben wird aber KHI.</p>
+<p><strong>Mein Urteil:</strong> Der Plan ist im Kern gut und kann so zum Kunden. Ziel, Zielgruppe, Qualifizierung und Leitplanken sitzen. Vor dem Loom mussten aber drei Dinge korrigiert werden:</p>
+<ol>
+<li><strong>L2 braucht einen Umbau.</strong> Thought Leader Ads laufen auf LinkedIn nur mit Awareness, Engagement oder Video Views. Ein LinkedIn-Formular oder Button am Beitrag von Moritz gibt es nicht, ein Link im Text schon. Deshalb testen wir jetzt beide Wege gegeneinander.</li>
+<li><strong>L3 hat in der EU wenig Reichweite.</strong> Conversation Ads erreichen hier höchstens Mitglieder, die gesponserten Nachrichten zugestimmt haben. Es braucht einen Fallback.</li>
+<li><strong>KHIs bestehendes Google-Ads-Konto fehlt im Plan.</strong> KHI schaltet seit mindestens August 2024 selbst Google-Anzeigen. Ohne Abstimmung bieten zwei Konten auf dieselben Begriffe, und die echten Klickpreise bleiben ungenutzt.</li>
+</ol>
+<p>Dazu kommen kleinere Rechen- und Terminfehler und einige KHI-Fakten, die in Anzeigen landen sollen, aber noch nicht belegt sind. Alles davon ist im <a href="https://reports.skael.de/khi/paid-ads-pilot/" target="_blank" rel="noopener">externen Report</a> schon korrigiert.</p></div></div></section><section class="section" id="plan"><div class="container"><h2 class="h-section">Lios Plan <em>heruntergebrochen</em></h2><div class="prose"><p>Acht Wochen Test vom 15.12.2026 bis 08.02.2027, neun Tests in drei Kanälen, Vollpaket 14.880 € oder Kernpaket 8.488 € reines Werbebudget.</p>
+<div class="tbl-wrap"><table class="stack">
+<thead>
+<tr>
+<th>Baustein</th>
+<th>Lios Plan</th>
+<th>Meine Einschätzung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ziel</td>
+<td>Erstgespräche mit Serienbedarf ab 1.000 Stück, dazu Musteraufträge. Nicht CPL</td>
+<td>Richtig. Zielwerte nach 8 Wochen noch mit KHI abstimmen</td>
+</tr>
+<tr>
+<td>Zielgruppe</td>
+<td>Marken ab ca. 10 Mio. € Umsatz (Lebensmittel, Getränke, Kosmetik, Handel), Konzerne ab 1.000 MA. Agenturen, Händler, Bestandskunden raus</td>
+<td>Passt. LinkedIn kann Firmenumsatz direkt targeten, Firmengröße nur als Ergänzung</td>
+</tr>
+<tr>
+<td>LinkedIn, 110 € / Tag</td>
+<td>L1 Leitfaden als Document Ad, L2 Projektanfrage mit Moritz Thamm, L3 Conversation Ad „Aktion 2027“</td>
+<td>L1 gut. L2 und L3 müssen umgebaut werden (siehe unten)</td>
+</tr>
+<tr>
+<td>Google, 3.500 € / Monat</td>
+<td>G1 Brand, G2 Sonderanfertigung, G3 Produktwelten, G4 RLSA und Demand Gen ab Woche 5. Harte Ausschlüsse, kein PMax</td>
+<td>Sauber gedacht. Bestehendes KHI-Konto fehlt komplett</td>
+</tr>
+<tr>
+<td>Meta, Retargeting zuerst</td>
+<td>M1 Retargeting 90 Tage, M2 kalter Instant-Form-Test ab Januar</td>
+<td>Gute Reihenfolge. Erhöhung M1 am 04.01. kollidiert mit dem Feiertagsdeckel</td>
+</tr>
+<tr>
+<td>Anfrage-Weg</td>
+<td>Landingpage ohne Menü, 6-Schritt-Formular, Weiche ab 1.000 Stück, Salesforce mit Ad-ID, Anruf am selben Tag</td>
+<td>Stärkster Teil des Plans. Testlead bis 11.12. ist Pflicht</td>
+</tr>
+<tr>
+<td>Budget</td>
+<td>Voll 14.880 € (LinkedIn 6.160, Google 6.440, Meta 2.280), Kern 8.488 €</td>
+<td>Rechnet, aber ohne die Feiertagshalbierung (rund 1.575 € weniger)</td>
+</tr>
+<tr>
+<td>Zeitplan</td>
+<td>Freigabe bis 03.12., Go-live 15.12., Auswertung 08.02.</td>
+<td>Machbar, aber eng: Freigabe ist heute</td>
+</tr>
+<tr>
+<td>Leitplanken</td>
+<td>Keine Prozent-Ersparnis, keine Kundenprodukte, Logos nur mit Freigabe, SOURCE ist nicht sourc-e</td>
+<td>Vollständig aus dem Antwortpaket übernommen</td>
+</tr>
+</tbody>
+</table></div></div></div></section><section class="section" id="gut"><div class="container"><h2 class="h-section">Was <em>gut</em> ist</h2><div class="prose"><p>Die Grundentscheidungen sind richtig, und an denen sollten wir nichts ändern.</p>
+<ul>
+<li><strong>KHI als Absender.</strong> Sonderanfertigung ist KHIs Kerngeschäft, und die TIER Group darf „Werbeartikel“ nicht als Selbstbezeichnung nutzen. Unter KHI ist das erlaubt.</li>
+<li><strong>Die richtige Leitmetrik.</strong> Kosten pro Erstgespräch mit Serienbedarf statt CPL. Bei 6 Monaten Vorlauf ist das die einzige ehrliche Zahl nach 8 Wochen.</li>
+<li><strong>Qualifizierung im Formular.</strong> Pflichtfragen zu Stückzahl und Termin, Weiche ab 1.000 Stück. Das trennt Kleinbesteller ab, bevor der Vertrieb Zeit verliert.</li>
+<li><strong>Google mit harten Ausschlüssen, ohne PMax und Display.</strong> Die Suchen mischen Privat und Gewerbe, das ist sauber erkannt.</li>
+<li><strong>Jeder Test mit Vermutung, Zielwert und Abbruchgrenze.</strong> So kann KHI nach 8 Wochen nachvollziehen, warum wir umschichten.</li>
+<li><strong>Die Wettbewerbslücke ist echt.</strong> In unserer Stichprobe zeigt kein Wettbewerber Mindestmenge, Musterzeit und Prüfnormen auf einen Blick.</li>
+<li><strong>Erwartungsmanagement.</strong> Der Plan sagt klar, dass Ware aus dem Pilot frühestens im April ankommt.</li>
+</ul></div></div></section><section class="section" id="probleme"><div class="container"><h2 class="h-section">Was nicht passt und <em>warum</em></h2><div class="prose"><p>Drei Punkte würden im Kundengespräch auffallen, der Rest sind Details, die uns später Glaubwürdigkeit kosten würden.</p>
+<div class="tbl-wrap"><table class="stack">
+<thead>
+<tr>
+<th>Punkt</th>
+<th>Problem</th>
+<th>Warum das wichtig ist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L2 Thought Leader Ad mit Lead-Formular</strong></td>
+<td>Thought Leader Ads unterstützen auf LinkedIn nur Brand Awareness, Engagement und Video Views. Lead Gen geht nur bei eigenständigen Artikeln. Ein Link im Beitragstext bleibt klickbar, Buttons gibt es nicht</td>
+<td>Wenn KHI das so freigibt und wir es nicht bauen können, sieht es aus, als hätten wir die Plattform nicht im Griff</td>
+</tr>
+<tr>
+<td><strong>L3 Conversation Ad</strong></td>
+<td>In der EU erreichen Conversation Ads höchstens Mitglieder, die gesponserten Nachrichten zugestimmt haben. Einige LinkedIn-Hilfeseiten schließen EU-Targeting sogar ganz aus, also vor dem Start im Campaign Manager prüfen</td>
+<td>30 € pro Tag könnten mangels Reichweite gar nicht ausgegeben werden. Es braucht einen Fallback</td>
+</tr>
+<tr>
+<td><strong>Bestehendes Google-Ads-Konto</strong></td>
+<td>KHI schaltet laut Transparency Center seit mindestens 12.08.2024 eigene Anzeigen, zuletzt am 02.12.2026: Melamin, Blechdosen, Nylon und Polyester, Kuscheltiere, Maps-Eintrag „die-dose“. Im Plan kommt das nicht vor</td>
+<td>Zwei Konten bieten gegeneinander, und echte Suchbegriffe und Klickpreise liegen ungenutzt herum. Der Kunde merkt sofort, dass wir sein Konto nicht kennen</td>
+</tr>
+<tr>
+<td><strong>Feiertage nicht eingerechnet</strong></td>
+<td>Halbierung vom 24.12. bis 06.01. ist geplant, die Summen enthalten sie nicht. Effekt: LinkedIn rund 770 €, Google rund 805 €, zusammen rund 1.575 € weniger</td>
+<td>Kein Fehler im Ergebnis, aber KHI sollte wissen, dass das Vollpaket real eher bei 13.300 € landet</td>
+</tr>
+<tr>
+<td><strong>M1-Erhöhung am 04.01.</strong></td>
+<td>Die Erhöhung auf 15 bis 25 € pro Tag liegt noch im Feiertagsdeckel bis 06.01.</td>
+<td>Widerspruch im eigenen Plan, einfach auf 07.01. legen</td>
+</tr>
+<tr>
+<td><strong>Unbelegte Fakten in Hooks</strong></td>
+<td>Muster 3 bis 4 Wochen, Serie 12 bis 14 Wochen, über 500 Werkzeuge, amfori BSCI und SMETA, „Kostenschätzung in Minuten“ sind öffentlich nicht belegt</td>
+<td>Was in Anzeigen steht, muss KHI halten können. Vor dem Go-live schriftlich bestätigen lassen</td>
+</tr>
+<tr>
+<td><strong>Firmengröße als Umsatz-Näherung</strong></td>
+<td>„Ab 51 Mitarbeitenden“ soll 10 Mio. € Umsatz ersetzen</td>
+<td>LinkedIn bietet Firmenumsatz als eigenes Merkmal. Erst das nutzen, Firmengröße nur ergänzend</td>
+</tr>
+<tr>
+<td><strong>Zeitplan</strong></td>
+<td>Freigabe von Plan und Budget bis 03.12., Lead-Ziel und Gesicht bis 04.12.</td>
+<td>Das ist heute und morgen. Geht der Loom erst morgen raus, rutscht alles um einen Tag, und der Puffer bis 15.12. ist dünn</td>
+</tr>
+</tbody>
+</table></div></div></div></section><section class="section" id="aenderungen"><div class="container"><h2 class="h-section">Was im Report <em>geändert</em> ist</h2><div class="prose"><p>Der externe Report folgt Lios Struktur und Zahlen. Geändert ist nur, was technisch, rechnerisch oder faktisch nicht hält, plus Erklärungen für den Kunden.</p>
+<div class="tbl-wrap"><table class="stack">
+<thead>
+<tr>
+<th>Stelle</th>
+<th>Bei Lio</th>
+<th>Im externen Report</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L2 Projektanfrage</td>
+<td>Thought Leader Ad von Moritz mit Lead-Formular</td>
+<td>Zwei Varianten mit anfangs je 20 € pro Tag. A: Moritz' Beiträge als Thought Leader Ad mit Link zur Projektanfrage im Text und im ersten Kommentar. B: Lead-Anzeige der KHI-Seite mit Moritz im Bild und LinkedIn-Formular. Nach 3 Wochen bekommt die stärkere das Budget</td>
+</tr>
+<tr>
+<td>L3 Aktion 2027</td>
+<td>Conversation Ad ohne Einschränkung</td>
+<td>Hinweis auf eingeschränkte EU-Reichweite, Fallback als Lead-Anzeige im Feed mit derselben Frage</td>
+</tr>
+<tr>
+<td>Google</td>
+<td>Neue Kampagnen ohne Bezug zum bestehenden Konto</td>
+<td>Ausgangslage zeigt KHIs heutige Anzeigen als Screenshot. Neue Entscheidungszeile „Google-Ads-Konto“: Zugang, Daten als Startpunkt, keine Überschneidung</td>
+</tr>
+<tr>
+<td>LinkedIn-Zielgruppe</td>
+<td>Firmengröße ab 51 als Näherung für 10 Mio. € Umsatz</td>
+<td>Firmenumsatz ab 10 Mio. € über das LinkedIn-Merkmal, Firmengröße nur ergänzend</td>
+</tr>
+<tr>
+<td>Meta M1</td>
+<td>Erhöhung ab 04.01.</td>
+<td>Erhöhung ab 07.01., zusammen mit dem Start von M2</td>
+</tr>
+<tr>
+<td>Budget</td>
+<td>Summen ohne Hinweis auf Feiertage</td>
+<td>Hinweis: Halbierung spart rund 1.575 €, Summen sind davor gerechnet</td>
+</tr>
+<tr>
+<td>Fristen und Kostenschätzung</td>
+<td>Als Fakten in Hooks</td>
+<td>Neue Entscheidungszeile bis 07.12.: schriftlich bestätigen. Kostenschätzung erst in Anzeigen, wenn KHI den Ablauf zeigt</td>
+</tr>
+<tr>
+<td>Gesicht der Anzeigen</td>
+<td>Moritz Thamm</td>
+<td>Zusätzlich: dafür braucht es zwei bis drei eigene LinkedIn-Beiträge von ihm</td>
+</tr>
+<tr>
+<td>Kundensicht</td>
+<td>Internes Strategiepapier</td>
+<td>Skael-Report mit Kennzahlen, Empfehlung auf einen Blick, Budgetbalken, Testkalender, Anfrage-Weg als Ablauf, Begriffserklärungen und Fazit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Den TIER-Strang (Einkaufsanalyse, Branchenseiten, Österreich und Schweiz) erwähnt der Report nur als Ausblick im Fazit.</p></div></div></section><section class="section" id="offen"><div class="container"><h2 class="h-section">Offene Punkte vor dem <em>Go-live</em></h2><div class="prose"><p>Diese Punkte müssen geklärt sein, bevor die betroffenen Anzeigen live gehen. Die ersten vier stehen so in Hooks oder in der Ausgangslage.</p>
+<ul>
+<li class="cb">Muster in 3 bis 4 Wochen, Serie mit Seefracht in 12 bis 14 Wochen: von KHI schriftlich bestätigen lassen</li>
+<li class="cb">Über 500 vorhandene Werkzeuge für Blechdosen: bestätigen</li>
+<li class="cb">amfori BSCI und SMETA: öffentlich nicht belegt, Nachweis anfordern. ISO 9001, FSC, GOTS, EcoVadis Silber und ClimatePartner sind belegt</li>
+<li class="cb">„Kostenschätzung in Minuten“: Ablauf zeigen lassen. Klingt nach dem TIER-Portal, nicht nach KHI</li>
+<li class="cb">Zugang zum bestehenden Google-Ads-Konto, und wer es heute betreut</li>
+<li class="cb">Zielwerte nach 8 Wochen (im Report: mindestens 10 Erstgespräche, mindestens 2 Musteraufträge) mit KHI abstimmen</li>
+<li class="cb">Markenliste für LinkedIn bis 09.12.: mindestens 300 Firmen, LinkedIn empfiehlt 1.000 oder mehr</li>
+<li class="cb">Moritz Thamm: zwei bis drei eigene LinkedIn-Beiträge als Grundlage für die Thought Leader Ads</li>
+<li class="cb">sourc-e mit „15 bis 25 %“: auf deren Startseite nicht gefunden. Spielt für die Anzeigen keine Rolle, weil Prozent-Ersparnisse ohnehin tabu sind</li>
+</ul></div></div></section><section class="section" id="loom"><div class="container"><h2 class="h-section">Der <em>Loom</em>-Ablauf</h2><div class="prose"><p>Im Loom einfach den externen Report von oben nach unten durchscrollen, rund 11 Minuten. Die Navigation oben hat genau diese Abschnitte.</p>
+<div class="tbl-wrap"><table class="stack">
+<thead>
+<tr>
+<th>#</th>
+<th>Abschnitt im Report</th>
+<th>Was zeigen und sagen</th>
+<th>Min.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Start</td>
+<td>Worum es geht: Pilot unter KHI, weil Sonderanfertigung KHIs Geschäft ist. Vier Kennzahlen, Leitmetrik Erstgespräche mit Serienbedarf, dann die drei Empfehlungen</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ausgangslage</td>
+<td>Was KHI kann und belegen kann. Dann den Screenshot zeigen: „Sie schalten schon Google-Anzeigen, darauf bauen wir auf“</td>
+<td>1,5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Zielgruppe</td>
+<td>Marken zuerst, Konzerne als zweite Gruppe. Wer ausgeschlossen ist und warum</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Wettbewerb</td>
+<td>Nicht jede Zeile vorlesen. Nur die Lücke: kein Wettbewerber zeigt Menge, Frist und Prüfnormen auf einen Blick</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Kanäle &amp; Tests</td>
+<td>Budgetbalken, die drei Einstiege, dann je Kanal die Tabelle. Bei L2 die zwei Varianten erklären, bei L3 den Plan B. Begriffe nur bei Bedarf zeigen</td>
+<td>3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Anfrage-Weg</td>
+<td>Die fünf Schritte von Anzeige bis Anruf. Betonen: ohne Testlead bis 11.12. kein Go-live</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Budget &amp; Ziele</td>
+<td>Empfehlung Vollpaket, Feiertagseffekt, gelber Kasten: Serie frühestens im April</td>
+<td>1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Zeitplan</td>
+<td>Den Testkalender zeigen: was ab 15.12. läuft, halbes Budget über die Feiertage, was im Januar dazukommt, Auswertung 08.02.</td>
+<td>0,5</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Was wir brauchen</td>
+<td>Die Entscheidungen mit Datum durchgehen, Leitplanken kurz, mit dem Fazit enden und um Freigabe bitten</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tipps für die Aufnahme:</strong></p>
+<ul>
+<li>Moritz Thamm und Kathrin Weigl mit Namen ansprechen, „Sie“ durchgehend.</li>
+<li>Die Korrekturen nicht als Korrekturen erwähnen. Der Report ist für KHI die erste Fassung.</li>
+<li>Liegt die Aufnahme nach dem 03.12., die Daten in „Was wir brauchen“ vorher um einen Tag schieben, sonst stehen dort Fristen, die schon vorbei sind.</li>
+<li>Den TIER-Strang nur im letzten Satz nennen, sonst wird der Loom zu lang.</li>
+</ul></div></div></section><section class="section" id="quellen"><div class="container"><h2 class="h-section"><em>Quellen</em></h2><div class="prose"><ul>
+<li><a href="https://docs.google.com/document/d/1V9Pa_AZ_3Gcg8AKKcOdxUXT5Q140dD1yQ1BxOgSmPKQ/edit" target="_blank" rel="noopener">Lios Teststrategie: Know How International Paid-Ads</a> (Stand 01.12.2026)</li>
+<li><a href="https://www.know-how-international.de" target="_blank" rel="noopener">Know How International</a> und <a href="https://tier-group.com" target="_blank" rel="noopener">TIER Group</a>: Firmendaten, Zertifikate, Standorte</li>
+<li><a href="https://adstransparency.google.com" target="_blank" rel="noopener">Google Ads Transparency Center</a>: KHIs Anzeigen, abgerufen 02.12.2026</li>
+<li><a href="https://business.linkedin.com/advertise/ads/sponsored-content/thought-leader-ads" target="_blank" rel="noopener">LinkedIn: Thought Leader Ads</a>, <a href="https://business.linkedin.com/advertise/ads/sponsored-content/thought-leader-ads/specs" target="_blank" rel="noopener">Specs</a> und <a href="https://www.linkedin.com/help/lms/answer/a5979257" target="_blank" rel="noopener">Campaign Manager</a>: nur Awareness, Engagement, Video Views; Links im Beitrag bleiben klickbar, keine Buttons</li>
+<li><a href="https://www.linkedin.com/help/linkedin/answer/a421454" target="_blank" rel="noopener">LinkedIn: Sponsored Messaging in der EU</a> und <a href="https://www.linkedin.com/help/lms/answer/a425071" target="_blank" rel="noopener">Conversation Ads</a>: Opt-in bzw. kein EU-Targeting</li>
+<li><a href="https://www.linkedin.com/help/lms/answer/a423102" target="_blank" rel="noopener">LinkedIn: Anforderungen an Firmenlisten</a>: mindestens 300 Zeilen, empfohlen 1.000 oder mehr</li>
+</ul></div></div></section>
+<footer><div class="container"><div class="footer-txt">Skael Reports · KHI Paid-Ads-Pilot · Interne Einschätzung · Stand 03.12.2026 · nicht an Kunden weitergeben</div></div></footer>
+</body></html>
